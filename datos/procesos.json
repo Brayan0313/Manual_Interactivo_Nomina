@@ -90,7 +90,7 @@
             },
             {
               "tipo": "aclaracion",
-              "texto": "<b>Punto de control</b>: verificar que cada concepto haya sido filtrado individualmente y que no se incluyan registros con valor 0 en la hoja PTERCERO."
+              "texto": "<b>Punto de control</b>: verificar que cada concepto haya sido filtrado individualmente y que no se incluyan registros con valor 0 en la hoja <b>PTERCERO</b>."
             }
           ],
           "imagen": "img/plano-he-formato-1mdy.webp"
@@ -105,7 +105,7 @@
           "notas": [
             {
               "tipo": "aclaracion",
-              "texto": "Punto de control: Verificar que la cantidad de registros procesados coincida con la cantidad de novedades incluidas en el plano.\n"
+              "texto": "<b>Punto de control</b>: Verificar que la cantidad de registros procesados coincida con la cantidad de novedades incluidas en el plano."
             },
             {
               "tipo": "importante",
