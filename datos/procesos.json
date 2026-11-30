@@ -478,7 +478,7 @@
         },
         {
           "titulo": "Consultar información contractual y calcular el valor",
-          "texto": "Acceder a SIPEC con el usuario y contraseña correspondiente e ingresar a la ruta <b><i>ARCHIVOS > NOMINA > VINCULACIONES</i></b>.\n\nIngresar la cédula del colaborador y seleccionar la opción \"<b>Traer vinculación</b>\". El sistema cargará automáticamente la información contractual.\n\nCon base en la información obtenida, calcular el valor de las vacaciones compensadas mediante la siguiente fórmula:\n\n<b>(Salario Regular Original / 30) * Días que serán compensados</b>\n\n<b>Punto de control</b>: verificar que la información contractual corresponda al colaborador y que el cálculo se haya realizado correctamente antes de continuar.",
+          "texto": "Acceder a SIPEC con el usuario y contraseña correspondiente e ingresar a la ruta <b><i>ARCHIVOS > NOMINA > VINCULACIONES</i></b>.\n\nIngresar la cédula del colaborador y seleccionar la opción \"<b>Traer vinculación</b>\". El sistema cargará automáticamente la información contractual.\n\nCon base en la información obtenida, calcular el valor de las vacaciones compensadas mediante la siguiente fórmula:\n\n<b>(Salario Regular Original / 30) * Días que serán compensados</b>",
           "notas": [
             {
               "tipo": "aclaracion",
