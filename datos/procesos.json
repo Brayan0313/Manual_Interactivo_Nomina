@@ -120,18 +120,17 @@
     },
     {
       "nombre": "Auxilio de Movilidad Masivo",
-      "resumen": "Desde la identificación de los valores de auxilio hasta el cargue y validación en SIPEC.",
+      "resumen": "Registrar en SIPE el auxilio de movilidad correspondiente a los colaboradores que cumplen las condiciones establecidas para el reconocimiento de esta novedad, utilizando la información generada durante el proceso de Horas Extras Masivo.",
       "pasos": [
         {
-          "titulo": "Identificar valores de auxilio",
-          "texto": "Utilizar la columna AUXILIO DE MOVILIDAD obtenida durante el proceso de Horas Extras."
-        },
-        {
-          "titulo": "Filtrar registros",
-          "texto": "Filtrar los registros con valor diferente de cero."
-        },
-        {
-          "bloque": "determinacionPeriodoNomina"
+          "titulo": "Preparación de la información",
+          "texto": "1.\tUtilizar la columna AUXILIO DE MOVILIDAD generada durante el proceso <b>NP-02. Descarga e Ingreso de Horas Extras Masivo</b>.\n\n2.\tFiltrar la información por empresa.\n\n3.\tExcluir los registros cuyo valor de AUXILIO DE MOVILIDAD sea igual a cero.",
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "<b>Punto de control</b>: verificar que únicamente permanezcan colaboradores con valores de Auxilio de Movilidad pendientes de registrar."
+            }
+          ]
         },
         {
           "bloque": "planoPagosDeducciones",
@@ -140,13 +139,25 @@
               "nombre": "concepto",
               "valor": "158"
             }
+          ],
+          "notas": [
+            {
+              "tipo": "importante",
+              "texto": "Los valores deben copiarse y pegarse como <b>Valores </b>dentro de la plantilla de Pagos y Deducciones."
+            },
+            {
+              "tipo": "aclaracion",
+              "texto": "<b>Punto de control</b>: Verificar que los valores trasladados al plano coincidan con los registrados en la columna <i><b>AUXILIO DE MOVILIDAD</b></i>."
+            }
           ]
         },
         {
-          "bloque": "cargaPlanoSIPE"
+          "bloque": "cargaPlanoSIPE",
+          "params": []
         },
         {
-          "bloque": "validacionPosteriorCarga"
+          "bloque": "validacionPosteriorCarga",
+          "params": []
         }
       ],
       "id": "auxilio-movilidad-masivo"
@@ -517,7 +528,8 @@
           ]
         },
         {
-          "bloque": "validacionPosteriorCarga"
+          "bloque": "validacionPosteriorCarga",
+          "params": []
         }
       ],
       "id": "registro-manual-horas-extras"
