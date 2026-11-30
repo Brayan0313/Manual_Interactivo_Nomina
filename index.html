@@ -915,13 +915,13 @@ function tarjetaPaso(p, s, i) {
     caja.append(h("label", {}, "Título del paso"), h("input", { value: s.titulo || "", oninput: e => { s.titulo = e.target.value; marcarSucio(); } }),
       h("label", {}, "Instrucciones"), ta, h("p", { class: "nota" }, "Cada Enter es un salto de línea. Las imágenes van después del texto y las notas después de las imágenes."), controlImagen(s), controlNotas(s),
       h("p", {}, h("button", { class: "b mini", onclick: () => {
-        if (!confirm("¿Convertir en paso común? Se perderá el texto de este paso.")) return;
-        const img = s.imagen, imgs = s.imagenes, notas = s.notas; Object.keys(s).forEach(k => delete s[k]); if (notas) s.notas = notas; s.bloque = D.bloques.find(b => areaDe(b) === areaDe(p))?.id || ""; s.params = []; if (img) s.imagen = img; if (imgs) s.imagenes = imgs; marcarSucio(); pintarEditor();
+        if (!confirm("¿Convertir en paso común? Se perderán el texto y las imágenes de este paso (las notas se conservan).")) return;
+        const notas = s.notas; Object.keys(s).forEach(k => delete s[k]); if (notas) s.notas = notas; s.bloque = D.bloques.find(b => areaDe(b) === areaDe(p))?.id || ""; s.params = []; marcarSucio(); pintarEditor();
       } }, "Cambiar a paso común")));
   } else {
     const b = D.bloques.find(x => x.id === s.bloque);
     caja.append(h("label", {}, "Bloque a usar"),
-      h("select", { value: s.bloque, onchange: e => { s.bloque = e.target.value; s.params = []; delete s.titulo; delete s.texto; delete s.personalizado; marcarSucio(); pintarEditor(); } },
+      h("select", { value: s.bloque, onchange: e => { s.bloque = e.target.value; s.params = []; delete s.titulo; delete s.texto; delete s.personalizado; delete s.imagen; delete s.imagenes; marcarSucio(); pintarEditor(); } },
         !b ? h("option", { value: s.bloque }, `(no existe: ${s.bloque})`) : null, D.bloques.filter(x => areaDe(x) === areaDe(p) || x.id === s.bloque).map(x => h("option", { value: x.id }, x.titulo))));
     if (b) {
       s.params = s.params || [];
