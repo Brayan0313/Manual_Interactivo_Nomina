@@ -470,23 +470,47 @@
       "pasos": [
         {
           "titulo": "Validar condiciones para la compensación de vacaciones",
-          "texto": "Verificar que el colaborador cumpla con las siguientes condiciones:\n- Contar con más de 30 días de vacaciones causadas.\n- Contar con autorización previa de Talento Humano.\n- Aplicar únicamente en situaciones de calamidad."
+          "texto": "Verificar que el colaborador cumpla con las siguientes condiciones:\n\n- Contar con más de <b>30 días </b>de vacaciones causadas.\n- Contar con autorización previa de <b>Talento Humano.</b>\n- Aplicar únicamente en situaciones de calamidad."
         },
         {
-          "titulo": "Recepción de autorización",
-          "texto": "Recibir el correo electrónico enviado por el área de Talento Humano mediante el cual se autoriza la compensación de vacaciones del colaborador."
+          "titulo": "Recepción de la solicitud",
+          "texto": "Recibir el correo electrónico enviado por el área de Talento humano mediante el cual se autoriza la compensación de vacaciones del colaborador."
         },
         {
           "titulo": "Consultar información contractual y calcular el valor",
-          "texto": "Acceder a SIPEC con el usuario y contraseña correspondiente e ingresar a la ruta ARCHIVOS > NOMINA > VINCULACIONES.\n\nIngresar la cédula del colaborador y seleccionar la opción \"Traer vinculación\". El sistema cargará automáticamente la información contractual.\n\nCon base en la información obtenida, calcular el valor de las vacaciones compensadas mediante la siguiente fórmula:\n\n(Salario Regular Original / 30) * Días que serán compensados\n\nPunto de control: verificar que la información contractual corresponda al colaborador y que el cálculo se haya realizado correctamente antes de continuar."
-        },
-        {
-          "titulo": "Registrar la novedad en SIPEC",
-          "texto": "Ingresar a la ruta TRANSACCIONES > NOVEDADES > PAGOS Y DEDUCCIONES.\n\nEn la ventana emergente:\n- Ingresar la cédula del colaborador.\n- En el campo Concepto, presionar F9 y seleccionar la novedad \"VACACIONES COMPENSADAS\".\n- Registrar el valor calculado en el paso anterior.\n- Registrar la cantidad de días de vacaciones a compensar.\n- Completar los demás campos requeridos y desplazarse hasta el final del registro utilizando la tecla TAB.\n\nNota: En los campos Fecha Inicio de novedad y Fecha final de novedad, introducir fechas corridas que sumen los días que van a ser causados.\n\nPunto de control: verificar que el concepto, valor, cantidad de días y fechas registradas coincidan con la solicitud autorizada."
+          "texto": "Acceder a SIPEC con el usuario y contraseña correspondiente e ingresar a la ruta <b><i>ARCHIVOS > NOMINA > VINCULACIONES</i></b>.\n\nIngresar la cédula del colaborador y seleccionar la opción \"<b>Traer vinculación</b>\". El sistema cargará automáticamente la información contractual.\n\nCon base en la información obtenida, calcular el valor de las vacaciones compensadas mediante la siguiente fórmula:\n\n<b>(Salario Regular Original / 30) * Días que serán compensados</b>\n\n<b>Punto de control</b>: verificar que la información contractual corresponda al colaborador y que el cálculo se haya realizado correctamente antes de continuar.",
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "<b>Punto de control</b>: Verificar que la información contractual corresponda al colaborador y que el cálculo se haya realizado correctamente"
+            }
+          ]
         },
         {
           "titulo": "Validar y guardar la novedad",
           "texto": "Validar la información registrada en el sistema. Una vez confirmada su exactitud, guardar la novedad para que quede registrada en SIPEC y sea considerada en el proceso de nómina correspondiente. Punto de control: verificar que el sistema haya almacenado correctamente la novedad y que esta se encuentre disponible para consulta."
+        },
+        {
+          "bloque": "registroManualSIPE",
+          "params": [
+            {
+              "nombre": "concepto",
+              "valor": "201"
+            }
+          ],
+          "notas": [
+            {
+              "tipo": "importante",
+              "texto": "•\tEn los campos <b>Fecha Inicio de Novedad</b> y <b>Fecha Final de Novedad</b> se deben registrar fechas corridas que sumen la totalidad de los días compensados.\n\n•\tPara completar el registro, desplazarse hasta el final utilizando la tecla <b>TAB</b>, verificando que todos los campos obligatorios hayan sido diligenciados correctamente."
+            },
+            {
+              "tipo": "aclaracion",
+              "texto": "Verificar que:\n•\tEl concepto seleccionado corresponda a <b>Vacaciones Compensadas.</b>\n•\tEl valor registrado coincida con el cálculo realizado.\n•\tLa cantidad de días corresponda a la solicitud autorizada.\n•\tLas fechas registradas sean correctas.\n•\tLa totalidad de los campos requeridos se encuentren diligenciados antes de guardar el registro."
+            }
+          ],
+          "imagenes": [
+            "img/vacaciones-compensadas-351a.webp"
+          ]
         }
       ],
       "id": "pago-dias-vacaciones"
