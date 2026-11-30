@@ -6,15 +6,15 @@
       "pasos": [
         {
           "titulo": "Descargar archivos y organizar en otro archivo.",
-          "texto": "1.\tVerificar la disponibilidad del archivo que contiene las claves de acceso a los documentos de horas laboradas.\n\n2.\tAcceder a la ruta correspondiente del período a procesar.\n\n3.\tAbrir cada archivo utilizando la contraseña correspondiente.\n\n4.\tIngresar a la hoja Horas Nómina.\n\n5.\tCopiar la siguiente información:\no\tCédula.\no\tNombre.\no\tNómina.\no\tOficio.\no\tNombre CECO.\n\n6.\tPegar la información en un archivo nuevo de trabajo.\n"
+          "texto": "1.\tVerificar la disponibilidad del archivo que contiene las claves de acceso a los documentos de horas laboradas.\n\n2.\tAcceder a la ruta correspondiente del período a procesar.\n\n3.\tAbrir cada archivo utilizando la contraseña correspondiente.\n\n4.\tIngresar a la hoja <b>Horas Nómina.</b>\n\n5.\tCopiar la siguiente información:\no\tCédula.\no\tNombre.\no\tNómina.\no\tOficio.\no\tNombre CECO.\n\n6.\tPegar la información en un archivo nuevo de trabajo."
         },
         {
           "titulo": "Bloqueo de períodos procesados",
-          "texto": "1.\tIngresar a la hoja HORAS HOMBRE de cada archivo.\n\n2.\tSeleccionar REVISAR > DESPROTEGER HOJA.\n\n3.\tIngresar la contraseña correspondiente.\n\n4.\tSeleccionar las fechas que hacen parte del cierre de nómina procesado.\n\n5.\tConfigurar las celdas como bloqueadas.\n\n6.\tProteger nuevamente la hoja.",
+          "texto": "1.\tIngresar a la hoja <b>HORAS HOMBRE</b> de cada archivo.\n\n2.\tSeleccionar <b>REVISAR > DESPROTEGER HOJA.</b>\n\n3.\tIngresar la contraseña correspondiente.\n\n4.\tSeleccionar las fechas que hacen parte del cierre de nómina procesado.\n\n5.\tConfigurar las celdas como bloqueadas.\n\n6.\tProteger nuevamente la hoja.",
           "notas": [
             {
               "tipo": "aclaracion",
-              "texto": "Punto de control\nVerificar que las fechas correspondientes al período procesado hayan quedado bloqueadas correctamente.\n"
+              "texto": "<b>Punto de control</b>: Verificar que las fechas correspondientes al período procesado hayan quedado bloqueadas correctamente."
             },
             {
               "tipo": "importante",
@@ -32,7 +32,7 @@
             }
           ],
           "titulo": "Validación de colaboradores mediante BUSCARV: {columna}",
-          "texto": "Crear las columnas donde se mostrará la información a consultar.\n\n1. Insertar la función BUSCARV.\n2. Configurar los parámetros:\n   - Valor buscado: cédula del colaborador.\n   - Matriz de búsqueda: base de datos general.\n   - Indicador de columna: el que corresponda a {columna}.\n   - Coincidencia: FALSO.\n3. Arrastrar la fórmula hasta el último registro.\n4. Verificar que todos los registros retornen información válida.\n5. Aplicar filtros para identificar posibles errores o registros sin coincidencias.\n6. Realizar la validación correspondiente según el dato consultado.",
+          "texto": "Crear las columnas donde se mostrará la información a consultar.\n\n1. Insertar la función <b>BUSCARV.</b>\n2. Configurar los parámetros:\n   - Valor buscado: cédula del colaborador.\n   - Matriz de búsqueda: base de datos general.\n   - Indicador de columna: el que corresponda a {columna}.\n   - Coincidencia: FALSO.\n3. Arrastrar la fórmula hasta el último registro.\n4. Verificar que todos los registros retornen información válida.\n5. Aplicar filtros para identificar posibles errores o registros sin coincidencias.\n6. Realizar la validación correspondiente según el dato consultado.",
           "imagen": "img/salario-del-colaborador-horas-extras-vaii.webp"
         },
         {
@@ -55,7 +55,7 @@
         },
         {
           "titulo": "Consolidación hojas de trabajo",
-          "texto": "1.\tDuplicar la hoja consolidada.\n\n2.\tRenombrar las hojas de la siguiente manera:\no\tCONSOLIDADO.\no\tCONSOLIDADO 2.\n\n3.\tTrabajar sobre la hoja CONSOLIDADO 2.\n\n4.\tEliminar:\no\tColaboradores temporales.\no\tColaboradores retirados.\no\tColumnas Oficio y Nombre CECO\n",
+          "texto": "1.\tDuplicar la hoja consolidada.\n\n2.\tRenombrar las hojas de la siguiente manera:\n<b>o\tCONSOLIDADO.\no\tCONSOLIDADO 2.\n</b>\n3.\tTrabajar sobre la hoja <b>CONSOLIDADO 2.</b>\n\n4.\tEliminar:\no\tColaboradores temporales.\no\tColaboradores retirados.\no\tColumnas Oficio y Nombre CECO",
           "bloque": "depuracionBasesTrabajo",
           "params": []
         },
@@ -65,34 +65,34 @@
         },
         {
           "titulo": "Calculo Permiso No Remunerado ( USAR PARA PROCESO DE PERMISO NO REMUNERADO )",
-          "texto": "Aplicar esta formula para el concepto de Permiso No Remunerado:\n\nPermiso No Remunerado (PNR)\n•\t(Salario / 210) * Horas Permiso No Remunerado\n"
+          "texto": "Aplicar esta formula para el concepto de Permiso No Remunerado:\n\nPermiso No Remunerado (PNR)\n•\t<b>(Salario / 210) * Horas Permiso No Remunerado</b>"
         },
         {
           "titulo": "Calcular Auxilio de movilidad ",
-          "texto": "Calcular el concepto de Auxilio de movilidad usando la siguiente formula:\n\nHoras Auxilio de Movilidad * 5530"
+          "texto": "Calcular el concepto de Auxilio de movilidad usando la siguiente formula:\n\n<b>Horas Auxilio de Movilidad * 5530</b>"
         },
         {
           "titulo": "Crear la columna REDONDEO PNR",
-          "texto": "En esta columna usar la función redondear de la siguiente manera: REDONDEAR (Permiso no remunerado,0)  "
+          "texto": "En esta columna usar la función redondear de la siguiente manera: <b>REDONDEAR (Permiso no remunerado,0)  </b>"
         },
         {
           "titulo": "Construcción plano HE",
-          "texto": "En la hoja CONSOLIDADO 2, aplicar inicialmente el filtro correspondiente a la empresa que se va a procesar.\nUna vez filtrada la empresa, procesar cada concepto de novedad de forma individual (RN, HED, HEN, FD, FN, HEDF, HEDN, PNR, AUXILIO DE MOVILIDAD, entre otros que apliquen).\nPara cada concepto:\n•\tAplicar filtro sobre la columna correspondiente.\n•\tExcluir los registros cuyo valor sea 0.\n•\tConservar únicamente los colaboradores que presenten valores para dicho concepto.\n•\tRegistrar la información resultante en la hoja PTERCERO del archivo PLANO HE.\n\nCompletar la hoja PTERCERO utilizando la siguiente estructura:\n",
+          "texto": "En la hoja<b> CONSOLIDADO 2</b>, aplicar inicialmente el filtro correspondiente a la empresa que se va a procesar.\nUna vez filtrada la empresa, procesar cada concepto de novedad de forma individual (RN, HED, HEN, FD, FN, HEDF, HEDN, PNR, AUXILIO DE MOVILIDAD, entre otros que apliquen).\nPara cada concepto:\n•\tAplicar filtro sobre la columna correspondiente.\n•\tExcluir los registros cuyo valor sea 0.\n•\tConservar únicamente los colaboradores que presenten valores para dicho concepto.\n•\tRegistrar la información resultante en la hoja PTERCERO del archivo PLANO HE.\n\nCompletar la hoja PTERCERO utilizando la siguiente estructura:",
           "notas": [
             {
               "tipo": "importante",
-              "texto": "Nota: ocultar las columnas de conceptos que no serán utilizadas (sin color en los encabezados) y conservar únicamente aquellas transformadas para el cargue."
+              "texto": "<b>Nota:</b> ocultar las columnas de conceptos que no serán utilizadas (sin color en los encabezados) y conservar únicamente aquellas transformadas para el cargue."
             },
             {
               "tipo": "aclaracion",
-              "texto": "Punto de control: verificar que cada concepto haya sido filtrado individualmente y que no se incluyan registros con valor 0 en la hoja PTERCERO."
+              "texto": "<b>Punto de control</b>: verificar que cada concepto haya sido filtrado individualmente y que no se incluyan registros con valor 0 en la hoja PTERCERO."
             }
           ],
           "imagen": "img/plano-he-formato-1mdy.webp"
         },
         {
           "titulo": "Completrar PLANO HE",
-          "texto": "Una vez completada la hoja PTERCERO del archivo PLANO HE, identificar la cantidad total de filas que contienen información.\n\nTomar el número de la última fila con datos y restar 1, ya que la primera fila corresponde a los encabezados de la tabla y no debe considerarse dentro de los registros a procesar.\n\nEl resultado obtenido corresponderá a la cantidad de registros que deben generarse en las hojas PLANO y FINAL del archivo PLANO HE.\n\nPosteriormente:\n1.\tAcceder a la hoja PLANO.\n\n2.\tSeleccionar la primera fila formulada.\n\n3.\tArrastrar la fórmula hasta completar la misma cantidad de registros calculada en la hoja PTERCERO.\n\n4.\tRepetir el mismo procedimiento en la hoja FINAL\nUna vez finalizado el proceso en las 3 hojas anteriores se procede a guardar el archivo en formato:\n•\tTexto (MS-DOS) (*.txt)\nUtilizar la nomenclatura:\n•\tHE_NOMBREEMPRESA.\n"
+          "texto": "Una vez completada la hoja <b>PTERCERO</b> del archivo <b>PLANO HE</b>, identificar la cantidad total de filas que contienen información.\n\nTomar el número de la última fila con datos y restar 1, ya que la primera fila corresponde a los encabezados de la tabla y no debe considerarse dentro de los registros a procesar.\n\nEl resultado obtenido corresponderá a la cantidad de registros que deben generarse en las hojas <b>PLANO</b> y<b> FINAL </b>del archivo <b>PLANO HE</b>.\n\nPosteriormente:\n1.\tAcceder a la hoja <b>PLANO</b>.\n\n2.\tSeleccionar la primera fila formulada.\n\n3.\tArrastrar la fórmula hasta completar la misma cantidad de registros calculada en la hoja PTERCERO.\n\n4.\tRepetir el mismo procedimiento en la hoja FINAL\nUna vez finalizado el proceso en las 3 hojas anteriores se procede a guardar el archivo en formato:\n•\t<b>Texto (MS-DOS) (*.txt)</b>\nUtilizar la nomenclatura:\n•\t<b>HE_NOMBREEMPRESA.</b>"
         },
         {
           "bloque": "cargaPlanoSIPE",
