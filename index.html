@@ -187,7 +187,7 @@ function derivar(d, conBorradores) {
     const ocultos = new Set(procs.filter(p => p.estado === "borrador").map(p => p.id));
     procs = procs.filter(p => !ocultos.has(p.id) && !ocultos.has(p.padre));
   }
-  PROCESOS = procs.map(p => ({ ...p, pasos: (p.pasos || []).map(s => ({ ...s, params: Object.fromEntries((s.params || []).map(x => [x.nombre, x.valor])) })) }));
+  PROCESOS = procs.map(p => ({ ...p, pasos: (p.pasos || []).map(s => esLegado(s) ? (({ bloque, ...r }) => r)(s) : s).map(s => ({ ...s, params: Object.fromEntries((s.params || []).map(x => [x.nombre, x.valor])) })) }));
 }
 const tagB = p => p.estado === "borrador" ? ' <span class="etq-b">BORRADOR</span>' : "";
 /* Borrador en el navegador (con protección por si el almacenamiento falla) */
@@ -203,6 +203,9 @@ const guardarImgs = () => { try { localStorage.setItem(LLAVE_IMG, JSON.stringify
 const srcImg = (r, previa) => (IMGS[r] && (previa || verBorrador)) ? IMGS[r] : r;
 /* Un paso común solo usa texto propio si se personalizó a propósito (marca «personalizado»). Textos sueltos de antes se ignoran. */
 const propioDe = s => s?.bloque && s.personalizado === true && ("texto" in s || "titulo" in s);
+/* Paso «de legado»: tiene un bloque marcado por error pero trae su propio título y texto (sin haberse personalizado).
+   En realidad es un paso propio del proceso: se muestra con su propio contenido y se le quita el bloque. */
+const esLegado = s => !!(s?.bloque && s.personalizado !== true && typeof s.texto === "string" && s.texto.trim() !== "");
 const imgsDe = o => { const l = o?.imagenes || []; return o?.imagen && !l.includes(o.imagen) ? [o.imagen, ...l] : [...l]; };   // acepta el formato antiguo (una imagen) y el nuevo (varias)
 const rutasUsadas = d => [...d.bloques.flatMap(imgsDe), ...d.procesos.flatMap(p => p.pasos.flatMap(imgsDe))].filter(Boolean);
 
@@ -771,7 +774,7 @@ function controlNotas(obj) {
   };
   dibujar(); return caja;
 }
-function controlImagen(obj) {
+function controlImagen(obj, titulo) {
   const caja = h("div", {});
   const poner = lista => { delete obj.imagen; if (lista.length) obj.imagenes = lista; else delete obj.imagenes; marcarSucio(); };
   const dibujar = () => {
@@ -791,7 +794,7 @@ function controlImagen(obj) {
       if (nuevas.length) poner([...lista, ...nuevas]);
       dibujar();
     } });
-    reponer(caja, h("label", {}, "Imágenes (opcional; puedes agregar varias)"),
+    reponer(caja, h("label", {}, titulo || "Imágenes (opcional; puedes agregar varias)"),
       lista.map((r, i) => h("div", { class: "fila", style: "margin:8px 0;align-items:flex-start" },
         h("img", { src: srcImg(r, true), alt: "Vista previa", style: "max-width:200px;max-height:130px;border-radius:6px;border:1px solid var(--linea)" }),
         h("div", { class: "crece" }, h("div", { class: "nota", style: "margin:0 0 6px" }, "Imagen " + (i + 1) + (IMGS[r] ? " · nueva: se descargará al publicar" : "")),
@@ -956,7 +959,11 @@ function tarjetaPaso(p, s, i) {
           h("button", { class: "b mini", onclick: () => { if (!confirm("¿Volver al texto original del bloque? Se perderá el texto propio de este paso.")) return; delete s.titulo; delete s.texto; delete s.personalizado; marcarSucio(); pintarEditor(); } }, "Volver al texto del bloque")));
       }
     }
-    caja.append(controlImagen(s), controlNotas(s));
+    const delBloque = b ? imgsDe(b) : [];
+    if (delBloque.length) caja.append(h("div", { class: "nota-ed nota-ed-acl", style: "margin-top:10px" },
+      h("p", { class: "nota", style: "margin:0 0 6px" }, imgsDe(s).length ? "Este paso tiene imágenes propias, así que NO muestra las del bloque." : "Imágenes del bloque: se ven en TODOS los procesos que usan este bloque. Se cambian en la pestaña «Pasos comunes». Si agregas imágenes aquí abajo, solo ese proceso las usará en lugar de estas."),
+      h("div", { class: "fila" }, delBloque.map(r => h("img", { src: srcImg(r, true), alt: "Imagen del bloque", style: "max-width:120px;max-height:80px;border-radius:6px;border:1px solid var(--linea)" })))));
+    caja.append(controlImagen(s, imgsDe(s).length ? "Imágenes solo de este proceso (reemplazan las del bloque)" : "Imágenes solo de este proceso (opcional)"), controlNotas(s));
   }
   return caja;
 }
@@ -1013,6 +1020,8 @@ Promise.all([cargar("datos/bloques.json"), cargar("datos/procesos.json"), cargar
     PUB = { bloques: b.bloques, procesos: p.procesos };
     const guardado = leerBorrador();
     D = guardado && guardado.bloques && guardado.procesos ? guardado : clonar(PUB);
+    { let n = 0; D.procesos.forEach(p => p.pasos.forEach(st => { if (esLegado(st)) { delete st.bloque; if (!/\{\w+\}/.test((st.titulo || "") + (st.texto || ""))) delete st.params; n++; } }));
+      if (n) { guardarBorrador(); mensajes = { ok: "Se corrigieron " + n + " pasos que tenían un paso común asignado por error pero ya traían su propio título y texto: ahora son pasos propios de su proceso. Revísalos y pulsa Publicar para guardar la corrección." }; } }
     window.addEventListener("hashchange", navegar);
     navegar();
   })
