@@ -51,7 +51,7 @@
   .etq-b { font-size: .7rem; font-weight: 700; background: #6b7280; color: #fff; border-radius: 5px; padding: 1px 7px; vertical-align: middle; }
   [hidden] { display: none !important; }
   .aviso { margin-top: 10px; padding: 9px 12px; border-radius: 8px; border-left: 4px solid; font-size: .95rem; white-space: pre-line; }
-  .aviso b { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+  .aviso .et { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
   .aviso-acl { background: #e8eefb; border-color: #14275a; color: #14275a; }
   .aviso-imp { background: #fdecee; border-color: #c8102e; color: #7a0b1f; }
   @media (prefers-color-scheme: dark) {
@@ -79,6 +79,7 @@
   .comun { display: inline-block; font-size: .8rem; color: var(--suave); margin-top: 8px; }
   .param { background: var(--param-fondo); color: var(--param-texto); border-radius: 5px; padding: 0 6px; font-weight: 600; }
   .imagen { margin-top: 10px; max-width: 100%; border-radius: 8px; display: block; }
+  .rt-ed b, .pasos b, .aviso b { font-weight: 700; }
   .banner { background: var(--rojo); color: #fff; padding: 8px 16px; text-align: center; font-weight: 600; }
   .banner button { margin-left: 10px; font: inherit; border: 1px solid #fff; background: none; color: #fff; border-radius: 6px; padding: 2px 10px; cursor: pointer; }
 
@@ -95,6 +96,14 @@
   .ed button.b.pel { border-color:var(--rojo); color:var(--rojo); }
   .ed button.b.mini { padding:3px 9px; font-size:.85rem; }
   .ed button.b:disabled { opacity:.45; cursor:default; }
+  .ed .rt { margin:2px 0 8px; }
+  .ed .rt-bar { display:flex; gap:6px; align-items:center; flex-wrap:wrap; position:sticky; top:0; z-index:5; background:var(--tarjeta); border:1.5px solid var(--linea); border-bottom:0; border-radius:8px 8px 0 0; padding:6px 8px; }
+  .ed .rt-b { font:inherit; min-width:34px; padding:3px 9px; border:1.5px solid var(--linea); background:var(--tarjeta); color:var(--titulo); border-radius:6px; cursor:pointer; }
+  .ed .rt-b.on { background:var(--acento); color:#fff; border-color:var(--acento); }
+  .ed .rt-ed { border:1.5px solid var(--linea); border-radius:0 0 8px 8px; padding:8px 10px; background:var(--tarjeta); white-space:pre-wrap; overflow-wrap:anywhere; outline:none; line-height:1.45; }
+  .ed .rt-ed:focus { border-color:var(--acento); }
+  .ed .rt-ayuda { font-size:.8rem; color:var(--suave); }
+  .ed .rt-ed mark { background:#ffe38a; color:#1a2433; }
   .ed .item { display:flex; gap:10px; align-items:center; background:var(--tarjeta); border:1.5px solid var(--linea); border-radius:10px; padding:10px 14px; margin-bottom:8px; }
   .ed .item .txt { flex:1; cursor:pointer; min-width:0; }
   .ed .item .txt strong { display:block; color:var(--titulo); }
@@ -155,8 +164,20 @@ let BLOQUES = {}, PROCESOS = [];
 
 const clonar = o => JSON.parse(JSON.stringify(o));
 const limpiar = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* Formato del texto: negrita <b>, cursiva <i>, subrayado <u>, tachado <s> y resaltado <mark>.
+   Solo esas marcas se dejan pasar; cualquier otra cosa se muestra como texto. */
+function formato(html) {
+  const pila = [];
+  const sal = html.replace(/&lt;(\/?)(b|i|u|s|mark)&gt;/g, (m, c, t) => {
+    if (!c) { pila.push(t); return `<${t}>`; }
+    if (pila[pila.length - 1] === t) { pila.pop(); return `</${t}>`; }
+    return "";
+  });
+  return sal + pila.reverse().map(t => `</${t}>`).join("");
+}
+const sinFormato = t => String(t ?? "").replace(/<\/?(b|i|u|s|mark)>/g, "");
 function rellenar(plantilla, params = {}) {
-  return limpiar(plantilla).replace(/\{(\w+)\}/g, (_, k) => k in params ? `<span class="param">${limpiar(params[k])}</span>` : `{${k}}`);
+  return formato(limpiar(plantilla).replace(/\{(\w+)\}/g, (_, k) => k in params ? `<span class="param">${limpiar(params[k])}</span>` : `{${k}}`));
 }
 /* Convierte los datos crudos en lo que usa el lector */
 function derivar(d, conBorradores) {
@@ -180,7 +201,8 @@ const LLAVE_IMG = "manual-imagenes-v1";
 let IMGS = {}; try { IMGS = JSON.parse(localStorage.getItem(LLAVE_IMG)) || {}; } catch {}
 const guardarImgs = () => { try { localStorage.setItem(LLAVE_IMG, JSON.stringify(IMGS)); return true; } catch { return false; } };
 const srcImg = (r, previa) => (IMGS[r] && (previa || verBorrador)) ? IMGS[r] : r;
-const rutasUsadas = d => [...d.bloques.map(b => b.imagen), ...d.procesos.flatMap(p => p.pasos.map(s => s.imagen))].filter(Boolean);
+const imgsDe = o => { const l = o?.imagenes || []; return o?.imagen && !l.includes(o.imagen) ? [o.imagen, ...l] : [...l]; };   // acepta el formato antiguo (una imagen) y el nuevo (varias)
+const rutasUsadas = d => [...d.bloques.flatMap(imgsDe), ...d.procesos.flatMap(p => p.pasos.flatMap(imgsDe))].filter(Boolean);
 
 /* Áreas del manual. Los procesos y pasos comunes sin campo "area" se consideran de Nómina. */
 const AREAS = [{ id: "nomina", nombre: "Nómina" }, { id: "contratacion", nombre: "Contratación" }];
@@ -196,26 +218,26 @@ function crearBotonAdmin() {
 /* ================= LECTOR ================= */
 function pintarPaso(paso) {
   const prm = paramsEfectivos(paso);
-  let titulo, texto, imagen = "", etiqueta = "";
+  let titulo, texto, imgs = [], etiqueta = "";
   if (paso.bloque) {
     const b = BLOQUES[paso.bloque];
     if (!b) return `<li><h3>Falta el bloque: ${limpiar(paso.bloque)}</h3><p>Revisa que este bloque exista, escrito igual.</p></li>`;
     titulo = rellenar(paso.titulo || b.titulo, prm); texto = rellenar(paso.texto || b.texto, prm);   // texto propio del paso, si lo tiene
-    imagen = paso.imagen || b.imagen || ""; etiqueta = '<span class="comun">Paso común a varios procesos</span>';
+    imgs = imgsDe(paso).length ? imgsDe(paso) : imgsDe(b); etiqueta = '<span class="comun">Paso común a varios procesos</span>';
   } else {
-    titulo = rellenar(paso.titulo, paso.params); texto = rellenar(paso.texto, paso.params); imagen = paso.imagen || "";
+    titulo = rellenar(paso.titulo, paso.params); texto = rellenar(paso.texto, paso.params); imgs = imgsDe(paso);
   }
-  const media = imagen ? `<img class="imagen" src="${limpiar(srcImg(imagen))}" alt="Captura del paso">` : "";
+  const media = imgs.map(r => `<img class="imagen" src="${limpiar(srcImg(r))}" alt="Captura del paso">`).join("");
   const notas = [...(paso.bloque ? (BLOQUES[paso.bloque]?.notas || []) : []), ...(paso.notas || [])]   // primero las del bloque, luego las propias de este proceso
-    .map(n => `<div class="aviso ${n.tipo === "importante" ? "aviso-imp" : "aviso-acl"}"><b>${n.tipo === "importante" ? "Importante" : "Nota"}</b>${rellenar(n.texto, prm)}</div>`).join("");
-  return `<li><h3>${titulo}</h3><p>${texto}</p>${notas}${media}${etiqueta}</li>`;
+    .map(n => `<div class="aviso ${n.tipo === "importante" ? "aviso-imp" : "aviso-acl"}"><span class="et">${n.tipo === "importante" ? "Importante" : "Nota"}</span>${rellenar(n.texto, prm)}</div>`).join("");
+  return `<li><h3>${titulo}</h3><p>${texto}</p>${media}${notas}${etiqueta}</li>`;
 }
 /* ===== BÚSQUEDA: por nombre y por palabras dentro de los pasos (incluye el texto de los pasos comunes) ===== */
 /* Cada bloque puede definir sus datos variables con una etiqueta clara y un valor por defecto:
    parametros: [{ nombre, etiqueta, defecto }]. El paso solo escribe el valor si quiere cambiar el defecto. */
 const defectosDe = b => Object.fromEntries((b?.parametros || []).filter(x => x.defecto).map(x => [x.nombre, x.defecto]));
 const paramsEfectivos = s => s.bloque ? { ...defectosDe(BLOQUES[s.bloque]), ...(s.params || {}) } : (s.params || {});
-const textoPlano = (t, params = {}) => String(t ?? "").replace(/\{(\w+)\}/g, (_, k) => k in params ? params[k] : "");
+const textoPlano = (t, params = {}) => sinFormato(t).replace(/\{(\w+)\}/g, (_, k) => k in params ? params[k] : "");
 function piezasProceso(p) {
   const piezas = [{ donde: "", texto: p.nombre }, { donde: "", texto: p.resumen || "" }];
   p.pasos.forEach((s, i) => {
@@ -594,7 +616,7 @@ function pintarEditor() {
   const cuerpo = h("div", {});
   const tabs = h("div", { class: "tabs" }, [["procesos", "Procesos"], ["bloques", "Pasos comunes (bloques)"], ["ayuda", "Cómo publicar"], ["herramientas", "Herramientas"], ["publicacion", "Publicación"], ["seguridad", "Clave de administrador"]]
     .map(([k, t]) => h("button", { class: pestana === k ? "activa" : "", onclick: () => { pestana = k; mensajes = {}; pintarEditor(); } }, t)));
-  app.className = "ed";
+  app.className = "ed"; app.style.minHeight = app.offsetHeight + "px";   // evita que la página se encoja un instante y el navegador suba la pantalla
   app.replaceChildren(
     h("div", { class: "fila", style: "margin-bottom:10px" },
       h("button", { class: "b", onclick: () => { fijarAdmin(false); app.className = ""; location.hash = ""; } }, "Cerrar sesión de administrador"),
@@ -603,7 +625,7 @@ function pintarEditor() {
   cuerpo.append(...cajas());
   ({ procesos: vistaProcesos, bloques: vistaBloques, ayuda: vistaAyuda, seguridad: vistaSeguridad, publicacion: vistaPublicacion, herramientas: vistaHerramientas })[pestana](cuerpo);
   actualizarBarra();
-  window.scrollTo(0, y);
+  window.scrollTo(0, y); app.style.minHeight = "";
 }
 function cajas() {
   const l = [];
@@ -686,12 +708,56 @@ function cajaParametros(b) {
   };
   caja.refrescar = dibujar; dibujar(); return caja;
 }
+/* ----- Texto con formato: se selecciona lo que se quiere cambiar y arriba están las opciones ----- */
+const aHtml = t => formato(limpiar(t)).replace(/\n/g, "<br>");
+function aTexto(raiz) {   // de lo que se ve en pantalla al texto guardado (con <b>, <i>, <u>, <s>, <mark>)
+  let s = ""; const nl = () => { if (s && !s.endsWith("\n")) s += "\n"; };
+  (function rec(n) {
+    n.childNodes.forEach(c => {
+      if (c.nodeType === 3) { s += c.nodeValue.replace(/\u00a0/g, " "); return; }
+      if (c.nodeType !== 1) return;
+      const e = c.nodeName.toLowerCase(), st = c.style || {}, deco = (st.textDecorationLine || "") + (st.textDecoration || ""), t = [];
+      if (e === "br") { s += "\n"; return; }
+      if (e === "b" || e === "strong" || st.fontWeight === "bold" || parseInt(st.fontWeight) >= 600) t.push("b");
+      if (e === "i" || e === "em" || st.fontStyle === "italic") t.push("i");
+      if (e === "u" || deco.includes("underline")) t.push("u");
+      if (e === "s" || e === "strike" || e === "del" || deco.includes("line-through")) t.push("s");
+      if (e === "mark" || (st.backgroundColor && st.backgroundColor !== "transparent" && st.backgroundColor !== "rgba(0, 0, 0, 0)")) t.push("mark");
+      if (e === "div" || e === "p" || e === "li") nl();
+      t.forEach(x => s += "<" + x + ">"); rec(c); t.slice().reverse().forEach(x => s += "</" + x + ">");
+    });
+  })(raiz);
+  let ant; do { ant = s; s = s.replace(/<(b|i|u|s|mark)><\/\1>/g, "").replace(/<\/(b|i|u|s|mark)><\1>/g, ""); } while (s !== ant);
+  return s.replace(/\n+$/, "");
+}
+document.addEventListener("selectionchange", () => {   // marca los botones que están activos en el texto seleccionado
+  const a = document.activeElement, ed = a && a.closest && a.closest(".rt-ed"); if (!ed) return;
+  ed.parentElement.querySelectorAll("[data-cmd]").forEach(b => b.classList.toggle("on", document.queryCommandState(b.dataset.cmd)));
+});
+function editorRico(valor, alCambiar, alto = 110) {
+  const sincro = () => alCambiar(aTexto(ed));
+  const ed = h("div", { class: "rt-ed", contenteditable: "true", role: "textbox", "aria-multiline": "true", style: "min-height:" + alto + "px",
+    oninput: sincro,
+    onpaste: e => { e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text/plain")); } });   // se pega sin formato raro
+  ed.innerHTML = aHtml(valor || "");
+  const orden = (c, arg) => { ed.focus(); document.execCommand("styleWithCSS", false, c === "hiliteColor"); document.execCommand(c, false, arg); document.execCommand("styleWithCSS", false, false); sincro(); };
+  const bt = (cmd, txt, tip, st, fn) => h("button", { type: "button", class: "rt-b", "data-cmd": cmd, title: tip, style: st, onmousedown: e => e.preventDefault(), onclick: fn || (() => orden(cmd)) }, txt);
+  const barra = h("div", { class: "rt-bar" },
+    bt("bold", "B", "Negrita (Ctrl+B)", "font-weight:700"), bt("italic", "I", "Cursiva (Ctrl+I)", "font-style:italic"),
+    bt("underline", "U", "Subrayado (Ctrl+U)", "text-decoration:underline"), bt("strikeThrough", "S", "Tachado", "text-decoration:line-through"),
+    bt("hiliteColor", "Resaltar", "Resaltar con marcador (vuelve a pulsar para quitarlo)", "background:#ffe38a;color:#1a2433", () => {
+      document.execCommand("styleWithCSS", false, true); const v = document.queryCommandValue("hiliteColor") || "";
+      orden("hiliteColor", /transparent|rgba\(0, 0, 0, 0\)|^$/.test(v) ? "#ffe38a" : "transparent"); }),
+    bt("removeFormat", "Quitar formato", "Quita el formato del texto seleccionado", ""),
+    h("span", { class: "rt-ayuda" }, "Selecciona el texto y elige una opción"));
+  return h("div", { class: "rt" }, barra, ed);
+}
 function controlNotas(obj) {
   const caja = h("div", {});
   const dibujar = () => {
     reponer(caja, h("label", {}, "Notas y aclaraciones (opcional)"),
       (obj.notas || []).map((n, i) => {
-        const ta = h("textarea", { style: "min-height:64px", placeholder: "Escribe la aclaración o lo importante que se debe tener en cuenta", oninput: e => { n.texto = e.target.value; marcarSucio(); } }); ta.value = n.texto || "";
+        const ta = editorRico(n.texto, v => { n.texto = v; marcarSucio(); }, 64);
         return h("div", { class: "nota-ed " + (n.tipo === "importante" ? "nota-ed-imp" : "nota-ed-acl") },
           h("div", { class: "fila", style: "margin-bottom:6px" },
             h("select", { value: n.tipo === "importante" ? "importante" : "aclaracion", style: "width:auto", onchange: e => { n.tipo = e.target.value; marcarSucio(); dibujar(); } },
@@ -705,25 +771,36 @@ function controlNotas(obj) {
 }
 function controlImagen(obj) {
   const caja = h("div", {});
+  const poner = lista => { delete obj.imagen; if (lista.length) obj.imagenes = lista; else delete obj.imagenes; marcarSucio(); };
   const dibujar = () => {
-    const arch = h("input", { type: "file", accept: "image/*", onchange: async e => {
-      const f = e.target.files[0]; if (!f) return;
+    const lista = imgsDe(obj);
+    const arch = h("input", { type: "file", accept: "image/*", multiple: true, onchange: async e => {
+      const fs = [...e.target.files]; if (!fs.length) return; const nuevas = [];
       try {
-        const d = await reducirImagen(f), ext = d.startsWith("data:image/webp") ? "webp" : "png";
-        const base = f.name.replace(/\.[^.]+$/, "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "captura";
-        const ruta = `img/${base}-${Math.random().toString(36).slice(2, 6)}.${ext}`;
-        IMGS[ruta] = d;
-        if (!guardarImgs()) { delete IMGS[ruta]; alert("No hay más espacio en el navegador para imágenes sin publicar. Publica (descarga y sube) las que ya agregaste y vuelve a intentar."); return; }
-        obj.imagen = ruta; marcarSucio(); dibujar();
+        for (const f of fs) {
+          const d = await reducirImagen(f), ext = d.startsWith("data:image/webp") ? "webp" : "png";
+          const base = f.name.replace(/\.[^.]+$/, "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "captura";
+          const ruta = `img/${base}-${Math.random().toString(36).slice(2, 6)}.${ext}`;
+          IMGS[ruta] = d;
+          if (!guardarImgs()) { delete IMGS[ruta]; alert("No hay más espacio en el navegador para imágenes sin publicar. Publica (descarga y sube) las que ya agregaste y vuelve a intentar."); break; }
+          nuevas.push(ruta);
+        }
       } catch (err) { alert(err.message); }
+      if (nuevas.length) poner([...lista, ...nuevas]);
+      dibujar();
     } });
-    caja.replaceChildren(...[h("label", {}, "Imagen (opcional)"),
-      obj.imagen ? h("img", { src: srcImg(obj.imagen, true), alt: "Vista previa", style: "max-width:260px;max-height:160px;border-radius:6px;border:1px solid var(--linea);display:block;margin:6px 0" }) : null,
-      obj.imagen && IMGS[obj.imagen] ? h("p", { class: "nota" }, "Imagen nueva: se descargará al publicar.") : null,
-      h("div", { class: "fila" }, h("div", { class: "crece" }, arch),
-        obj.imagen ? h("button", { class: "b mini pel", onclick: () => { delete obj.imagen; marcarSucio(); dibujar(); } }, "Quitar imagen") : null),
+    reponer(caja, h("label", {}, "Imágenes (opcional; puedes agregar varias)"),
+      lista.map((r, i) => h("div", { class: "fila", style: "margin:8px 0;align-items:flex-start" },
+        h("img", { src: srcImg(r, true), alt: "Vista previa", style: "max-width:200px;max-height:130px;border-radius:6px;border:1px solid var(--linea)" }),
+        h("div", { class: "crece" }, h("div", { class: "nota", style: "margin:0 0 6px" }, "Imagen " + (i + 1) + (IMGS[r] ? " · nueva: se descargará al publicar" : "")),
+          h("div", { class: "fila" },
+            h("button", { class: "b mini", disabled: i === 0, onclick: () => { const l = [...lista]; [l[i - 1], l[i]] = [l[i], l[i - 1]]; poner(l); dibujar(); } }, "↑"),
+            h("button", { class: "b mini", disabled: i === lista.length - 1, onclick: () => { const l = [...lista]; [l[i + 1], l[i]] = [l[i], l[i + 1]]; poner(l); dibujar(); } }, "↓"),
+            h("button", { class: "b mini pel", onclick: () => { poner(lista.filter((_, k) => k !== i)); dibujar(); } }, "Quitar"))))),
+      lista.length > 1 ? h("p", { class: "nota" }, "Se muestran en este orden, después del texto y antes de las notas.") : null,
+      h("label", {}, lista.length ? "Agregar otra imagen" : "Agregar imagen"), arch,
       h("label", {}, "O escribe la ruta de una imagen que ya esté en el repositorio"),
-      h("input", { value: obj.imagen && !IMGS[obj.imagen] ? obj.imagen : "", placeholder: "img/paso-sipec.png", onchange: e => { const v = e.target.value.trim(); if (v) obj.imagen = v; else delete obj.imagen; marcarSucio(); dibujar(); } })].filter(Boolean));
+      h("input", { value: "", placeholder: "img/paso-sipec.png", onchange: e => { const v = e.target.value.trim(); if (v) { poner([...lista, v]); dibujar(); } } }));
   };
   dibujar(); return caja;
 }
@@ -760,7 +837,7 @@ function vistaProcesos(el) {
   function dibujar() {
     const q = normaliza(busquedaEd);
     const base = (q ? D.procesos : D.procesos.filter(x => areaDe(x) === areaEd))
-      .filter(p => !q || normaliza(p.nombre + " " + (p.resumen || "") + " " + p.pasos.map(s => (s.titulo || "") + " " + (s.texto || "") + " " + (s.notas || []).map(n => n.texto).join(" ")).join(" ")).includes(q));
+      .filter(p => !q || normaliza(sinFormato(p.nombre + " " + (p.resumen || "") + " " + p.pasos.map(s => (s.titulo || "") + " " + (s.texto || "") + " " + (s.notas || []).map(n => n.texto).join(" ")).join(" "))).includes(q));
     const est = new Map(base.map(p => [p, estadoProceso(p)]));
     const cuenta = k => k === "todos" ? base.length : base.filter(p => est.get(p).k === k).length;
     chips.replaceChildren(...[["todos", "Todos"], ["publicado", "Publicados"], ["borrador", "En borrador"]].map(([k, t]) =>
@@ -829,12 +906,12 @@ function tarjetaPaso(p, s, i) {
       h("button", { class: "b mini", disabled: i === p.pasos.length - 1, onclick: () => { mover(p.pasos, i, 1); pintarEditor(); } }, "↓"),
       h("button", { class: "b mini pel", onclick: () => { if (!confirm("¿Eliminar este paso?")) return; p.pasos.splice(i, 1); marcarSucio(); pintarEditor(); } }, "Eliminar")));
   if (!esBloque) {
-    const ta = h("textarea", { oninput: e => { s.texto = e.target.value; marcarSucio(); } }); ta.value = s.texto || "";
+    const ta = editorRico(s.texto, v => { s.texto = v; marcarSucio(); });
     caja.append(h("label", {}, "Título del paso"), h("input", { value: s.titulo || "", oninput: e => { s.titulo = e.target.value; marcarSucio(); } }),
-      h("label", {}, "Instrucciones"), ta, h("p", { class: "nota" }, "Cada Enter es un salto de línea."), controlNotas(s), controlImagen(s),
+      h("label", {}, "Instrucciones"), ta, h("p", { class: "nota" }, "Cada Enter es un salto de línea. Las imágenes van después del texto y las notas después de las imágenes."), controlImagen(s), controlNotas(s),
       h("p", {}, h("button", { class: "b mini", onclick: () => {
         if (!confirm("¿Convertir en paso común? Se perderá el texto de este paso.")) return;
-        const img = s.imagen, notas = s.notas; Object.keys(s).forEach(k => delete s[k]); if (notas) s.notas = notas; s.bloque = D.bloques.find(b => areaDe(b) === areaDe(p))?.id || ""; s.params = []; if (img) s.imagen = img; marcarSucio(); pintarEditor();
+        const img = s.imagen, imgs = s.imagenes, notas = s.notas; Object.keys(s).forEach(k => delete s[k]); if (notas) s.notas = notas; s.bloque = D.bloques.find(b => areaDe(b) === areaDe(p))?.id || ""; s.params = []; if (img) s.imagen = img; if (imgs) s.imagenes = imgs; marcarSucio(); pintarEditor();
       } }, "Cambiar a paso común")));
   } else {
     const b = D.bloques.find(x => x.id === s.bloque);
@@ -849,7 +926,7 @@ function tarjetaPaso(p, s, i) {
       const vista = h("details", { style: "margin:10px 0" }, h("summary", { style: "cursor:pointer;font-weight:600;color:var(--titulo)" }, "Ver el texto completo de este paso"), pre);
       const refrescarVista = () => {   // texto final tal como lo verá el lector (con los datos ya puestos)
         const prm = { ...defectosDe(b), ...Object.fromEntries(s.params.map(x => [x.nombre, x.valor])) }, e = efectivo(), rep = t => String(t ?? "").replace(/\{(\w+)\}/g, (m, n) => n in prm ? prm[n] : m);
-        pre.textContent = rep(e.titulo) + "\n\n" + rep(e.texto);
+        pre.innerHTML = rellenar(e.titulo, prm) + "\n\n" + rellenar(e.texto, prm);
       };
       const dibujarPar = () => {
         const nec = paramsDe(efectivo());
@@ -868,7 +945,7 @@ function tarjetaPaso(p, s, i) {
       if (!personal) caja.append(h("p", { style: "margin:4px 0" }, h("button", { class: "b mini", onclick: () => { s.titulo = b.titulo; s.texto = b.texto; marcarSucio(); pintarEditor(); } }, "Personalizar el texto solo en este proceso")),
         h("p", { class: "nota", style: "margin-top:0" }, "Úsalo si en este proceso necesitas explicar algo distinto. El texto del bloque se copia aquí para que lo adaptes; los demás procesos no cambian."));
       else {
-        const ta = h("textarea", { style: "min-height:140px", oninput: e => { s.texto = e.target.value; marcarSucio(); dibujarPar(); } }); ta.value = s.texto ?? b.texto;
+        const ta = editorRico(s.texto ?? b.texto, v => { s.texto = v; marcarSucio(); dibujarPar(); }, 140);
         caja.append(h("div", { class: "nota-ed nota-ed-imp" },
           h("p", { class: "nota", style: "margin:0 0 4px" }, "Este paso usa un texto propio de este proceso. Si luego cambias el bloque original, este texto no se actualiza."),
           h("label", {}, "Título (solo en este proceso)"), h("input", { value: s.titulo ?? b.titulo, oninput: e => { s.titulo = e.target.value; marcarSucio(); dibujarPar(); } }),
@@ -877,7 +954,7 @@ function tarjetaPaso(p, s, i) {
           h("button", { class: "b mini", onclick: () => { if (!confirm("¿Volver al texto original del bloque? Se perderá el texto propio de este paso.")) return; delete s.titulo; delete s.texto; marcarSucio(); pintarEditor(); } }, "Volver al texto del bloque")));
       }
     }
-    caja.append(controlNotas(s), controlImagen(s));
+    caja.append(controlImagen(s), controlNotas(s));
   }
   return caja;
 }
@@ -896,7 +973,7 @@ function vistaBloques(el) {
   const caja = h("div", {}); el.append(buscador, caja);
   function dibujar() {
     const q = normaliza(busquedaBl);
-    const lista = (q ? D.bloques : D.bloques.filter(b => areaDe(b) === areaEd)).filter(b => !q || normaliza(b.titulo + " " + b.texto).includes(q));
+    const lista = (q ? D.bloques : D.bloques.filter(b => areaDe(b) === areaEd)).filter(b => !q || normaliza(sinFormato(b.titulo + " " + b.texto)).includes(q));
     const moverEn = (b, dir) => { const k = lista.indexOf(b), o = lista[k + dir]; if (!o) return; mover(D.bloques, D.bloques.indexOf(b), D.bloques.indexOf(o) - D.bloques.indexOf(b)); pintarEditor(); };
     reponer(caja,
       !lista.length ? h("p", { class: "nota" }, q ? "No hay pasos comunes que coincidan con la búsqueda." : "Aún no hay pasos comunes en esta área.") : null,
@@ -909,13 +986,13 @@ function vistaBloques(el) {
 }
 function editorBloque(el, b) {
   const usos = D.procesos.filter(p => p.pasos.some(s => s.bloque === b.id));
-  const ta = h("textarea", { oninput: e => { b.texto = e.target.value; marcarSucio(); const cp = document.getElementById("cajaParams"); if (cp && cp.refrescar) cp.refrescar(); } }); ta.value = b.texto || "";
+  const ta = editorRico(b.texto, v => { b.texto = v; marcarSucio(); const cp = document.getElementById("cajaParams"); if (cp && cp.refrescar) cp.refrescar(); }, 140);
   el.append(h("button", { class: "b", onclick: () => { selBloque = null; pintarEditor(); } }, "‹ Volver a la lista"),
     h("div", { class: "tarjeta", style: "margin-top:12px" },
       h("label", {}, "Título del paso"), h("input", { value: b.titulo, oninput: e => { b.titulo = e.target.value; autoIdBloque(b); const c = document.getElementById("idint"); if (c) c.textContent = b.id; marcarSucio(); const cp = document.getElementById("cajaParams"); if (cp && cp.refrescar) cp.refrescar(); } }),
       h("label", {}, "Instrucciones"), ta,
       h("p", { class: "nota" }, "Para valores que cambian en cada proceso escribe el nombre entre llaves, por ejemplo ", h("code", {}, "{archivo}"), ". Cada proceso que use el bloque indicará el valor."),
-      cajaParametros(b), controlNotas(b), controlImagen(b), h("p", { class: "nota" }, "Identificador interno (automático, no necesitas tocarlo): ", h("code", { id: "idint" }, b.id))),
+      cajaParametros(b), controlImagen(b), controlNotas(b), h("p", { class: "nota" }, "Identificador interno (automático, no necesitas tocarlo): ", h("code", { id: "idint" }, b.id))),
     h("h3", {}, "Procesos que usan este bloque"), usos.length ? h("ul", {}, usos.map(p => h("li", {}, p.nombre))) : h("p", { class: "nota" }, "Ninguno todavía."),
     h("hr", { style: "margin:26px 0 14px;border:0;border-top:1px solid var(--linea)" }),
     h("button", { class: "b pel", onclick: () => {
