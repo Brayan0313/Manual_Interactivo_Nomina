@@ -17,20 +17,8 @@
             }
           ],
           "titulo": "Validación de colaboradores mediante BUSCARV: {columna}",
-          "texto": "Crear las columnas donde se mostrará la información a consultar.\n\n1. Insertar la función BUSCARV.\n2. Configurar los parámetros:\n   - Valor buscado: cédula del colaborador.\n   - Matriz de búsqueda: base de datos general.\n   - Indicador de columna: el que corresponda a {columna}.\n   - Coincidencia: FALSO.\n3. Arrastrar la fórmula hasta el último registro.\n4. Verificar que todos los registros retornen información válida.\n5. Aplicar filtros para identificar posibles errores o registros sin coincidencias.\n6. Realizar la validación correspondiente según el dato consultado."
-        },
-        {
-          "bloque": "buscarv",
-          "params": [
-            {
-              "nombre": "novedad",
-              "valor": "Horas Extras"
-            },
-            {
-              "nombre": "columna",
-              "valor": "Estado del colaborador"
-            }
-          ]
+          "texto": "Crear las columnas donde se mostrará la información a consultar.\n\n1. Insertar la función BUSCARV.\n2. Configurar los parámetros:\n   - Valor buscado: cédula del colaborador.\n   - Matriz de búsqueda: base de datos general.\n   - Indicador de columna: el que corresponda a {columna}.\n   - Coincidencia: FALSO.\n3. Arrastrar la fórmula hasta el último registro.\n4. Verificar que todos los registros retornen información válida.\n5. Aplicar filtros para identificar posibles errores o registros sin coincidencias.\n6. Realizar la validación correspondiente según el dato consultado.",
+          "imagen": "img/salario-del-colaborador-horas-extras-vaii.webp"
         },
         {
           "bloque": "buscarv",
@@ -43,7 +31,8 @@
               "nombre": "columna",
               "valor": "Salario del colaborador"
             }
-          ]
+          ],
+          "imagen": "img/salario-del-colaborador-horas-extras-2t3v.webp"
         },
         {
           "bloque": "gestionTemporales",
