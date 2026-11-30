@@ -201,6 +201,8 @@ const LLAVE_IMG = "manual-imagenes-v1";
 let IMGS = {}; try { IMGS = JSON.parse(localStorage.getItem(LLAVE_IMG)) || {}; } catch {}
 const guardarImgs = () => { try { localStorage.setItem(LLAVE_IMG, JSON.stringify(IMGS)); return true; } catch { return false; } };
 const srcImg = (r, previa) => (IMGS[r] && (previa || verBorrador)) ? IMGS[r] : r;
+/* Un paso común solo usa texto propio si se personalizó a propósito (marca «personalizado»). Textos sueltos de antes se ignoran. */
+const propioDe = s => s?.bloque && s.personalizado === true && ("texto" in s || "titulo" in s);
 const imgsDe = o => { const l = o?.imagenes || []; return o?.imagen && !l.includes(o.imagen) ? [o.imagen, ...l] : [...l]; };   // acepta el formato antiguo (una imagen) y el nuevo (varias)
 const rutasUsadas = d => [...d.bloques.flatMap(imgsDe), ...d.procesos.flatMap(p => p.pasos.flatMap(imgsDe))].filter(Boolean);
 
@@ -222,7 +224,7 @@ function pintarPaso(paso) {
   if (paso.bloque) {
     const b = BLOQUES[paso.bloque];
     if (!b) return `<li><h3>Falta el bloque: ${limpiar(paso.bloque)}</h3><p>Revisa que este bloque exista, escrito igual.</p></li>`;
-    titulo = rellenar(paso.titulo || b.titulo, prm); texto = rellenar(paso.texto || b.texto, prm);   // texto propio del paso, si lo tiene
+    const pr = propioDe(paso); titulo = rellenar(pr ? paso.titulo || b.titulo : b.titulo, prm); texto = rellenar(pr ? paso.texto || b.texto : b.texto, prm);   // texto propio del paso, si lo tiene
     imgs = imgsDe(paso).length ? imgsDe(paso) : imgsDe(b); etiqueta = '<span class="comun">Paso común a varios procesos</span>';
   } else {
     titulo = rellenar(paso.titulo, paso.params); texto = rellenar(paso.texto, paso.params); imgs = imgsDe(paso);
@@ -242,7 +244,7 @@ function piezasProceso(p) {
   const piezas = [{ donde: "", texto: p.nombre }, { donde: "", texto: p.resumen || "" }];
   p.pasos.forEach((s, i) => {
     const b = s.bloque ? BLOQUES[s.bloque] : s; if (!b) return; const prm = paramsEfectivos(s);
-    piezas.push({ donde: "Paso " + (i + 1), texto: textoPlano(s.titulo || b.titulo, prm) + ". " + textoPlano(s.texto || b.texto, prm) + [...(b.notas || []), ...(s.bloque ? s.notas || [] : [])].map(n => ". " + textoPlano(n.texto, prm)).join("") });
+    piezas.push({ donde: "Paso " + (i + 1), texto: textoPlano(s.bloque && !propioDe(s) ? b.titulo : s.titulo || b.titulo, prm) + ". " + textoPlano(s.bloque && !propioDe(s) ? b.texto : s.texto || b.texto, prm) + [...(b.notas || []), ...(s.bloque ? s.notas || [] : [])].map(n => ". " + textoPlano(n.texto, prm)).join("") });
   });
   return piezas;
 }
@@ -451,7 +453,7 @@ function validar(d) {
         const b = d.bloques.find(x => x.id === s.bloque);
         if (!b) dest.push(`${pre}${ep}: usa el bloque "${s.bloque}" que no existe.`);
         else if (areaDe(b) !== areaDe(p)) dest.push(`${pre}${ep}: usa un paso común del área ${nombreArea(areaDe(b))}, pero este proceso es de ${nombreArea(areaDe(p))}. Cada área tiene sus propios pasos comunes.`);
-        else paramsDe({ titulo: s.titulo || b.titulo, texto: s.texto || b.texto }).forEach(n => { if (!(s.params || []).some(x => x.nombre === n) && !defectosDe(b)[n]) avisos.push(`${pre}${ep}: el bloque "${s.bloque}" necesita el valor de {${n}}.`); });
+        else paramsDe(propioDe(s) ? { titulo: s.titulo || b.titulo, texto: s.texto || b.texto } : b).forEach(n => { if (!(s.params || []).some(x => x.nombre === n) && !defectosDe(b)[n]) avisos.push(`${pre}${ep}: el bloque "${s.bloque}" necesita el valor de {${n}}.`); });
       } else if (!String(s.titulo || "").trim()) dest.push(`${pre}${ep}: falta el título.`);
     });
   });
@@ -901,7 +903,7 @@ function editorProceso(el, p) {
 function tarjetaPaso(p, s, i) {
   const esBloque = "bloque" in s;
   const caja = h("div", { class: "tarjeta paso" + (esBloque ? " esbloque" : "") },
-    h("div", { class: "fila" }, h("span", { class: "num" }, "Paso " + (i + 1)), esBloque ? h("span", { class: "etq r" }, ("texto" in s || "titulo" in s) ? "paso común · texto propio" : "paso común") : h("span", { class: "etq" }, "paso propio"), h("span", { class: "crece" }),
+    h("div", { class: "fila" }, h("span", { class: "num" }, "Paso " + (i + 1)), esBloque ? h("span", { class: "etq r" }, propioDe(s) ? "paso común · texto propio" : "paso común") : h("span", { class: "etq" }, "paso propio"), h("span", { class: "crece" }),
       h("button", { class: "b mini", disabled: i === 0, onclick: () => { mover(p.pasos, i, -1); pintarEditor(); } }, "↑"),
       h("button", { class: "b mini", disabled: i === p.pasos.length - 1, onclick: () => { mover(p.pasos, i, 1); pintarEditor(); } }, "↓"),
       h("button", { class: "b mini pel", onclick: () => { if (!confirm("¿Eliminar este paso?")) return; p.pasos.splice(i, 1); marcarSucio(); pintarEditor(); } }, "Eliminar")));
@@ -916,12 +918,12 @@ function tarjetaPaso(p, s, i) {
   } else {
     const b = D.bloques.find(x => x.id === s.bloque);
     caja.append(h("label", {}, "Bloque a usar"),
-      h("select", { value: s.bloque, onchange: e => { s.bloque = e.target.value; s.params = []; delete s.titulo; delete s.texto; marcarSucio(); pintarEditor(); } },
+      h("select", { value: s.bloque, onchange: e => { s.bloque = e.target.value; s.params = []; delete s.titulo; delete s.texto; delete s.personalizado; marcarSucio(); pintarEditor(); } },
         !b ? h("option", { value: s.bloque }, `(no existe: ${s.bloque})`) : null, D.bloques.filter(x => areaDe(x) === areaDe(p) || x.id === s.bloque).map(x => h("option", { value: x.id }, x.titulo))));
     if (b) {
       s.params = s.params || [];
-      const personal = "texto" in s || "titulo" in s;            // ¿este paso tiene un texto propio, distinto del bloque?
-      const efectivo = () => ({ titulo: s.titulo ?? b.titulo, texto: s.texto ?? b.texto });
+      const personal = propioDe(s);            // ¿este paso tiene un texto propio, distinto del bloque?
+      const efectivo = () => personal ? { titulo: s.titulo ?? b.titulo, texto: s.texto ?? b.texto } : { titulo: b.titulo, texto: b.texto };
       const cajaPar = h("div", {}), pre = h("pre", { style: "white-space:pre-wrap;font:inherit;margin:6px 0 0;padding:8px 10px;background:var(--fondo);border-radius:8px" });
       const vista = h("details", { style: "margin:10px 0" }, h("summary", { style: "cursor:pointer;font-weight:600;color:var(--titulo)" }, "Ver el texto completo de este paso"), pre);
       const refrescarVista = () => {   // texto final tal como lo verá el lector (con los datos ya puestos)
@@ -942,7 +944,7 @@ function tarjetaPaso(p, s, i) {
       };
       caja.append(cajaPar, vista);
       dibujarPar();
-      if (!personal) caja.append(h("p", { style: "margin:4px 0" }, h("button", { class: "b mini", onclick: () => { s.titulo = b.titulo; s.texto = b.texto; marcarSucio(); pintarEditor(); } }, "Personalizar el texto solo en este proceso")),
+      if (!personal) caja.append(h("p", { style: "margin:4px 0" }, h("button", { class: "b mini", onclick: () => { s.titulo = b.titulo; s.texto = b.texto; s.personalizado = true; marcarSucio(); pintarEditor(); } }, "Personalizar el texto solo en este proceso")),
         h("p", { class: "nota", style: "margin-top:0" }, "Úsalo si en este proceso necesitas explicar algo distinto. El texto del bloque se copia aquí para que lo adaptes; los demás procesos no cambian."));
       else {
         const ta = editorRico(s.texto ?? b.texto, v => { s.texto = v; marcarSucio(); dibujarPar(); }, 140);
@@ -951,7 +953,7 @@ function tarjetaPaso(p, s, i) {
           h("label", {}, "Título (solo en este proceso)"), h("input", { value: s.titulo ?? b.titulo, oninput: e => { s.titulo = e.target.value; marcarSucio(); dibujarPar(); } }),
           h("label", {}, "Instrucciones (solo en este proceso)"), ta,
           h("p", { class: "nota" }, "Puedes seguir usando datos entre llaves, por ejemplo {matriz}."),
-          h("button", { class: "b mini", onclick: () => { if (!confirm("¿Volver al texto original del bloque? Se perderá el texto propio de este paso.")) return; delete s.titulo; delete s.texto; marcarSucio(); pintarEditor(); } }, "Volver al texto del bloque")));
+          h("button", { class: "b mini", onclick: () => { if (!confirm("¿Volver al texto original del bloque? Se perderá el texto propio de este paso.")) return; delete s.titulo; delete s.texto; delete s.personalizado; marcarSucio(); pintarEditor(); } }, "Volver al texto del bloque")));
       }
     }
     caja.append(controlImagen(s), controlNotas(s));
