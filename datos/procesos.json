@@ -1069,7 +1069,7 @@
       "id": "productividad_cedi",
       "nombre": "Productividad CEDI",
       "area": "nomina",
-      "resumen": "",
+      "resumen": "Registrar en nómina los pagos de productividad reportados por el CEDI para los colaboradores de Mobility, garantizando la correcta aplicación de la novedad en el período correspondiente.",
       "pasos": [
         {
           "titulo": "Preparación de la información",
