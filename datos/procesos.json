@@ -51,7 +51,9 @@
         },
         {
           "bloque": "gestionTemporales",
-          "params": []
+          "params": [],
+          "titulo": "Gestión de personal temporal",
+          "texto": "Identificar colaboradores temporales y trasladar sus novedades al archivo compartido de temporales.\n\nPaso a paso:\n\n1. Aplicar filtros sobre la columna Empresa/Nómina.\n2. Identificar los temporales:\n   - <b>AHORA S.A.S.\n   - AHORA CENCORP.\n   - COMPLEMENTOS HUMANOS.\n   - Otras temporales vigentes.</b>\n3. Copiar los registros filtrados.\n4. Abrir el archivo compartido de Novedades Temporales.\n5. Ubicar la hoja correspondiente a la empresa.\n6. Pegar la información.\n7. Guardar el archivo.\n8. Continuar el proceso únicamente con personal vinculado."
         },
         {
           "titulo": "Consolidación hojas de trabajo",
@@ -61,7 +63,7 @@
         },
         {
           "titulo": "Calcular horas extras y recargos",
-          "texto": "1.\tDuplicar las siguientes columnas:\no\tTOTAL RN\no\tTOTAL HED\no\tTOTAL HEN\no\tTOTAL FD\no\tTOTAL FN\no\tTOTAL HEDF\no\tTOTAL HEDN\no\tPERMISO NO REMUNERADO\no\tAUXILIO DE MOVILIDAD\n\n2.\tAplicar un color diferente a las columnas nuevas para diferenciarlas de la información original.\n\n3.\tPara todos los conceptos excepto para PERMISO NO REMUNERADO y AUXILIO DE MOVILIDAD. multiplicar el valor original por 100.\n"
+          "texto": "1.\tDuplicar las siguientes columnas:\no\tTOTAL RN\no\tTOTAL HED\no\tTOTAL HEN\no\tTOTAL FD\no\tTOTAL FN\no\tTOTAL HEDF\no\tTOTAL HEDN\no\tPERMISO NO REMUNERADO\no\tAUXILIO DE MOVILIDAD\n\n2.\tAplicar un color diferente a las columnas nuevas para diferenciarlas de la información original.\n\n3.\tPara todos los conceptos excepto para <b>PERMISO NO REMUNERADO</b> y <b>AUXILIO DE MOVILIDAD</b>. multiplicar el valor original por 100."
         },
         {
           "titulo": "Calculo Permiso No Remunerado ( USAR PARA PROCESO DE PERMISO NO REMUNERADO )",
