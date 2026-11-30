@@ -32,7 +32,7 @@
             }
           ],
           "titulo": "Validación de colaboradores mediante BUSCARV: {columna}",
-          "texto": "Crear las columnas donde se mostrará la información a consultar.\n\n1. Insertar la función <b>BUSCARV.</b>\n2. Configurar los parámetros:\n   - Valor buscado: cédula del colaborador.\n   - Matriz de búsqueda: base de datos general.\n   - Indicador de columna: el que corresponda a {columna}.\n   - Coincidencia: FALSO.\n3. Arrastrar la fórmula hasta el último registro.\n4. Verificar que todos los registros retornen información válida.\n5. Aplicar filtros para identificar posibles errores o registros sin coincidencias.\n6. Realizar la validación correspondiente según el dato consultado.",
+          "texto": "Crear las columnas donde se mostrará la información a consultar.\n\n1. Insertar la función <b>BUSCARV.</b>\n2. Configurar los parámetros:\n   - <b>Valor buscado</b>: cédula del colaborador.\n   - <b>Matriz de búsqueda</b>: base de datos general.\n   - <b>Indicador de columna</b>: el que corresponda a {columna}.\n   - <b>Coincidencia</b>: FALSO.\n3. Arrastrar la fórmula hasta el último registro.\n4. Verificar que todos los registros retornen información válida.\n5. Aplicar filtros para identificar posibles errores o registros sin coincidencias.\n6. Realizar la validación correspondiente según el dato consultado.",
           "imagen": "img/salario-del-colaborador-horas-extras-vaii.webp"
         },
         {
@@ -63,7 +63,10 @@
         },
         {
           "titulo": "Calcular horas extras y recargos",
-          "texto": "1.\tDuplicar las siguientes columnas:\no\tTOTAL RN\no\tTOTAL HED\no\tTOTAL HEN\no\tTOTAL FD\no\tTOTAL FN\no\tTOTAL HEDF\no\tTOTAL HEDN\no\tPERMISO NO REMUNERADO\no\tAUXILIO DE MOVILIDAD\n\n2.\tAplicar un color diferente a las columnas nuevas para diferenciarlas de la información original.\n\n3.\tPara todos los conceptos excepto para <b>PERMISO NO REMUNERADO</b> y <b>AUXILIO DE MOVILIDAD</b>. multiplicar el valor original por 100."
+          "texto": "1.\tDuplicar las siguientes columnas:\no\tTOTAL RN\no\tTOTAL HED\no\tTOTAL HEN\no\tTOTAL FD\no\tTOTAL FN\no\tTOTAL HEDF\no\tTOTAL HEDN\no\tPERMISO NO REMUNERADO\no\tAUXILIO DE MOVILIDAD\n\n2.\tAplicar un color diferente a las columnas nuevas para diferenciarlas de la información original.\n\n3.\tPara todos los conceptos excepto para <b>PERMISO NO REMUNERADO</b> y <b>AUXILIO DE MOVILIDAD</b>. multiplicar el valor original por 100.",
+          "imagenes": [
+            "img/image-png-19-na59.webp"
+          ]
         },
         {
           "titulo": "Calculo Permiso No Remunerado ( USAR PARA PROCESO DE PERMISO NO REMUNERADO )",
