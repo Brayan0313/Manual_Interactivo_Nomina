@@ -61,47 +61,58 @@
         },
         {
           "titulo": "Calcular horas extras y recargos",
-          "texto": "Calcular RN, HED, HEN, FD, FN, HEDF y HEDN."
+          "texto": "1.\tDuplicar las siguientes columnas:\no\tTOTAL RN\no\tTOTAL HED\no\tTOTAL HEN\no\tTOTAL FD\no\tTOTAL FN\no\tTOTAL HEDF\no\tTOTAL HEDN\no\tPERMISO NO REMUNERADO\no\tAUXILIO DE MOVILIDAD\n\n2.\tAplicar un color diferente a las columnas nuevas para diferenciarlas de la información original.\n\n3.\tPara todos los conceptos excepto para PERMISO NO REMUNERADO y AUXILIO DE MOVILIDAD. multiplicar el valor original por 100.\n"
         },
         {
-          "titulo": "Calcular Permiso No Remunerado",
-          "texto": "Calcular el valor correspondiente al Permiso No Remunerado (PNR).(USAR PARA EL PROCESO DE PERMISO NO REMUNERADO)",
-          "bloque": "determinacionPeriodoNomina",
-          "params": []
+          "titulo": "Calculo Permiso No Remunerado ( USAR PARA PROCESO DE PERMISO NO REMUNERADO )",
+          "texto": "Aplicar esta formula para el concepto de Permiso No Remunerado:\n\nPermiso No Remunerado (PNR)\n•\t(Salario / 210) * Horas Permiso No Remunerado\n"
         },
         {
-          "titulo": "Calcular Auxilio de Movilidad",
-          "texto": "Calcular el valor correspondiente al Auxilio de Movilidad.(USAR PARA EL PROCESO DE AUXILIO DE MOVILIDAD MÁSIVO)",
-          "bloque": "planoPagosDeducciones",
-          "params": [
+          "titulo": "Calcular Auxilio de movilidad ",
+          "texto": "Calcular el concepto de Auxilio de movilidad usando la siguiente formula:\n\nHoras Auxilio de Movilidad * 5530"
+        },
+        {
+          "titulo": "Crear la columna REDONDEO PNR",
+          "texto": "En esta columna usar la función redondear de la siguiente manera: REDONDEAR (Permiso no remunerado,0)  "
+        },
+        {
+          "titulo": "Construcción plano HE",
+          "texto": "En la hoja CONSOLIDADO 2, aplicar inicialmente el filtro correspondiente a la empresa que se va a procesar.\nUna vez filtrada la empresa, procesar cada concepto de novedad de forma individual (RN, HED, HEN, FD, FN, HEDF, HEDN, PNR, AUXILIO DE MOVILIDAD, entre otros que apliquen).\nPara cada concepto:\n•\tAplicar filtro sobre la columna correspondiente.\n•\tExcluir los registros cuyo valor sea 0.\n•\tConservar únicamente los colaboradores que presenten valores para dicho concepto.\n•\tRegistrar la información resultante en la hoja PTERCERO del archivo PLANO HE.\n\nCompletar la hoja PTERCERO utilizando la siguiente estructura:\n",
+          "notas": [
             {
-              "nombre": "concepto",
-              "valor": "112 - Productividad"
+              "tipo": "importante",
+              "texto": "Nota: ocultar las columnas de conceptos que no serán utilizadas (sin color en los encabezados) y conservar únicamente aquellas transformadas para el cargue."
+            },
+            {
+              "tipo": "aclaracion",
+              "texto": "Punto de control: verificar que cada concepto haya sido filtrado individualmente y que no se incluyan registros con valor 0 en la hoja PTERCERO."
+            }
+          ],
+          "imagen": "img/plano-he-formato-1mdy.webp"
+        },
+        {
+          "titulo": "Completrar PLANO HE",
+          "texto": "Una vez completada la hoja PTERCERO del archivo PLANO HE, identificar la cantidad total de filas que contienen información.\n\nTomar el número de la última fila con datos y restar 1, ya que la primera fila corresponde a los encabezados de la tabla y no debe considerarse dentro de los registros a procesar.\n\nEl resultado obtenido corresponderá a la cantidad de registros que deben generarse en las hojas PLANO y FINAL del archivo PLANO HE.\n\nPosteriormente:\n1.\tAcceder a la hoja PLANO.\n\n2.\tSeleccionar la primera fila formulada.\n\n3.\tArrastrar la fórmula hasta completar la misma cantidad de registros calculada en la hoja PTERCERO.\n\n4.\tRepetir el mismo procedimiento en la hoja FINAL\nUna vez finalizado el proceso en las 3 hojas anteriores se procede a guardar el archivo en formato:\n•\tTexto (MS-DOS) (*.txt)\nUtilizar la nomenclatura:\n•\tHE_NOMBREEMPRESA.\n"
+        },
+        {
+          "bloque": "cargaPlanoSIPE",
+          "params": [],
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "Punto de control: Verificar que la cantidad de registros procesados coincida con la cantidad de novedades incluidas en el plano.\n"
+            },
+            {
+              "tipo": "importante",
+              "texto": "Si durante la validación se presentan errores, corregir la información en el archivo plano y repetir el procedimiento hasta obtener una validación exitosa."
             }
           ]
-        },
-        {
-          "titulo": "Aplicar redondeo",
-          "texto": "Aplicar el redondeo correspondiente al PNR.",
-          "bloque": "cargaPlanoSIPE",
-          "params": []
-        },
-        {
-          "bloque": "planoPagosDeducciones",
-          "params": [
-            {
-              "nombre": "concepto",
-              "valor": "Horas Extras"
-            }
-          ]
-        },
-        {
-          "bloque": "cargaPlanoSIPE",
-          "params": []
         },
         {
           "bloque": "validacionPosteriorCarga",
-          "params": []
+          "params": [],
+          "titulo": "Validación posterior a la carga",
+          "texto": "Confirmar que la novedad quedó registrada correctamente en SIPE.\n\nRuta de consulta: Transacciones > Novedades > Reporte de Horas\n\nPaso a paso:\n\n1. Ingresar al módulo de consulta de la novedad correspondiente.\n2. Seleccionar Criterio.\n3. Consultar un colaborador aleatorio incluido en el cargue.\n4. Verificar:\n   - Cédula.\n   - Concepto.\n   - Valor.\n   - Cantidad.\n   - Período.\n5. Comparar contra el archivo plano.\n6. Confirmar que la información coincida totalmente."
         }
       ],
       "id": "horas-extras-masivo"
