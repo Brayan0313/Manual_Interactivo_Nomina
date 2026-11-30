@@ -164,20 +164,22 @@
     },
     {
       "nombre": "Permiso No Remunerado (PNR)",
-      "resumen": "Desde la clasificación de horas de permiso hasta el registro y validación en SIPEC.",
+      "resumen": "Registrar en SIPE los descuentos correspondientes a permisos no remunerados reportados para los colaboradores, garantizando su correcta aplicación en nómina. La información utilizada proviene del proceso de Horas Extras Masivo, específicamente de las columnas PERMISO NO REMUNERADO y REDONDEO PNR",
       "pasos": [
         {
-          "titulo": "Ordenar registros",
-          "texto": "Ordenar la columna Permiso No Remunerado de menor a mayor."
+          "titulo": "Identificación de registros",
+          "texto": "1.\tOrdenar la columna <b>PERMISO NO REMUNERADO</b> de menor a mayor.\n\n2.\tIdentificar los registros que serán cargados mediante plano y aquellos que requieren ingreso manual.",
+          "notas": [
+            {
+              "tipo": "importante",
+              "texto": "Los colaboradores que presenten 8.4 horas o más deberán registrarse manualmente en SIPE."
+            }
+          ]
         },
         {
-          "titulo": "Separar registros",
-          "texto": "Separar los registros menores a 8.4 horas y los mayores o iguales a 8.4 horas.",
+          "titulo": "Construcción del plano para permisos inferiores a 8.4 horas",
+          "texto": "1.\tFiltrar la columna REDONDEO PNR.\n2.\tConservar únicamente los registros con valores diferentes de cero y menores a <b>8.4 horas.</b>",
           "imagen": "permiso-no-remunerado.png"
-        },
-        {
-          "titulo": "Separar registros",
-          "texto": "Separar los registros en dos grupos:\n- Menores a 8.4 horas: se cargan mediante archivo plano.\n- Iguales o superiores a 8.4 horas: se registran manualmente en SIPE (último paso de este proceso)."
         },
         {
           "bloque": "planoPagosDeducciones",
@@ -186,30 +188,27 @@
               "nombre": "concepto",
               "valor": "003"
             }
+          ],
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "<b>Punto de control</b>: Verificar que únicamente se incluyan registros con valores diferentes de cero y menores a 8.4 horas."
+            }
           ]
         },
         {
-          "titulo": "Construir el plano para permisos menores a 8.4 horas",
-          "texto": "Este paso se realiza únicamente con los permisos no remunerados menores a 8.4 horas.\n\n1. Abrir el archivo PAGOS Y DEDUCCIONES REIN RECO. Se diligencia casi igual que los otros planos; lo que cambia es el concepto y el valor.\n2. Filtrar y conservar únicamente los registros con valor diferente de 0 y con horas de permiso menores a 8.4.\n3. Trasladar al plano:\n   - Cédula del colaborador.\n   - Nombre del colaborador.\n   - Valor de la columna REDONDEO PNR.\n4. Registrar además:\n   - Concepto: 003 (Permiso No Remunerado).\n   - Periodo correspondiente a la nómina procesada.\n5. Los demás campos de la plantilla ya están parametrizados.\n\nPunto de control: verificar que los valores del plano coincidan con la columna REDONDEO PNR."
+          "bloque": "cargaPlanoSIPE",
+          "params": [],
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "Configuración específica\n<b>Tipo de archivo</b>: Separadores"
+            }
+          ]
         },
         {
-          "titulo": "Generar el archivo CSV",
-          "texto": "1. Copiar todos los registros del plano, sin los encabezados.\n2. Pegarlos en un archivo nuevo de Excel.\n3. Guardar el archivo en formato CSV delimitado por comas.\n4. Usar un nombre que identifique la novedad y la empresa procesada.\n\nEjemplos:\n- PNRAUT.\n- PNRMOB.\n- PNRCEN."
-        },
-        {
-          "titulo": "Registrar permisos iguales o superiores a 8.4 horas",
-          "texto": "Para los registros iguales o superiores a 8.4 horas, realizar el registro manual en SIPEC."
-        },
-        {
-          "titulo": "Diferencia al cargar este plano",
-          "texto": "La carga se hace igual que en el proceso Productividad CEDI. La única diferencia es el parámetro Tipo de archivo: debe configurarse como Separadores y no como Posiciones."
-        },
-        {
-          "bloque": "validacionPosteriorCarga"
-        },
-        {
-          "titulo": "Registrar permisos iguales o superiores a 8.4 horas",
-          "texto": "Los permisos no remunerados de 8.4 horas o más no se cargan por archivo plano. Se registran manualmente en SIPE, con la misma metodología del registro manual de horas extras del proceso Horas Extras Masivo.\n\nLa única diferencia es el concepto: para permisos no remunerados de 8.4 horas o más se usa el código 035."
+          "bloque": "validacionPosteriorCarga",
+          "params": []
         },
         {
           "bloque": "registroManualSIPE",
@@ -217,6 +216,15 @@
             {
               "nombre": "concepto",
               "valor": "035"
+            }
+          ],
+          "titulo": "Registro manual de novedades en SIPE",
+          "texto": "Registrar una novedad individual directamente en SIPE cuando no se utilice cargue masivo.\n\nPaso a paso:\n\n1. Ingresar a SIPE.\n2. Abrir el módulo correspondiente a la novedad.\n3. Ingresar la cédula del colaborador.\n4. Verificar que la información contractual cargue correctamente.\n5. Seleccionar el concepto: {concepto}.\n6. Registrar:\n   - Fechas.\n   - Valores.\n   - Cantidades.\n   - Observaciones requeridas.\n7. Guardar el registro.\n8. Consultar nuevamente la novedad para confirmar su almacenamiento.",
+          "personalizado": true,
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "<b>Punto de control</b>: Verificar que el concepto seleccionado corresponda al tipo de registro que se está realizando y que la información coincida con el soporte utilizado para el ingreso de la novedad."
             }
           ]
         }
