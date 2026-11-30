@@ -343,6 +343,12 @@
               "nombre": "columna",
               "valor": "Estado del colaborador"
             }
+          ],
+          "notas": [
+            {
+              "tipo": "importante",
+              "texto": "Verificar que todos los colaboradores incluidos en el proceso cuenten con información de estado y empresa. Identificar y resaltar los colaboradores retirados."
+            }
           ]
         },
         {
@@ -359,29 +365,31 @@
           ]
         },
         {
-          "titulo": "Validar información de colaboradores",
-          "texto": "Verificar que todos los colaboradores incluidos en el proceso cuenten con información de estado y empresa. Identificar y resaltar los colaboradores retirados."
-        },
-        {
-          "bloque": "gestionTemporales"
+          "bloque": "gestionTemporales",
+          "params": [],
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "<b>Punto de control</b>:Verificar que todos los colaboradores temporales hayan sido registrados en el archivo compartido correspondiente."
+            }
+          ]
         },
         {
           "titulo": "Filtrar colaboradores permanentes",
-          "texto": "Una vez retirados los registros temporales, filtrar los colaboradores permanentes por empresa. Posteriormente, filtrar la columna BONO PAGAR y excluir los registros cuyo valor sea igual a 0."
-        },
-        {
-          "titulo": "Validar bonificaciones pendientes",
-          "texto": "Verificar que únicamente permanezcan colaboradores con valores de bonificación pendientes de pago."
-        },
-        {
-          "bloque": "determinacionPeriodoNomina"
+          "texto": "Una vez retirados los registros temporales, se tiene que:\n\n1.\tFiltrar los colaboradores permanentes por empresa.\n2.\tFiltrar la columna <b>BONO PAGAR</b>.\n3.\tExcluir los registros cuyo valor sea igual a cero.",
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "<b>Punto de control</b>: Verificar que únicamente permanezcan colaboradores con valores de bonificación pendientes de pago."
+            }
+          ]
         },
         {
           "bloque": "planoPagosDeducciones",
           "params": [
             {
               "nombre": "concepto",
-              "valor": "100 - Bono de Productividad"
+              "valor": "100"
             },
             {
               "nombre": "archivo",
@@ -391,25 +399,24 @@
               "nombre": "valor",
               "valor": "BONO PAGAR"
             }
+          ],
+          "titulo": "Construcción de archivo plano de Pagos y Deducciones",
+          "texto": "Preparar la información para su importación masiva en SIPE utilizando el formato Pagos y Deducciones.\n\nPaso a paso:\n\n1. Filtrar los registros con valor diferente de cero.\n2. Abrir el archivo plantilla correspondiente.\n3. Completar los campos requeridos:\n<b>   - Empresa.\n   - Cédula.\n   - Concepto: {concepto}.\n   - Valor: </b>Columna <b>BONO PAGAR\n   - Período.\n</b>4. Verificar que los valores se encuentren correctamente diligenciados.\n5. Extender las fórmulas de las hojas PLANO y FINAL.\n6. Revisar los registros generados.\n7. Guardar el archivo en formato CSV delimitado por comas.\n8. Asignar una nomenclatura corta y estandarizada.",
+          "personalizado": true,
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "<b>Punto de control</b>: Verificar que las cédulas y los valores trasladados coincidan con la información contenida en el archivo de bonificaciones mensuales."
+            }
           ]
         },
         {
-          "titulo": "Completar información del plano",
-          "texto": "Completar los campos requeridos de la plantilla:\n- Columna A: credencial de la empresa correspondiente.\n- Columna B: cédula del colaborador.\n- Columna C: concepto 100, correspondiente a Bono de Productividad.\n- Columna D: valor registrado en la columna BONO PAGAR.\n- Columna I: período correspondiente a la nómina procesada.\n\nCompletar los demás campos requeridos por la plantilla. En las hojas PLANO y FINAL, arrastrar la primera fila formulada hasta completar la totalidad de registros incluidos en el proceso."
+          "bloque": "cargaPlanoSIPE",
+          "params": []
         },
         {
-          "titulo": "Validar información del plano",
-          "texto": "Verificar que las cédulas y los valores trasladados coincidan con la información contenida en el archivo de bonificaciones mensuales."
-        },
-        {
-          "titulo": "Guardar archivo",
-          "texto": "Guardar el archivo en formato CSV (delimitado por comas), utilizando una nomenclatura que permita identificar la empresa y la novedad registrada.\n\nEjemplos:\n- BONIAUT.\n- BONIMOB.\n- BONICEN.\n- BONIBLU."
-        },
-        {
-          "bloque": "cargaPlanoSIPE"
-        },
-        {
-          "bloque": "validacionPosteriorCarga"
+          "bloque": "validacionPosteriorCarga",
+          "params": []
         }
       ],
       "id": "bonos-productividad"
