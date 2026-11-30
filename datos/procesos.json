@@ -5,8 +5,23 @@
       "resumen": "Desde la consolidación de horas laboradas hasta el cargue y validación en SIPE.",
       "pasos": [
         {
-          "titulo": "Descargar archivos",
-          "texto": "Descargar los archivos de horas laboradas de Antioquia y Cartagena."
+          "titulo": "Descargar archivos y organizar en otro archivo.",
+          "texto": "1.\tVerificar la disponibilidad del archivo que contiene las claves de acceso a los documentos de horas laboradas.\n\n2.\tAcceder a la ruta correspondiente del período a procesar.\n\n3.\tAbrir cada archivo utilizando la contraseña correspondiente.\n\n4.\tIngresar a la hoja Horas Nómina.\n\n5.\tCopiar la siguiente información:\no\tCédula.\no\tNombre.\no\tNómina.\no\tOficio.\no\tNombre CECO.\n\n6.\tPegar la información en un archivo nuevo de trabajo.\n"
+        },
+        {
+          "titulo": "Bloqueo de períodos procesados",
+          "texto": "1.\tIngresar a la hoja HORAS HOMBRE de cada archivo.\n\n2.\tSeleccionar REVISAR > DESPROTEGER HOJA.\n\n3.\tIngresar la contraseña correspondiente.\n\n4.\tSeleccionar las fechas que hacen parte del cierre de nómina procesado.\n\n5.\tConfigurar las celdas como bloqueadas.\n\n6.\tProteger nuevamente la hoja.",
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "Punto de control\nVerificar que las fechas correspondientes al período procesado hayan quedado bloqueadas correctamente.\n"
+            },
+            {
+              "tipo": "importante",
+              "texto": "Este procedimiento debe realizarse para todos los archivos correspondientes a las sedes de Antioquia y Cartagena"
+            }
+          ],
+          "imagen": "img/image-png-18-7oaj.webp"
         },
         {
           "bloque": "buscarv",
@@ -39,8 +54,8 @@
           "params": []
         },
         {
-          "titulo": "Filtrar colaboradores vinculados",
-          "texto": "Filtrar los colaboradores vinculados de Mobility.",
+          "titulo": "Consolidación hojas de trabajo",
+          "texto": "1.\tDuplicar la hoja consolidada.\n\n2.\tRenombrar las hojas de la siguiente manera:\no\tCONSOLIDADO.\no\tCONSOLIDADO 2.\n\n3.\tTrabajar sobre la hoja CONSOLIDADO 2.\n\n4.\tEliminar:\no\tColaboradores temporales.\no\tColaboradores retirados.\no\tColumnas Oficio y Nombre CECO\n",
           "bloque": "depuracionBasesTrabajo",
           "params": []
         },
