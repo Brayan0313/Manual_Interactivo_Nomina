@@ -449,22 +449,23 @@
       "id": "bonos-productividad"
     },
     {
-      "nombre": "Gestión de Paz y Salvo",
-      "resumen": "Desde la notificación del retiro hasta la validación de obligaciones y novedades pendientes para la liquidación de prestaciones sociales.",
+      "nombre": "Gestión de paz y salvo para liquidación de prestaciones sociales.",
+      "resumen": "Validar que el colaborador no presente obligaciones, activos pendientes por entregar o novedades por reportar antes de realizar la liquidación de sus prestaciones sociales.",
       "pasos": [
         {
-          "titulo": "Recibir notificación de retiro",
-          "texto": "Recibir el correo electrónico mediante el cual se informa el retiro del colaborador, independientemente del motivo de desvinculación (renuncia, pensión, terminación de contrato, entre otros).\n\nVerificar que el correo contenga la siguiente información:\n- Nombre del colaborador.\n- Número de identificación.\n- Fecha de retiro.\n- Observaciones relevantes."
+          "titulo": "Recepción de solicitud de retiro",
+          "texto": "Recibir el correo electrónico mediante el cual se informa el retiro del colaborador, independientemente del motivo de desvinculación (renuncia, pensión, terminación de contrato, entre otros).\n\nVerificar que el correo contenga la siguiente información:\n- <b>Nombre del colaborador</b>.\n- <b>Número de identificación</b>.\n- <b>Fecha de retiro</b>.\n-<b> Observaciones relevantes</b>."
         },
         {
           "titulo": "Registrar información del colaborador",
-          "texto": "Registrar la información en el archivo de Control de Paz y Salvo, diligenciando los siguientes campos:\n- Cédula.\n- Nombre completo.\n- Cargo.\n- Fecha de retiro.\n- Motivo de retiro.\n\nVerificar que la información registrada coincida con la reportada en el correo de retiro.",
-          "imagen": "archivo-paz-y-salvo-2.png"
+          "texto": "Registrar la información en el archivo de Control de Paz y Salvo, diligenciando los siguientes campos:\n<b>- Cédula.\n- Nombre completo.\n- Cargo.\n- Fecha de retiro.\n- Motivo de retiro.</b>\n\nVerificar que la información registrada coincida con la reportada en el correo de retiro.",
+          "imagenes": [
+            "img/image-png-20-bi70.webp"
+          ]
         },
         {
           "titulo": "Enviar solicitud de Paz y Salvo",
-          "texto": "Enviar un correo electrónico con el asunto \"Solicitud de Paz y Salvo\" a las áreas responsables de suministrar información sobre posibles novedades pendientes del colaborador.\n\nResponsables del área contable según la empresa:\n- Cencorp: Carolina Baquero Giraldo.\n- Carguesa: Deisy Yarce.\n- Mobility: Alexandra.\n- Blue: María Alejandra Deossa.\n\nIncluir adicionalmente a los siguientes destinatarios:\n- Fondo de empleados.\n- Área de Tecnología.\n- Andrés Garzón (restaurante).\n- Responsable de Contratación (Yessica o Yamile), para la gestión de la carta laboral.",
-          "imagen": "archivo-paz-y-salvo-3.png"
+          "texto": "Enviar un correo electrónico con el asunto \"Solicitud de Paz y Salvo\" a las áreas responsables de suministrar información sobre posibles novedades pendientes del colaborador.\n\nResponsables del área contable según la empresa:\n- <b>Cencorp</b>: Carolina Baquero Giraldo.\n- <b>Carguesa</b>: Deisy Yarce.\n- <b>Mobility</b>: Alexandra.\n- <b>Blue</b>: María Alejandra Deossa.\n\nIncluir adicionalmente a los siguientes destinatarios:\n- <b>Fondo de empleados</b>.\n- <b>Área de Tecnología</b>.\n-<b> Andrés Garzón</b> (restaurante).\n- <b>Responsable de Contratación</b> (Yessica o Yamile), para la gestión de la carta laboral."
         },
         {
           "titulo": "Registrar respuestas de las áreas",
@@ -472,12 +473,17 @@
         },
         {
           "titulo": "Identificar novedades pendientes",
-          "texto": "Registrar las novedades reportadas por las diferentes áreas, entre las que pueden encontrarse:\n- Bono de celular.\n- Equipos pendientes por entregar.\n- Saldos pendientes.\n- Comisiones pendientes de pago.\n- Bonificaciones pendientes.\n- Otras novedades que puedan impactar la liquidación.\n\nVerificar que todas las áreas requeridas hayan respondido antes de continuar con el proceso."
+          "texto": "Registrar las novedades reportadas por las diferentes áreas, entre las que pueden encontrarse:\n<b>- Bono de celular.\n- Equipos pendientes por entregar.\n- Saldos pendientes.\n- Comisiones pendientes de pago.\n- Bonificaciones pendientes.\n- Otras novedades que puedan impactar la liquidación.</b>",
+          "notas": [
+            {
+              "tipo": "importante",
+              "texto": "Verificar que todas las áreas requeridas hayan respondido antes de continuar con el proceso."
+            }
+          ]
         },
         {
           "titulo": "Organizar soportes del retiro",
-          "texto": "Crear una carpeta individual para el colaborador dentro de la subcarpeta de liquidaciones correspondiente a la empresa.\n\nAlmacenar en esta carpeta:\n- Solicitud de Paz y Salvo.\n- Respuestas de las áreas involucradas.\n- Soportes recibidos.\n- Demás documentos relacionados con el proceso de retiro.",
-          "imagen": "archivo-paz-y-salvo-4.png"
+          "texto": "Crear una carpeta individual para el colaborador dentro de la subcarpeta de liquidaciones correspondiente a la empresa.\n\nAlmacenar en esta carpeta:\n<b>- Solicitud de Paz y Salvo.\n- Respuestas de las áreas involucradas.\n- Soportes recibidos.\n- Demás documentos relacionados con el proceso de retiro.</b>"
         },
         {
           "titulo": "Validar Paz y Salvo",
@@ -485,8 +491,14 @@
         },
         {
           "titulo": "Validar consumos de restaurante",
-          "texto": "Cuando el colaborador tenga consumos de almuerzos pendientes de descuento al momento de su retiro, verificar el valor correspondiente según su rango salarial y la sede a la que pertenece.\n\nValores de referencia:\n\n| Rango salarial | Subsidio | Antioquia | Cartagena |\n|---|---:|---:|---:|\n| 1-2 SM | 80% | $3.321 | $3.614 |\n| 2-3 SM | 50% | $8.328 | $9.036 |\n| 3-4 SM | 25% | $12.492 | $13.554 |\n| 4+ SM | No aplica | $16.656 | $18.702 |\n\nVerificar con el responsable del restaurante si el colaborador presenta consumos pendientes de descuento antes de generar la liquidación.",
-          "imagen": "tabla-restaurante.png"
+          "texto": "Verificar con el responsable del restaurante si el colaborador presenta consumos pendientes de descuento antes de generar la liquidación.",
+          "imagen": "tabla-restaurante.png",
+          "notas": [
+            {
+              "tipo": "importante",
+              "texto": "Cuando el colaborador tenga consumos de almuerzos pendientes de descuento al momento de su retiro, verificar el valor correspondiente según su rango salarial y la sede a la que pertenece."
+            }
+          ]
         }
       ],
       "id": "gestion-paz-y-salvo"
