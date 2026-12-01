@@ -1008,7 +1008,7 @@
       "id": "registro_incapacidades",
       "nombre": "Registro incapacidades",
       "area": "nomina",
-      "resumen": ": Este proceso tiene como objetivo registrar en SIPE las incapacidades reportadas por los colaboradores, garantizando que la información registrada coincida con los soportes médicos recibidos y que la novedad quede correctamente aplicada en nómina.",
+      "resumen": "Este proceso tiene como objetivo registrar en SIPE las incapacidades reportadas por los colaboradores, garantizando que la información registrada coincida con los soportes médicos recibidos y que la novedad quede correctamente aplicada en nómina.",
       "pasos": [
         {
           "titulo": "Revisión de soportes de incapacidad",
@@ -1023,7 +1023,7 @@
         },
         {
           "titulo": "Acceso al módulo de incapacidades",
-          "texto": "Ingresar a SIPE y acceder a la siguiente ruta:\nTRANSACCIONES > NOVEDADES > INCAPACIDADES\nSe abrirá el módulo de registro de incapacidades, donde se deberá diligenciar la información contenida en el soporte recibido.\n",
+          "texto": "Ingresar a SIPE y acceder a la siguiente ruta:\n<b><i>TRANSACCIONES > NOVEDADES > INCAPACIDADES</i></b>\nSe abrirá el módulo de registro de incapacidades, donde se deberá diligenciar la información contenida en el soporte recibido.",
           "imagen": "img/captura-de-pantalla-2026-11-25-092122-gqst.webp"
         },
         {
