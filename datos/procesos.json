@@ -232,28 +232,38 @@
       "id": "permiso-no-remunerado"
     },
     {
-      "nombre": "Fondo de Empleados",
-      "resumen": "Desde la recepción del archivo de Transcender hasta el cargue y validación en SIPEC.",
+      "nombre": "Reporte de novedad de fondo de empleados.",
+      "resumen": "Registrar en SIPE las novedades reportadas por el Fondo de Empleados Trascender, garantizando su correcta carga y aplicación en la nómina de empresa correspondiente.",
       "pasos": [
         {
-          "titulo": "Recibir archivo",
-          "texto": "Recibir el archivo enviado por Transcender."
-        },
-        {
-          "titulo": "Guardar archivo",
-          "texto": "Guardar el archivo utilizando la nomenclatura establecida.",
+          "titulo": "Recepción de novedades",
+          "texto": "1.\tRecibir el correo electrónico enviado por el Fondo de Empleados Transcender con las novedades correspondientes a cada empresa.\n2.\tDescarga los archivos adjuntos recibidos\n3.\tGuardar los archivos en la carpeta correspondiente al período procesado utilizando una nomenclatura que permita identificar la empresa a la que pertenecen.",
           "imagen": "fondo de empleados/fondo-1.png"
         },
         {
-          "titulo": "Ubicar archivo",
-          "texto": "Copiar el archivo a la carpeta de planos de SIPE correspondiente.",
-          "imagen": "fondo de empleados/fondo- 2.png"
+          "titulo": "Preparación del archivo",
+          "texto": "Copiar el archivo a la carpeta de planos de SIPE correspondiente.\n1.\tIdentificar la empresa a la que corresponde cada archivo recibido.\n2.\tCopiar el archivo en la carpeta de planos de SIPE correspondiente a la empresa que será procesada.",
+          "imagen": "fondo de empleados/fondo- 2.png",
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "<b>Consideración</b>: Cada archivo debe cargarse utilizando la cuenta de SIPE correspondiente a la empresa para la cual fue generado. Por ejemplo:\n•\tLos archivos de <b>BLUE</b> deben cargarse desde la cuenta de SIPE de <b>BLUE</b>.\n•\tLos archivos de <b>Mobility</b> deben cargarse desde la cuenta de SIPE de <b>Mobility.</b>"
+            }
+          ]
         },
         {
-          "bloque": "cargaPlanoSIPE"
+          "bloque": "cargaPlanoSIPE",
+          "params": [],
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "<b>Punto de control</b>: Verificar que la cantidad total de registros actualizados coincida con la cantidad de registros válidos reportados durante la validación. En algunos casos, los registros pueden distribuirse entre diferentes tipos de nómina pertenecientes a la misma empresa.\n\n<b>Ejemplo</b>: Si durante la validación se reportan <b>31 registros válidos</b>, al momento de la actualización estos pueden distribuirse entre diferentes tipos de nómina. Por ejemplo, para la empresa Blue, el sistema puede mostrar <b>29 registros actualizados en Blue Ordinario y 2 registros actualizados en Blue Integral,</b> para un total de <b>31 registros actualizados</b>, por lo que el proceso se considera correcto. La distribución de los registros puede verificarse en la ventana de selección de <b>tipos de nómina.</b> "
+            }
+          ]
         },
         {
-          "bloque": "validacionPosteriorCarga"
+          "bloque": "validacionPosteriorCarga",
+          "params": []
         }
       ],
       "id": "fondo-empleados"
