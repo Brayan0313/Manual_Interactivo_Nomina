@@ -50,6 +50,12 @@
   .btn-admin:hover { color: var(--titulo); border-color: var(--acento); }
   .etq-b { font-size: .7rem; font-weight: 700; background: #6b7280; color: #fff; border-radius: 5px; padding: 1px 7px; vertical-align: middle; }
   [hidden] { display: none !important; }
+  .rutas { margin-top: 10px; border: 1px solid var(--linea); border-radius: 8px; background: var(--tarjeta); overflow: hidden; }
+  .rutas .et { display:block; padding: 6px 12px; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; background: var(--fondo); color: var(--suave); }
+  .ruta { display:flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; padding: 8px 12px; border-top: 1px solid var(--linea); font-size: .95rem; }
+  .ruta .arch { font-weight: 700; flex: 0 1 220px; }
+  .ruta code { flex: 1 1 260px; font: .88rem/1.4 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; background: var(--fondo); padding: 3px 8px; border-radius: 6px; user-select: all; }
+  .ruta .copiar { font: inherit; font-size: .8rem; padding: 3px 10px; border: 1.5px solid var(--linea); border-radius: 6px; background: var(--tarjeta); color: var(--titulo); cursor: pointer; }
   .aviso { margin-top: 10px; padding: 9px 12px; border-radius: 8px; border-left: 4px solid; font-size: .95rem; white-space: pre-line; }
   .aviso .et { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
   .aviso-acl { background: #e8eefb; border-color: #14275a; color: #14275a; }
@@ -221,6 +227,12 @@ function crearBotonAdmin() {
 }
 
 /* ================= LECTOR ================= */
+document.addEventListener("click", e => {   // botón «Copiar ruta»
+  const b = e.target.closest && e.target.closest(".copiar[data-r]"); if (!b) return;
+  const ok = () => { const t = b.textContent; b.textContent = "¡Copiada!"; setTimeout(() => b.textContent = t, 1500); };
+  const alt = () => { const ta = document.createElement("textarea"); ta.value = b.dataset.r; document.body.append(ta); ta.select(); try { document.execCommand("copy"); ok(); } catch (_) {} ta.remove(); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(b.dataset.r).then(ok, alt); else alt();
+});
 function pintarPaso(paso) {
   const prm = paramsEfectivos(paso);
   let titulo, texto, imgs = [], etiqueta = "";
@@ -233,9 +245,11 @@ function pintarPaso(paso) {
     titulo = rellenar(paso.titulo, paso.params); texto = rellenar(paso.texto, paso.params); imgs = imgsDe(paso);
   }
   const media = imgs.map(r => `<img class="imagen" src="${limpiar(srcImg(r))}" alt="Captura del paso">`).join("");
+  const lr = [...(paso.bloque ? (BLOQUES[paso.bloque]?.rutas || []) : []), ...(paso.rutas || [])].filter(r => r && (r.ruta || r.archivo));
+  const rutas = lr.length ? `<div class="rutas"><span class="et">${lr.length > 1 ? "Rutas de los archivos" : "Ruta del archivo"}</span>${lr.map(r => `<div class="ruta"><span class="arch">${limpiar(r.archivo)}</span><code>${limpiar(r.ruta)}</code><button type="button" class="copiar" data-r="${limpiar(r.ruta)}">Copiar ruta</button></div>`).join("")}</div>` : "";
   const notas = [...(paso.bloque ? (BLOQUES[paso.bloque]?.notas || []) : []), ...(paso.notas || [])]   // primero las del bloque, luego las propias de este proceso
     .map(n => `<div class="aviso ${n.tipo === "importante" ? "aviso-imp" : "aviso-acl"}"><span class="et">${n.tipo === "importante" ? "Importante" : "Nota"}</span>${rellenar(n.texto, prm)}</div>`).join("");
-  return `<li><h3>${titulo}</h3><p>${texto}</p>${media}${notas}${etiqueta}</li>`;
+  return `<li><h3>${titulo}</h3><p>${texto}</p>${media}${rutas}${notas}${etiqueta}</li>`;
 }
 /* ===== BÚSQUEDA: por nombre y por palabras dentro de los pasos (incluye el texto de los pasos comunes) ===== */
 /* Cada bloque puede definir sus datos variables con una etiqueta clara y un valor por defecto:
@@ -247,7 +261,7 @@ function piezasProceso(p) {
   const piezas = [{ donde: "", texto: p.nombre }, { donde: "", texto: p.resumen || "" }];
   p.pasos.forEach((s, i) => {
     const b = s.bloque ? BLOQUES[s.bloque] : s; if (!b) return; const prm = paramsEfectivos(s);
-    piezas.push({ donde: "Paso " + (i + 1), texto: textoPlano(s.bloque && !propioDe(s) ? b.titulo : s.titulo || b.titulo, prm) + ". " + textoPlano(s.bloque && !propioDe(s) ? b.texto : s.texto || b.texto, prm) + [...(b.notas || []), ...(s.bloque ? s.notas || [] : [])].map(n => ". " + textoPlano(n.texto, prm)).join("") });
+    piezas.push({ donde: "Paso " + (i + 1), texto: textoPlano(s.bloque && !propioDe(s) ? b.titulo : s.titulo || b.titulo, prm) + ". " + textoPlano(s.bloque && !propioDe(s) ? b.texto : s.texto || b.texto, prm) + [...(b.notas || []), ...(s.bloque ? s.notas || [] : [])].map(n => ". " + textoPlano(n.texto, prm)).join("") + [...(b.rutas || []), ...(s.bloque ? s.rutas || [] : [])].map(r => ". " + (r.archivo || "") + " " + (r.ruta || "")).join("") });
   });
   return piezas;
 }
@@ -757,6 +771,19 @@ function editorRico(valor, alCambiar, alto = 110) {
     h("span", { class: "rt-ayuda" }, "Selecciona el texto y elige una opción"));
   return h("div", { class: "rt" }, barra, ed);
 }
+/* ----- Rutas de archivos: «Archivo tal — su ruta es …» (opcional) ----- */
+function controlRutas(obj) {
+  const caja = h("div", {});
+  const dibujar = () => {
+    reponer(caja, h("label", {}, "Rutas de archivos (opcional)"),
+      (obj.rutas || []).map((r, i) => h("div", { class: "nota-ed nota-ed-acl" },
+        h("label", { style: "margin-top:0" }, "Nombre del archivo"), h("input", { value: r.archivo || "", placeholder: "Ej.: Archivo de horas extras", oninput: e => { r.archivo = e.target.value; marcarSucio(); } }),
+        h("label", {}, "Ruta (dónde está guardado)"), h("input", { value: r.ruta || "", placeholder: "Ej.: \\\\servidor\\nomina\\2026\\horas_extras.xlsx", oninput: e => { r.ruta = e.target.value; marcarSucio(); } }),
+        h("p", { style: "margin:8px 0 0" }, h("button", { class: "b mini pel", onclick: () => { obj.rutas.splice(i, 1); if (!obj.rutas.length) delete obj.rutas; marcarSucio(); dibujar(); } }, "Quitar ruta")))),
+      h("p", {}, h("button", { class: "b mini", onclick: () => { (obj.rutas = obj.rutas || []).push({ archivo: "", ruta: "" }); marcarSucio(); dibujar(); } }, "+ Agregar ruta")));
+  };
+  dibujar(); return caja;
+}
 function controlNotas(obj) {
   const caja = h("div", {});
   const dibujar = () => {
@@ -913,10 +940,10 @@ function tarjetaPaso(p, s, i) {
   if (!esBloque) {
     const ta = editorRico(s.texto, v => { s.texto = v; marcarSucio(); });
     caja.append(h("label", {}, "Título del paso"), h("input", { value: s.titulo || "", oninput: e => { s.titulo = e.target.value; marcarSucio(); } }),
-      h("label", {}, "Instrucciones"), ta, h("p", { class: "nota" }, "Cada Enter es un salto de línea. Las imágenes van después del texto y las notas después de las imágenes."), controlImagen(s), controlNotas(s),
+      h("label", {}, "Instrucciones"), ta, h("p", { class: "nota" }, "Cada Enter es un salto de línea. Las imágenes van después del texto y las notas después de las imágenes."), controlImagen(s), controlRutas(s), controlNotas(s),
       h("p", {}, h("button", { class: "b mini", onclick: () => {
         if (!confirm("¿Convertir en paso común? Se perderán el texto y las imágenes de este paso (las notas se conservan).")) return;
-        const notas = s.notas; Object.keys(s).forEach(k => delete s[k]); if (notas) s.notas = notas; s.bloque = D.bloques.find(b => areaDe(b) === areaDe(p))?.id || ""; s.params = []; marcarSucio(); pintarEditor();
+        const notas = s.notas, rutas = s.rutas; Object.keys(s).forEach(k => delete s[k]); if (notas) s.notas = notas; if (rutas) s.rutas = rutas; s.bloque = D.bloques.find(b => areaDe(b) === areaDe(p))?.id || ""; s.params = []; marcarSucio(); pintarEditor();
       } }, "Cambiar a paso común")));
   } else {
     const b = D.bloques.find(x => x.id === s.bloque);
@@ -963,7 +990,7 @@ function tarjetaPaso(p, s, i) {
     if (delBloque.length) caja.append(h("div", { class: "nota-ed nota-ed-acl", style: "margin-top:10px" },
       h("p", { class: "nota", style: "margin:0 0 6px" }, imgsDe(s).length ? "Este paso tiene imágenes propias, así que NO muestra las del bloque." : "Imágenes del bloque: se ven en TODOS los procesos que usan este bloque. Se cambian en la pestaña «Pasos comunes». Si agregas imágenes aquí abajo, solo ese proceso las usará en lugar de estas."),
       h("div", { class: "fila" }, delBloque.map(r => h("img", { src: srcImg(r, true), alt: "Imagen del bloque", style: "max-width:120px;max-height:80px;border-radius:6px;border:1px solid var(--linea)" })))));
-    caja.append(controlImagen(s, imgsDe(s).length ? "Imágenes solo de este proceso (reemplazan las del bloque)" : "Imágenes solo de este proceso (opcional)"), controlNotas(s));
+    caja.append(controlImagen(s, imgsDe(s).length ? "Imágenes solo de este proceso (reemplazan las del bloque)" : "Imágenes solo de este proceso (opcional)"), controlRutas(s), controlNotas(s));
   }
   return caja;
 }
@@ -1001,7 +1028,7 @@ function editorBloque(el, b) {
       h("label", {}, "Título del paso"), h("input", { value: b.titulo, oninput: e => { b.titulo = e.target.value; autoIdBloque(b); const c = document.getElementById("idint"); if (c) c.textContent = b.id; marcarSucio(); const cp = document.getElementById("cajaParams"); if (cp && cp.refrescar) cp.refrescar(); } }),
       h("label", {}, "Instrucciones"), ta,
       h("p", { class: "nota" }, "Para valores que cambian en cada proceso escribe el nombre entre llaves, por ejemplo ", h("code", {}, "{archivo}"), ". Cada proceso que use el bloque indicará el valor."),
-      cajaParametros(b), controlImagen(b), controlNotas(b), h("p", { class: "nota" }, "Identificador interno (automático, no necesitas tocarlo): ", h("code", { id: "idint" }, b.id))),
+      cajaParametros(b), controlImagen(b), controlRutas(b), controlNotas(b), h("p", { class: "nota" }, "Identificador interno (automático, no necesitas tocarlo): ", h("code", { id: "idint" }, b.id))),
     h("h3", {}, "Procesos que usan este bloque"), usos.length ? h("ul", {}, usos.map(p => h("li", {}, p.nombre))) : h("p", { class: "nota" }, "Ninguno todavía."),
     h("hr", { style: "margin:26px 0 14px;border:0;border-top:1px solid var(--linea)" }),
     h("button", { class: "b pel", onclick: () => {
