@@ -91,6 +91,12 @@
 
   /* ===== MODO EDITOR (todo bajo .ed para no mezclarse con el manual) ===== */
   .ed { --verde:#1b7a3d; }
+  .ed .asa { cursor:grab; user-select:none; font-size:.82rem; font-weight:600; padding:3px 9px; border:1.5px dashed var(--linea); border-radius:6px; color:var(--suave); }
+  .ed .asa:active { cursor:grabbing; }
+  .ed .tarjeta.paso.suelta-antes { box-shadow: 0 -4px 0 0 var(--acento); }
+  .ed .tarjeta.paso.suelta-despues { box-shadow: 0 4px 0 0 var(--acento); }
+  .ed .tarjeta.paso.arrastrada { opacity:.45; }
+  body.arrastrando .ed .tarjeta.paso > :not(:first-child) { display:none; }
   .ed .tarjeta { background:var(--tarjeta); border:1.5px solid var(--linea); border-radius:10px; padding:14px 16px; margin-bottom:12px; }
   .ed .fila { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
   .ed .crece { flex:1; }
@@ -919,7 +925,7 @@ function editorProceso(el, p) {
     hijos.length ? h("p", { class: "nota" }, "Tiene subprocesos, por eso no puede ser subproceso de otro.") : null,
     h("p", { class: "nota" }, "Identificador interno (automático, no necesitas tocarlo): ", h("code", { id: "idint" }, p.id))));
   el.append(h("h3", {}, "Pasos"));
-  p.pasos.forEach((s, i) => el.append(tarjetaPaso(p, s, i)));
+  p.pasos.forEach((s, i) => { const t = tarjetaPaso(p, s, i); ponerArrastre(t, p, i); el.append(t); });
   el.append(h("div", { class: "fila" },
     h("button", { class: "b pri", onclick: () => { p.pasos.push({ titulo: "", texto: "" }); marcarSucio(); pintarEditor(); } }, "+ Paso propio"),
     h("button", { class: "b", onclick: () => { const b0 = D.bloques.find(b => areaDe(b) === areaDe(p)); if (!b0) return alert("Esta área todavía no tiene pasos comunes. Créalos primero en la pestaña «Pasos comunes»."); p.pasos.push({ bloque: b0.id, params: [] }); marcarSucio(); pintarEditor(); } }, "+ Paso común (bloque)")),
@@ -929,6 +935,37 @@ function editorProceso(el, p) {
       if (!confirm(`¿Eliminar el proceso "${p.nombre}"?`)) return;
       D.procesos.splice(D.procesos.indexOf(p), 1); selProceso = null; marcarSucio(); pintarEditor();
     } }, "Eliminar este proceso"));
+}
+/* Arrastrar pasos: se toma la pieza «⠿ Arrastrar» del paso y se suelta donde se quiera. Mientras se arrastra, los pasos se contraen para llegar fácil. */
+let pasoArrastrado = null;
+function ponerArrastre(t, p, i) {
+  const limpia = () => document.querySelectorAll(".suelta-antes,.suelta-despues,.arrastrada").forEach(x => x.classList.remove("suelta-antes", "suelta-despues", "arrastrada"));
+  const asa = h("span", { class: "asa", draggable: "true", title: "Mantén pulsado y arrastra para mover este paso" }, "⠿ Arrastrar");
+  asa.addEventListener("dragstart", e => {
+    pasoArrastrado = i; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", String(i));
+    const g = h("div", { style: "position:fixed;top:-100px;left:0;padding:8px 14px;background:#14275a;color:#fff;border-radius:8px;font:600 14px sans-serif" }, "Paso " + (i + 1));
+    document.body.append(g); e.dataTransfer.setDragImage(g, 10, 10); setTimeout(() => g.remove(), 0);
+    setTimeout(() => { t.classList.add("arrastrada"); document.body.classList.add("arrastrando"); }, 0);
+  });
+  asa.addEventListener("dragend", () => { pasoArrastrado = null; document.body.classList.remove("arrastrando"); limpia(); });
+  t.firstChild.prepend(asa);
+  t.addEventListener("dragenter", e => { if (pasoArrastrado !== null) e.preventDefault(); });
+  t.addEventListener("dragover", e => {
+    if (pasoArrastrado === null) return; e.preventDefault(); e.dataTransfer.dropEffect = "move";
+    const r = t.getBoundingClientRect(), antes = e.clientY < r.top + r.height / 2;
+    document.querySelectorAll(".suelta-antes,.suelta-despues").forEach(x => x.classList.remove("suelta-antes", "suelta-despues"));
+    t.classList.add(antes ? "suelta-antes" : "suelta-despues");
+    if (e.clientY < 90) window.scrollBy(0, -18); else if (e.clientY > window.innerHeight - 90) window.scrollBy(0, 18);   // si se acerca al borde, la pantalla se mueve sola
+  });
+  t.addEventListener("drop", e => {
+    if (pasoArrastrado === null) return; e.preventDefault();
+    const r = t.getBoundingClientRect(), antes = e.clientY < r.top + r.height / 2, de = pasoArrastrado;
+    let a = antes ? i : i + 1; if (de < a) a--;
+    pasoArrastrado = null; document.body.classList.remove("arrastrando"); limpia();
+    if (a === de) return;
+    const [m] = p.pasos.splice(de, 1); p.pasos.splice(a, 0, m); marcarSucio(); pintarEditor();
+    document.querySelectorAll(".tarjeta.paso")[a]?.scrollIntoView({ block: "center" });
+  });
 }
 function tarjetaPaso(p, s, i) {
   const esBloque = "bloque" in s;
