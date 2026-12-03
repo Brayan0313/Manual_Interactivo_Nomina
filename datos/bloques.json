@@ -40,8 +40,11 @@
     },
     {
       "id": "determinacionPeriodoNomina",
-      "titulo": "Determinación de período de nómina",
-      "texto": "Definir el período que será utilizado en la novedad o archivo plano.\n\nPaso a paso:\n\n1. Identificar la fecha del proceso.\n2. Determinar la quincena correspondiente.\n3. Verificar el número de período dentro de la secuencia anual (01 a 24).\n4. Registrar el período en el archivo plano o novedad.\n5. Validar que coincida con el período activo en SIPE."
+      "titulo": "Importación a pagos y deducciones",
+      "texto": "Paso a paso:\n\n1.Ingresar a la siguiente ruta:Transacciones>Novedades>Importación a Pagos y deducciones y llenar el formato de la siguiente manera:\n\n- Tipo de nómina: Dar clic en F9 y seleccionar el Tipo de nómina a pagar, esto llenara automáticamente el año y el periodo\n-Origen interfase: Dar clic en F9 y seleccionar la opción disponible que es Sistema de Personal\n-Modo de ejecución: Validación\n\nPosterior a la validación, sino se presenta ningún error, se procede a cambiar el Modo ejecución a actualización y dar clic en Aceptar y terminar el proceso.",
+      "imagenes": [
+        "img/impotacion-pagos-y-deducciones-tlmp.webp"
+      ]
     }
   ]
 }
