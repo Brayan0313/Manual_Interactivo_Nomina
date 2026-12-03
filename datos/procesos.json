@@ -152,8 +152,11 @@
           "params": []
         },
         {
-          "bloque": "validacionPosteriorCarga",
-          "params": []
+          "titulo": "Importación a pagos y deducciones",
+          "texto": "Paso a paso:\n\n1.Ingresar a la siguiente ruta:<b>Transacciones>Novedades>Importación a Pagos y deducciones </b>y llenar el formato de la siguiente manera:\n\n<i><b>- Tipo de nómina</b></i>: Dar clic en F9 y seleccionar el Tipo de nómina a pagar, esto llenara automáticamente el año y el periodo\n-<b><i>Origen interfase</i></b>: Dar clic en F9 y seleccionar la opción disponible que es Sistema de Personal\n-<b><i>Modo de ejecución: </i></b>Validación\n\nPosterior a la validación, sino se presenta ningún error, se procede a cambiar el <i><b>Modo ejecución</b></i> a <b>actualización</b> y dar clic en <b>Aceptar</b> y terminar el proceso.",
+          "imagenes": [
+            "img/impotacion-pagos-y-deducciones-d441.webp"
+          ]
         }
       ],
       "id": "auxilio-movilidad-masivo"
