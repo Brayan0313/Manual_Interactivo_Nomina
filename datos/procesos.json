@@ -98,22 +98,18 @@
           "texto": "Una vez completada la hoja <b>PTERCERO</b> del archivo <b>PLANO HE</b>, identificar la cantidad total de filas que contienen información.\n\nTomar el número de la última fila con datos y restar 1, ya que la primera fila corresponde a los encabezados de la tabla y no debe considerarse dentro de los registros a procesar.\n\nEl resultado obtenido corresponderá a la cantidad de registros que deben generarse en las hojas <b>PLANO</b> y<b> FINAL </b>del archivo <b>PLANO HE</b>.\n\nPosteriormente:\n1.\tAcceder a la hoja <b>PLANO</b>.\n\n2.\tSeleccionar la primera fila formulada.\n\n3.\tArrastrar la fórmula hasta completar la misma cantidad de registros calculada en la hoja PTERCERO.\n\n4.\tRepetir el mismo procedimiento en la hoja FINAL\nUna vez finalizado el proceso en las 3 hojas anteriores se procede a guardar el archivo en formato:\n•\t<b>Texto (MS-DOS) (*.txt)</b>\nUtilizar la nomenclatura:\n•\t<b>HE_NOMBREEMPRESA.</b>"
         },
         {
-          "bloque": "cargaPlanoSIPE",
-          "params": [],
-          "notas": [
-            {
-              "tipo": "aclaracion",
-              "texto": "<b>Punto de control</b>: Verificar que la cantidad de registros procesados coincida con la cantidad de novedades incluidas en el plano."
-            },
-            {
-              "tipo": "importante",
-              "texto": "Si durante la validación se presentan errores, corregir la información en el archivo plano y repetir el procedimiento hasta obtener una validación exitosa."
-            }
+          "titulo": "Carga de archivo plano en SIPE",
+          "texto": "Paso a paso:\n\n1. Ingresar a SIPE con las credenciales correspondientes.\n\n2. Abrir la opción Exports-SIPE.\n\n3. Acceder a la carpeta de planos de la empresa.\n\n4. Copiar el archivo plano en la carpeta correspondiente.\n\n5. Ingresar a:\n   -<b> Utilidades > Importación Archivo Plano.</b>\n6. Configurar:\n  <b> - Información a importar: </b>Reporte de horas\n   <b>- Tipo de archivo: </b>Posiciones\n <b>  - Archivo de datos>Nombre Archivo: </b>Colocar nombre Exacto del plano guardado a igual que su formato\n\n7. Seleccionar <b>Cargar Plano.</b>\n\n8. Ejecutar Validar.\n\n9. Revisar:\n  <i><b> - Procesados.</b></i>\n<i><b>   - Válidos.</b></i>\n<i><b>   - Errores.</b></i>\n\n10. Si existen errores:\n    - Generar reporte.\n    - Corregir archivo.\n    - Eliminar carga.\n    - Repetir proceso.\n\n11. Si no existen errores:\n    - Seleccionar Actualizar.",
+          "imagenes": [
+            "img/archivos-planos-he-82py.webp"
           ]
         },
         {
           "titulo": "Validación posterior a la carga",
-          "texto": "Confirmar que la novedad quedó registrada correctamente en SIPE.\n\nRuta de consulta: Transacciones > Novedades > Reporte de Horas\n\nPaso a paso:\n\n1. Ingresar al módulo de consulta de la novedad correspondiente.\n2. Seleccionar Criterio.\n3. Consultar un colaborador aleatorio incluido en el cargue.\n4. Verificar:\n   - Cédula.\n   - Concepto.\n   - Valor.\n   - Cantidad.\n   - Período.\n5. Comparar contra el archivo plano.\n6. Confirmar que la información coincida totalmente."
+          "texto": "Confirmar que la novedad quedó registrada correctamente en SIPE.\n\n<b>Ruta de consulta: Transacciones > Novedades > Reporte de Horas</b>\n\nPaso a paso:\n\n1. Ingresar al módulo de consulta de la novedad correspondiente.\n2. Seleccionar <b>Criterio.</b>\n3. Consultar un colaborador aleatorio incluido en el cargue.\n4. Verificar:\n  <b><i> - Cédula.\n   - Concepto.\n   - Valor.\n   - Cantidad.\n   - Período.</i></b>\n5. Comparar contra el archivo plano.\n6. Confirmar que la información coincida totalmente.",
+          "imagenes": [
+            "img/verficacion-he-bltu.webp"
+          ]
         }
       ],
       "id": "horas-extras-masivo"
