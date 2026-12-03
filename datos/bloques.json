@@ -25,7 +25,7 @@
     {
       "id": "validacionPosteriorCarga",
       "titulo": "Validación posterior a la carga",
-      "texto": "Confirmar que la novedad quedó registrada correctamente en SIPE.\n\nPaso a paso:\n\n1. Ingresar al módulo de consulta de la novedad correspondiente.\n2. Seleccionar Criterio.\n3. Consultar un colaborador aleatorio incluido en el cargue.\n4. Verificar:\n   - Cédula.\n   - Concepto.\n   - Valor.\n   - Cantidad.\n   - Período.\n5. Comparar contra el archivo plano.\n6. Confirmar que la información coincida totalmente.",
+      "texto": "Confirmar que la novedad quedó registrada correctamente en SIPE.\n\nPaso a paso:\n\n1. Ingresar a la siguiente ruta: <b>Transacciones>Novedades>Pagos y deducciones</b>\n2. Seleccionar <b>Criterio</b>.\n3. Consultar un colaborador aleatorio incluido en el cargue.\n4. Verificar:\n  <i><b> - Cédula.\n   - Concepto.\n   - Valor.\n   - Cantidad.\n   - Período.</b></i>\n5. Comparar contra el archivo plano.\n6. Confirmar que la información coincida totalmente.",
       "imagen": "validacion-pagos-deducciones.png"
     },
     {

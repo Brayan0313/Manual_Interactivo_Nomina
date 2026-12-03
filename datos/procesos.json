@@ -24,17 +24,6 @@
           "imagen": "img/image-png-18-7oaj.webp"
         },
         {
-          "params": [
-            {
-              "nombre": "columna",
-              "valor": "Estado del colaborador"
-            }
-          ],
-          "titulo": "Validación de colaboradores mediante BUSCARV: {columna}",
-          "texto": "Crear las columnas donde se mostrará la información a consultar.\n\n1. Insertar la función <b>BUSCARV.</b>\n2. Configurar los parámetros:\n   - <b>Valor buscado</b>: cédula del colaborador.\n   - <b>Matriz de búsqueda</b>: base de datos general.\n   - <b>Indicador de columna</b>: el que corresponda a {columna}.\n   - <b>Coincidencia</b>: FALSO.\n3. Arrastrar la fórmula hasta el último registro.\n4. Verificar que todos los registros retornen información válida.\n5. Aplicar filtros para identificar posibles errores o registros sin coincidencias.\n6. Realizar la validación correspondiente según el dato consultado.",
-          "imagen": "img/salario-del-colaborador-horas-extras-vaii.webp"
-        },
-        {
           "bloque": "buscarv",
           "params": [
             {
@@ -69,6 +58,17 @@
         {
           "titulo": "Calculo Permiso No Remunerado ( USAR PARA PROCESO DE PERMISO NO REMUNERADO )",
           "texto": "Aplicar esta formula para el concepto de Permiso No Remunerado:\n\nPermiso No Remunerado (PNR)\n•\t<b>(Salario / 210) * Horas Permiso No Remunerado</b>"
+        },
+        {
+          "params": [
+            {
+              "nombre": "columna",
+              "valor": "Estado del colaborador"
+            }
+          ],
+          "titulo": "Validación de colaboradores mediante BUSCARV: {columna}",
+          "texto": "Crear las columnas donde se mostrará la información a consultar.\n\n1. Insertar la función <b>BUSCARV.</b>\n2. Configurar los parámetros:\n   - <b>Valor buscado</b>: cédula del colaborador.\n   - <b>Matriz de búsqueda</b>: base de datos general.\n   - <b>Indicador de columna</b>: el que corresponda a {columna}.\n   - <b>Coincidencia</b>: FALSO.\n3. Arrastrar la fórmula hasta el último registro.\n4. Verificar que todos los registros retornen información válida.\n5. Aplicar filtros para identificar posibles errores o registros sin coincidencias.\n6. Realizar la validación correspondiente según el dato consultado.",
+          "imagen": "img/salario-del-colaborador-horas-extras-vaii.webp"
         },
         {
           "titulo": "Calcular Auxilio de movilidad ",
