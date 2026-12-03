@@ -120,7 +120,7 @@
       "pasos": [
         {
           "titulo": "Preparación de la información",
-          "texto": "1.\tUtilizar la columna AUXILIO DE MOVILIDAD generada durante el proceso <b>NP-02. Descarga e Ingreso de Horas Extras Masivo</b>.\n\n2.\tFiltrar la información por empresa.\n\n3.\tExcluir los registros cuyo valor de AUXILIO DE MOVILIDAD sea igual a cero.",
+          "texto": "1.\tUtilizar la columna AUXILIO DE MOVILIDAD generada durante el proceso de<b> Ingreso de Horas Extras Masivo</b>.\n\n2.\tFiltrar la información por empresa.\n\n3.\tExcluir los registros cuyo valor de AUXILIO DE MOVILIDAD sea igual a cero.",
           "notas": [
             {
               "tipo": "aclaracion",
@@ -203,7 +203,10 @@
               "tipo": "aclaracion",
               "texto": "Configuración específica\n<b>Tipo de archivo</b>: Separadores"
             }
-          ]
+          ],
+          "titulo": "Carga de archivo plano en SIPE",
+          "texto": "Importar novedades masivas al sistema <b>SIPE</b> mediante archivo plano.\n\nPaso a paso:\n\n1. Ingresar a SIPE con las credenciales correspondientes.\n\n2. Abrir la opción <b>Exports-SIPE</b>.\n\n3. Acceder a la carpeta de planos de la empresa.\n\n4. Copiar el archivo plano en la carpeta correspondiente.\n\n5. Ingresar a:\n   - <b>Utilidades > Importación Archivo Plano.</b>\n<b>\n</b>6. Configurar:\n  <b><i> - Información a importar: </i></b>Interfase (Pagos y deducciones)<b><i>\n   - Tipo de archivo: </i></b>separadores<b><i>\n   - Archivo de datos>Nombre del archivo: </i></b>Nombre exacto del archivo con formato incluido\n\n7. Seleccionar <b>Cargar Plano</b>.\n\n8. Ejecutar <b>Validar</b>.\n\n9. Revisar:\n <i><b>  - Procesados.\n   - Válidos.\n   - Errores.</b></i>\n\n10. Si existen errores:\n    - Generar reporte.\n    - Corregir archivo.\n    - Eliminar carga.\n    - Repetir proceso.\n\n11. Si no existen errores:\n    - Seleccionar <b>Actualizar.</b>",
+          "personalizado": true
         },
         {
           "bloque": "validacionPosteriorCarga",
