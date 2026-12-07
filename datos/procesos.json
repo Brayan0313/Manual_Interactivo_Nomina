@@ -1222,6 +1222,48 @@
           "params": []
         }
       ]
+    },
+    {
+      "id": "elaboracion_y_pago_de_seguridad_social",
+      "nombre": "Elaboración y pago de seguridad social.",
+      "area": "nomina",
+      "estado": "borrador",
+      "resumen": "Obtener un instructivo que sirva como herramienta para la elaboración y pago de la seguridad social utilizando la aplicación SOFSIN.",
+      "pasos": [
+        {
+          "titulo": "Realizar el cálculo de aportes parafiscales.",
+          "texto": "Ingresar a la siguiente ruta: <b><i>Transacciones>Autoliquidación>Control agrupación y parafiscal</i></b>",
+          "imagenes": [
+            "img/image-png-21-ydv2.webp"
+          ]
+        },
+        {
+          "titulo": "Verificación parafiscales generados",
+          "texto": "<b>1.</b> Generar el reporte detallado de parafiscales.\n<b>2.</b> Consultar los acumulados de pago mensuales del período.\n<b>3.</b> Comparar los valores de ambos reportes.\n<b>4.</b> Verificar que los conceptos utilizados para el cálculo de parafiscales coincidan con los acumulados de pago.\n<b>5.</b> Corregir las inconsistencias identificadas antes de continuar con el proceso."
+        },
+        {
+          "titulo": "Generación de medio magnético",
+          "texto": "<b>1.</b> Ingresar al la ruta <b>Transacciones>Autoliquidación>Generación de medios</b>\n<b>2.</b> Generar el archivo plano correspondiente al período de liquidación.\n<b>3.</b> Verificar que el archivo se haya generado correctamente.\n<b>4.</b> Guardar el archivo como soporte para el proceso de pago de aportes."
+        },
+        {
+          "titulo": "Cargar y validar la autoliquidación",
+          "texto": "<b>1.</b>Cargar el archivo de autoliquidación en el portal del operador de pago.\n<b>2.</b>Descargar el archivo de validación generado por el operador.\n<b>3.</b>Revisar la información reportada en el archivo, incluyendo novedades, Ley 1393, ingresos, retiros, traslados, incapacidades, vacaciones y ausentismos.\n<b>4</b>.Identificar y corregir las inconsistencias encontradas.\n<b>5.</b>Confirmar que la autoliquidación se encuentre correcta antes de realizar el pago.",
+          "imagenes": [
+            "img/image-png-22-d2gu.webp"
+          ]
+        },
+        {
+          "titulo": "Actualización de la autoliquidación",
+          "texto": "1. Verificar que las inconsistencias identificadas hayan sido corregidas.\n2. Ingresar al módulo <b><i>Transacciones>Autoliquidación>Control agrupación de información</i></b>\n3. Seleccionar la operación <b>Actualización</b>.\n4.Ejecutar el proceso de actualización.\n5.Validar que la autoliquidación se haya generado con la información corregida.",
+          "imagenes": [
+            "img/image-png-23-auft.webp"
+          ]
+        },
+        {
+          "titulo": "Pago de la autoliquidación",
+          "texto": "<b>1.</b> Ingresar al portal del operador de pago: www.suaporte.com.co\n<b>2.</b> Consultar la planilla previamente validada.\n<b>3.</b> Seleccionar la opción de pago.\n<b>4.</b> Realizar la transacción según el medio de pago autorizado.\n<b>5.</b> Verificar la confirmación del pago.\n<b>6.</b> Descargar o conservar el soporte generado por el operador."
+        }
+      ]
     }
   ]
 }
