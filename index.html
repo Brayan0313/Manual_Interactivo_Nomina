@@ -81,7 +81,11 @@
     border-radius: 50%; background: var(--acento); color: var(--acento-texto); font-weight: 700;
     display: grid; place-items: center; font-size: .9rem; }
   .pasos h3 { margin: 0 0 4px; font-size: 1.05rem; }
-  .pasos p { margin: 0; white-space: pre-line; }
+  .pasos p, .pasos .txt { margin: 0; white-space: pre-line; }
+  .pasos .txt ul, .pasos .txt ol, .aviso ul, .aviso ol { margin: 6px 0; padding-left: 26px; white-space: normal; }
+  .pasos .txt ul, .aviso ul { list-style: disc; } .pasos .txt ol, .aviso ol { list-style: decimal; }
+  .pasos .txt ul ul, .aviso ul ul { list-style: circle; } .pasos .txt ol ol, .aviso ol ol { list-style: lower-alpha; }
+  .pasos .txt li, .aviso li { display: list-item; margin: 3px 0; }
   .comun { display: inline-block; font-size: .8rem; color: var(--suave); margin-top: 8px; }
   .param { background: var(--param-fondo); color: var(--param-texto); border-radius: 5px; padding: 0 6px; font-weight: 600; }
   .imagen { margin-top: 10px; max-width: 100%; border-radius: 8px; display: block; }
@@ -115,6 +119,8 @@
   .ed .rt-ed { border:1.5px solid var(--linea); border-radius:0 0 8px 8px; padding:8px 10px; background:var(--tarjeta); white-space:pre-wrap; overflow-wrap:anywhere; outline:none; line-height:1.45; }
   .ed .rt-ed:focus { border-color:var(--acento); }
   .ed .rt-ayuda { font-size:.8rem; color:var(--suave); }
+  .ed .rt-ed ul, .ed .rt-ed ol { margin: 4px 0; padding-left: 26px; white-space: normal; }
+  .ed .rt-ed ul { list-style: disc; } .ed .rt-ed ol { list-style: decimal; } .ed .rt-ed li { margin: 2px 0; }
   .ed .rt-ed mark { background:#ffe38a; color:#1a2433; }
   .ed .item { display:flex; gap:10px; align-items:center; background:var(--tarjeta); border:1.5px solid var(--linea); border-radius:10px; padding:10px 14px; margin-bottom:8px; }
   .ed .item .txt { flex:1; cursor:pointer; min-width:0; }
@@ -180,14 +186,14 @@ const limpiar = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"
    Solo esas marcas se dejan pasar; cualquier otra cosa se muestra como texto. */
 function formato(html) {
   const pila = [];
-  const sal = html.replace(/&lt;(\/?)(b|i|u|s|mark)&gt;/g, (m, c, t) => {
+  const sal = html.replace(/&lt;(\/?)(b|i|u|s|mark|ul|ol|li)&gt;/g, (m, c, t) => {
     if (!c) { pila.push(t); return `<${t}>`; }
     if (pila[pila.length - 1] === t) { pila.pop(); return `</${t}>`; }
     return "";
   });
-  return sal + pila.reverse().map(t => `</${t}>`).join("");
+  return (sal + pila.reverse().map(t => `</${t}>`).join("")).replace(/\n*(<\/?(?:ul|ol|li)>)\n*/g, "$1");   // las listas no llevan saltos de línea de más
 }
-const sinFormato = t => String(t ?? "").replace(/<\/?(b|i|u|s|mark)>/g, "");
+const sinFormato = t => String(t ?? "").replace(/<\/?(ul|ol|li)>/g, " ").replace(/<\/?(b|i|u|s|mark)>/g, "");
 function rellenar(plantilla, params = {}) {
   return formato(limpiar(plantilla).replace(/\{(\w+)\}/g, (_, k) => k in params ? `<span class="param">${limpiar(params[k])}</span>` : `{${k}}`));
 }
@@ -255,7 +261,7 @@ function pintarPaso(paso) {
   const rutas = lr.length ? `<div class="rutas"><span class="et">${lr.length > 1 ? "Rutas de los archivos" : "Ruta del archivo"}</span>${lr.map(r => `<div class="ruta"><span class="arch">${limpiar(r.archivo)}</span><code>${limpiar(r.ruta)}</code><button type="button" class="copiar" data-r="${limpiar(r.ruta)}">Copiar ruta</button></div>`).join("")}</div>` : "";
   const notas = [...(paso.bloque ? (BLOQUES[paso.bloque]?.notas || []) : []), ...(paso.notas || [])]   // primero las del bloque, luego las propias de este proceso
     .map(n => `<div class="aviso ${n.tipo === "importante" ? "aviso-imp" : "aviso-acl"}"><span class="et">${n.tipo === "importante" ? "Importante" : "Nota"}</span>${rellenar(n.texto, prm)}</div>`).join("");
-  return `<li><h3>${titulo}</h3><p>${texto}</p>${media}${rutas}${notas}${etiqueta}</li>`;
+  return `<li><h3>${titulo}</h3><div class="txt">${texto}</div>${media}${rutas}${notas}${etiqueta}</li>`;
 }
 /* ===== BÚSQUEDA: por nombre y por palabras dentro de los pasos (incluye el texto de los pasos comunes) ===== */
 /* Cada bloque puede definir sus datos variables con una etiqueta clara y un valor por defecto:
@@ -748,11 +754,12 @@ function aTexto(raiz) {   // de lo que se ve en pantalla al texto guardado (con 
       if (e === "u" || deco.includes("underline")) t.push("u");
       if (e === "s" || e === "strike" || e === "del" || deco.includes("line-through")) t.push("s");
       if (e === "mark" || (st.backgroundColor && st.backgroundColor !== "transparent" && st.backgroundColor !== "rgba(0, 0, 0, 0)")) t.push("mark");
-      if (e === "div" || e === "p" || e === "li") nl();
+      if (e === "ul" || e === "ol" || e === "li") t.unshift(e);
+      else if (e === "div" || e === "p") nl();
       t.forEach(x => s += "<" + x + ">"); rec(c); t.slice().reverse().forEach(x => s += "</" + x + ">");
     });
   })(raiz);
-  let ant; do { ant = s; s = s.replace(/<(b|i|u|s|mark)><\/\1>/g, "").replace(/<\/(b|i|u|s|mark)><\1>/g, ""); } while (s !== ant);
+  let ant; do { ant = s; s = s.replace(/<(b|i|u|s|mark|ul|ol|li)><\/\1>/g, "").replace(/<\/(b|i|u|s|mark)><\1>/g, "").replace(/\n+(<\/li>)/g, "$1").replace(/(<li>|<\/?(?:ul|ol)>)\n+/g, "$1"); } while (s !== ant);
   return s.replace(/\n+$/, "");
 }
 document.addEventListener("selectionchange", () => {   // marca los botones que están activos en el texto seleccionado
@@ -764,6 +771,10 @@ function editorRico(valor, alCambiar, alto = 110) {
   const ed = h("div", { class: "rt-ed", contenteditable: "true", role: "textbox", "aria-multiline": "true", style: "min-height:" + alto + "px",
     oninput: sincro,
     onpaste: e => { e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text/plain")); } });   // se pega sin formato raro
+  ed.addEventListener("keydown", e => {   // Tab dentro de una lista = sangría
+    if (e.key !== "Tab") return; const n = getSelection().anchorNode, el = n && (n.nodeType === 1 ? n : n.parentElement);
+    if (el && el.closest("li")) { e.preventDefault(); document.execCommand(e.shiftKey ? "outdent" : "indent"); sincro(); }
+  });
   ed.innerHTML = aHtml(valor || "");
   const orden = (c, arg) => { ed.focus(); document.execCommand("styleWithCSS", false, c === "hiliteColor"); document.execCommand(c, false, arg); document.execCommand("styleWithCSS", false, false); sincro(); };
   const bt = (cmd, txt, tip, st, fn) => h("button", { type: "button", class: "rt-b", "data-cmd": cmd, title: tip, style: st, onmousedown: e => e.preventDefault(), onclick: fn || (() => orden(cmd)) }, txt);
@@ -773,6 +784,8 @@ function editorRico(valor, alCambiar, alto = 110) {
     bt("hiliteColor", "Resaltar", "Resaltar con marcador (vuelve a pulsar para quitarlo)", "background:#ffe38a;color:#1a2433", () => {
       document.execCommand("styleWithCSS", false, true); const v = document.queryCommandValue("hiliteColor") || "";
       orden("hiliteColor", /transparent|rgba\(0, 0, 0, 0\)|^$/.test(v) ? "#ffe38a" : "transparent"); }),
+    bt("insertUnorderedList", "• Viñetas", "Lista con viñetas", ""), bt("insertOrderedList", "1. Numerada", "Lista numerada", ""),
+    bt("outdent", "⇤", "Quitar sangría (Shift+Tab)", ""), bt("indent", "⇥", "Sangría: crea una sub-lista (Tab)", ""),
     bt("removeFormat", "Quitar formato", "Quita el formato del texto seleccionado", ""),
     h("span", { class: "rt-ayuda" }, "Selecciona el texto y elige una opción"));
   return h("div", { class: "rt" }, barra, ed);
