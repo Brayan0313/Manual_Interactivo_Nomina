@@ -1348,12 +1348,11 @@
       "id": "solicitar_examenes_de_ingreso",
       "nombre": "Solicitar exámenes de Ingreso",
       "area": "contratacion",
-      "estado": "borrador",
       "resumen": "Garantizar que el candidato se encuentre en condiciones aptas para desempeñar el cargo mediante la realización y validación de los exámenes médicos de ingreso o retiro.",
       "pasos": [
         {
           "titulo": "Ingresar al portal de Colmédicos",
-          "texto": "Acceder al portal de Colmédicos e ingresar con el usuario y contraseña asignados a la empresa.\n\nURL: https://furatena.colmedicos.com/erp/snt/websys_login.snt",
+          "texto": "Acceder al portal de <b>Colmédicos</b> e ingresar con el usuario y contraseña asignados a la empresa.\n\n<b>URL</b>: https://furatena.colmedicos.com/erp/snt/websys_login.snt",
           "imagenes": [
             "img/image-png-30-pe6a.webp"
           ]
@@ -1367,7 +1366,7 @@
         },
         {
           "titulo": "Programar la cita y enviar información al candidato.",
-          "texto": "Ingresar a la opción Separación de Citas, seleccionar la fecha y hora disponibles y registrar la información del candidato., le da en guardar para posteriormente enviarlos a través de correo electrónico al candidato, informando lugar, fecha y hora de esta.",
+          "texto": "Ingresar a la opción <b>Separación de Citas</b>, seleccionar <b>la fecha</b> y hora disponibles y registrar la información del candidato., le da en guardar para posteriormente enviarlos a través de correo electrónico al candidato, informando lugar, fecha y hora de esta.",
           "imagenes": [
             "img/imagen2-tzx1.webp",
             "img/imagen3-6ulp.webp"
@@ -1375,28 +1374,28 @@
         },
         {
           "titulo": "Descargar y remitir resultados",
-          "texto": "Una vez disponibles los resultados, descargarlos desde la opción Certificado Médico y enviarlos al área encargada de SST para su revisión y concepto de aptitud.",
+          "texto": "Una vez disponibles los resultados, descargarlos desde la opción <b>Certificado Médico</b> y enviarlos al área encargada de SST para su revisión y concepto de aptitud.",
           "imagenes": [
             "img/imagen4-tem9.webp"
           ]
         },
         {
           "titulo": "Gestionar remisiones para otras ciudades",
-          "texto": "Cuando el candidato deba realizar los exámenes en una ciudad diferente, ingresar a la opción Autorización de Atención.",
+          "texto": "Cuando el candidato deba realizar los exámenes en una ciudad diferente, ingresar a la opción <b>Autorización de Atención.</b>",
           "imagenes": [
             "img/imagen6-62bq.webp"
           ]
         },
         {
           "titulo": "Registrar la remisión",
-          "texto": "Ingresar el número de documento del candidato, seleccionar la ciudad correspondiente y hacer clic en Remitir.",
+          "texto": "Ingresar el número de documento del candidato, seleccionar la ciudad correspondiente y hacer clic en <b>Remitir</b>.",
           "imagenes": [
             "img/imagen7-1rzk.webp"
           ]
         },
         {
           "titulo": "Completar los datos de atención",
-          "texto": "Registrar los datos del candidato, cargo, correo de seguimiento y exámenes requeridos. Posteriormente seleccionar Guardar y Remitir.",
+          "texto": "Registrar los datos del candidato, cargo, correo de seguimiento y exámenes requeridos. Posteriormente seleccionar <b>Guardar y Remitir.</b>",
           "imagenes": [
             "img/imagen8-v2g6.webp"
           ]
