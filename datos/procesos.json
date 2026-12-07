@@ -1074,7 +1074,7 @@
           "notas": [
             {
               "tipo": "aclaracion",
-              "texto": "<b>Observación de paz y salvo: </b>Después de hacer esta solicitud de la pagina Web por paz y salvo hay 3 opciones."
+              "texto": "<b>Observación de paz y salvo: </b>Después de hacer esta solicitud de la pagina Web por paz y salvo, llegara un correo con 3 posibles respuestas:\n<ul><li>Esta registrad@ en el fondo, pero no presenta ningún asunto pendiente.</li><li>No este afiliada al fondo</li><li>Esta registrado y presenta asuntos o deudas pendientes con el fondo. En este caso, el fondo enviara la cantidad exacta que hay que descontarle a este colaborador.</li></ul>"
             }
           ]
         },
