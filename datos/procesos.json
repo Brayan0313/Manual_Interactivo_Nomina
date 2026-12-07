@@ -1231,7 +1231,7 @@
       "pasos": [
         {
           "titulo": "Realizar el cálculo de aportes parafiscales.",
-          "texto": "Ingresar a la siguiente ruta: <b><i>Transacciones>Autoliquidación>Control agrupación y parafiscal</i></b>",
+          "texto": "Ingresar a la siguiente ruta: <b><i>Transacciones>Autoliquidación>Control agrupación y parafiscal </i></b>y dar clic en <b>Autoliquidación y Parafiscales</b>",
           "imagenes": [
             "img/image-png-21-ydv2.webp"
           ]
