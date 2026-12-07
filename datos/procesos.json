@@ -1227,7 +1227,6 @@
       "id": "elaboracion_y_pago_de_seguridad_social",
       "nombre": "Elaboración y pago de seguridad social.",
       "area": "nomina",
-      "estado": "borrador",
       "resumen": "Obtener un instructivo que sirva como herramienta para la elaboración y pago de la seguridad social utilizando la aplicación SOFSIN.",
       "pasos": [
         {
