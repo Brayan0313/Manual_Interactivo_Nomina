@@ -1067,7 +1067,16 @@
         },
         {
           "titulo": "Gestión del Paz y Salvo",
-          "texto": "Solicitar el Paz y Salvo a las áreas involucradas:\n•\tTecnología.\n•\tContabilidad.\n•\tRestaurante.\n•\tFondo de Empleados.\n"
+          "texto": "Solicitar el Paz y Salvo a las áreas involucradas:\n<b>•\tTecnología:</b> Mayra Alejandra Bejarano Castro<b>\n•\tContabilidad: </b>Alexandra Maria Restrepo Ospina<b>\n•\tRestaurante: </b>Andrea Garzón Garcia<b>\n•\tFondo de Empleados: </b>Por medio de una pagina web proporcionada por el mismo fondo que se muestra en la siguiente imagen.",
+          "imagenes": [
+            "img/verficacion-de-paz-y-salvo-940l.webp"
+          ],
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "<b>Observación de paz y salvo: </b>Después de hacer esta solicitud de la pagina Web por paz y salvo hay 3 opciones."
+            }
+          ]
         },
         {
           "titulo": "Registro del retiro en SIPE",
