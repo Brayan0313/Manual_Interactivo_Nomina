@@ -1268,7 +1268,6 @@
       "id": "consolidados_fin_de_ano",
       "nombre": "Consolidados fin de año",
       "area": "nomina",
-      "estado": "borrador",
       "resumen": "Proceso de revisión y consolidación de la información acumulada de nómina, seguridad social, parafiscales y prestaciones sociales del año, con el fin de validar su consistencia, corregir diferencias y generar los reportes requeridos para el cierre anual.",
       "pasos": [
         {
