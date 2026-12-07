@@ -1263,6 +1263,87 @@
           "texto": "<b>1.</b> Ingresar al portal del operador de pago: www.suaporte.com.co\n<b>2.</b> Consultar la planilla previamente validada.\n<b>3.</b> Seleccionar la opción de pago.\n<b>4.</b> Realizar la transacción según el medio de pago autorizado.\n<b>5.</b> Verificar la confirmación del pago.\n<b>6.</b> Descargar o conservar el soporte generado por el operador."
         }
       ]
+    },
+    {
+      "id": "consolidados_fin_de_ano",
+      "nombre": "Consolidados fin de año",
+      "area": "nomina",
+      "estado": "borrador",
+      "resumen": "Proceso de revisión y consolidación de la información acumulada de nómina, seguridad social, parafiscales y prestaciones sociales del año, con el fin de validar su consistencia, corregir diferencias y generar los reportes requeridos para el cierre anual.",
+      "pasos": [
+        {
+          "titulo": "Consolidado de vacaciones ",
+          "texto": "<b>1.</b>Generar el estudio de vacaciones: siempre que se va a realizar la consolidación de vacaciones se debe correr el estudio de vacaciones primero ruta: <b><i>Transacciones>Estudio de vacaciones </i></b>(esto refresca la información de días pendientes por disfrutar).",
+          "imagenes": [
+            "img/reporte-de-vacaciones-xk3k.webp"
+          ]
+        },
+        {
+          "titulo": "Obtener el consolidado de vacaciones",
+          "texto": "Entrar a la siguiente ruta <b>Reportes>Transacciones>Novedades>Vacaciones>Consolidado</b>\n\nEl archivo que se genera, se guarda en Excel, se le pone encabezado con los nombres y ese es el archivo que se envía a Contabilidad.",
+          "imagenes": [
+            "img/consolidado-de-vacaciones-chb5.webp",
+            "img/image-png-24-ihgo.webp"
+          ],
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "<b>Observación</b>: Para la revisión se deben descargar los promedios de vacaciones y los totales de conceptos de vacaciones, la información debe coincidir con el total del consolidado."
+            }
+          ]
+        },
+        {
+          "titulo": "Generación de Cesantías ",
+          "texto": "1. Entrar a la siguiente ruta <i><b>Transacciones/Cesantías/Consolidado de Cesantías</b></i>",
+          "imagenes": [
+            "img/image-png-25-d8x9.webp"
+          ],
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "<b>Nota</b>: Este informe se genera para calcular las cesantías, es lo primero que se debe hacer antes de generar el consolidado.Este arroja un informe, con el cual se revisa el cálculo de las cesantías y de los intereses, por entidades. Descargar en Excel"
+            }
+          ]
+        },
+        {
+          "titulo": "Consolidado de cesantías",
+          "texto": "Ingresar a la siguiente ruta: <b>Reportes>Transacciones>Cesantías>Consolidado de Cesantías</b>",
+          "imagenes": [
+            "img/image-png-27-062b.webp",
+            "img/image-png-28-y31e.webp"
+          ],
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "El archivo que se genera, se guarda en <b>Excel</b>, se le pone encabezado con los nombres y ese es el archivo que se envía a Contabilidad."
+            },
+            {
+              "tipo": "importante",
+              "texto": "Si encontramos diferencias en la revisión por <b><i>Transacciones/Cesantías/Cesantías Empleado</i></b>\n<b>Criterio</b>: año periodo\n<b>Estado</b>: Calculado\nIngresar nuevamente el empleado el concepto y registrar el valor, guardar y retirar el registro errado. \nQueda un valor retirado y otro calculado. "
+            }
+          ]
+        },
+        {
+          "titulo": "En la 1Q de Enero pago de Intereses a las cesantías",
+          "texto": "Entrar a la siguiente ruta: <b><i>Transacciones/Cesantías/Generación de Cesantías</i></b>",
+          "imagenes": [
+            "img/generacion-cesantias-pbwl.webp"
+          ]
+        },
+        {
+          "titulo": "En Febrero Pago y Traslado de cesantías ",
+          "texto": "Entrar a la siguiente ruta<b><i> Transacciones>Cesantías>Generación de Cesantías</i></b>",
+          "notas": [
+            {
+              "tipo": "importante",
+              "texto": "<b>Nota</b>: las cesantías se generaron en el periodo 1, pero cuando se van actualizar debe ser en el periodo 3, se actualizan una vez se realice el respectivo pago a los fondos."
+            }
+          ],
+          "imagenes": [
+            "img/periodo-3-2sma.webp"
+          ]
+        }
+      ]
     }
   ]
 }
