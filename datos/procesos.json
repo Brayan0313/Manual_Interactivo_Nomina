@@ -234,7 +234,7 @@
       "pasos": [
         {
           "titulo": "Recepción de novedades",
-          "texto": "1.\tRecibir el correo electrónico enviado por el Fondo de Empleados Transcender con las novedades correspondientes a cada empresa.\n2.\tDescarga los archivos adjuntos recibidos\n3.\tGuardar los archivos en la carpeta correspondiente al período procesado utilizando una nomenclatura que permita identificar la empresa a la que pertenecen.",
+          "texto": "<ol><li>Recibir el correo electrónico enviado por el Fondo de Empleados Transcender con las novedades correspondientes a cada empresa.</li><li>Descarga los archivos adjuntos recibidos</li><li>Guardar los archivos en la carpeta correspondiente al período procesado utilizando una nomenclatura que permita identificar la empresa a la que pertenecen.</li></ol>",
           "imagen": "fondo de empleados/fondo-1.png"
         },
         {
