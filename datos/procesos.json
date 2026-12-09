@@ -1014,7 +1014,7 @@
         },
         {
           "titulo": "Preparación de la información",
-          "texto": "Ocultar las columnas que no serán utilizadas en el proceso, conservando únicamente las columnas necesarias para la identificación del colaborador y el cálculo de la novedad, como se muestra en la imagen de referencia.",
+          "texto": "Ocultar las columnas que no serán utilizadas en el proceso, conservando únicamente las columnas necesarias para la identificación del colaborador y el cálculo de la novedad, como se muestra en la imagen de referencia. \n\n<b>Columnas necesarias</b>:\n<ul><li><b>Empresa</b></li><li><b>Nómina </b></li><li><b>Número de documento</b></li><li><b>Nombre</b></li><li><b>Fecha de ingreso</b></li><li><b>Observación</b></li></ul>",
           "imagen": "img/captura-de-pantalla-2026-11-25-075625-dmv0.webp",
           "notas": [
             {
