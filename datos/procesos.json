@@ -361,7 +361,7 @@
           "params": []
         },
         {
-          "bloque": "validacionPosteriorCarga",
+          "bloque": "determinacionPeriodoNomina",
           "params": []
         }
       ],
