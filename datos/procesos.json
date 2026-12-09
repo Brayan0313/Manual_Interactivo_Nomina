@@ -618,11 +618,17 @@
               "nombre": "concepto",
               "valor": "el que corresponda al tipo de hora extra"
             }
-          ]
+          ],
+          "titulo": "Registro manual de novedades en SIPE",
+          "texto": "Registrar una novedad individual directamente en SIPE cuando no se utilice cargue masivo.\n\nPaso a paso:\n\n1. Ingresar a SIPE.\n2. Abrir la siguiente ruta: <b>Transacciones>Novedades>Reporte de horas.</b>\n3. Ingresar la cédula del colaborador.\n4. Verificar que la información contractual cargue correctamente.\n5. Seleccionar el concepto: {concepto}.\n6. Registrar:<ul><li>Fechas.</li><li>Valores.</li><li>Cantidades.</li><li>Observaciones requeridas.</li></ul>7. Guardar el registro.\n8. Consultar nuevamente la novedad para confirmar su almacenamiento.",
+          "personalizado": true
         },
         {
           "bloque": "validacionPosteriorCarga",
-          "params": []
+          "params": [],
+          "titulo": "Validación posterior a la carga",
+          "texto": "Confirmar que la novedad quedó registrada correctamente en SIPE.\n\nPaso a paso:\n\n1. Ingresar a la siguiente ruta: <b>Transacciones>Novedades>Reporte de horas</b>\n2. Seleccionar <b>Criterio</b>.\n3. Consultar un colaborador aleatorio incluido en el cargue.\n4. Verificar:\n  <i><b> - Cédula.\n   - Concepto.\n   - Valor.\n   - Cantidad.\n   - Período.</b></i>\n5. Comparar contra el archivo plano.\n6. Confirmar que la información coincida totalmente.",
+          "personalizado": true
         }
       ],
       "id": "registro-manual-horas-extras"
