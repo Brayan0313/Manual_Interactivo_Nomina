@@ -354,7 +354,7 @@
     },
     {
       "nombre": "Bonos de Productividad",
-      "resumen": "Desde la validación de colaboradores y bonificaciones hasta el cargue y validación en SIPEC.",
+      "resumen": "Desde la validación de colaboradores y bonificaciones hasta el cargue y validación en SIPE.",
       "pasos": [
         {
           "bloque": "buscarv",

@@ -3,12 +3,12 @@
     {
       "id": "buscarv",
       "titulo": "Validación de colaboradores mediante BUSCARV: {columna}",
-      "texto": "Crear las columnas donde se mostrará la información a consultar.\n\n1. Insertar la función BUSCARV.\n2. Configurar los parámetros:\n   - Valor buscado: cédula del colaborador.\n   - Matriz de búsqueda: base de datos general.\n   - Indicador de columna: el que corresponda a {columna}.\n   - Coincidencia: FALSO.\n3. Arrastrar la fórmula hasta el último registro.\n4. Verificar que todos los registros retornen información válida.\n5. Aplicar filtros para identificar posibles errores o registros sin coincidencias.\n6. Realizar la validación correspondiente según el dato consultado."
+      "texto": "Crear las columnas donde se mostrará la información a consultar.\n\n1. Insertar la función <b>BUSCARV</b>.\n2. Configurar los parámetros:\n<ul><li><b>    Valor buscado</b>: cédula del colaborador.</li><li><b>    Matriz de búsqueda</b>: base de datos general.</li><li><b>    Indicador de columna</b>: el que corresponda a {columna}.</li><li><b>    Coincidencia</b>: FALSO.</li></ul>3. Arrastrar la fórmula hasta el último registro.\n4. Verificar que todos los registros retornen información válida.\n5. Aplicar filtros para identificar posibles errores o registros sin coincidencias.\n6. Realizar la validación correspondiente según el dato consultado."
     },
     {
       "id": "gestionTemporales",
       "titulo": "Gestión de personal temporal",
-      "texto": "Identificar colaboradores temporales y trasladar sus novedades al archivo compartido de temporales.\n\nPaso a paso:\n\n1. Aplicar filtros sobre la columna Empresa/Nómina.\n2. Identificar los temporales:\n   - AHORA S.A.S.\n   - AHORA CENCORP.\n   - COMPLEMENTOS HUMANOS.\n   - Otras temporales vigentes.\n3. Copiar los registros filtrados.\n4. Abrir el archivo compartido de Novedades Temporales.\n5. Ubicar la hoja correspondiente a la empresa.\n6. Pegar la información.\n7. Guardar el archivo.\n8. Continuar el proceso únicamente con personal vinculado."
+      "texto": "Identificar colaboradores temporales y trasladar sus novedades al archivo compartido de temporales.\n\nPaso a paso:\n\n1. Aplicar filtros sobre la columna Empresa/Nómina.\n2. Identificar los temporales:\n<ul><li><b>AHORA S.A.S.</b></li><li><b>AHORA CENCORP.</b></li><li><b>COMPLEMENTOS HUMANOS.</b></li><li><b>Otras temporales vigentes</b>.</li></ul>3. Copiar los registros filtrados.\n4. Abrir el archivo compartido de Novedades Temporales.\n5. Ubicar la hoja correspondiente a la empresa.\n6. Pegar la información.\n7. Guardar el archivo.\n8. Continuar el proceso únicamente con personal vinculado."
     },
     {
       "id": "planoPagosDeducciones",
