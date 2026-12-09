@@ -532,7 +532,7 @@
         },
         {
           "titulo": "Consultar información contractual y calcular el valor",
-          "texto": "Acceder a SIPEC con el usuario y contraseña correspondiente e ingresar a la ruta <b><i>ARCHIVOS > NOMINA > VINCULACIONES</i></b>.\n\nIngresar la cédula del colaborador y seleccionar la opción \"<b>Traer vinculación</b>\". El sistema cargará automáticamente la información contractual.\n\nCon base en la información obtenida, calcular el valor de las vacaciones compensadas mediante la siguiente fórmula:\n\n<b>(Salario Regular Original / 30) * Días que serán compensados</b>",
+          "texto": "Acceder a SIPE con el usuario y contraseña correspondiente e ingresar a la ruta <b><i>ARCHIVOS > NOMINA > VINCULACIONES</i></b>.\n\nIngresar la cédula del colaborador y seleccionar la opción \"<b>Traer vinculación</b>\". El sistema cargará automáticamente la información contractual.\n\nCon base en la información obtenida, calcular el valor de las vacaciones compensadas mediante la siguiente fórmula:\n\n<b>(Salario Regular Original / 30) * Días que serán compensados</b>",
           "notas": [
             {
               "tipo": "aclaracion",
@@ -607,7 +607,7 @@
     },
     {
       "nombre": "Registro manual de horas extras",
-      "resumen": "Descarga e ingreso manual de horas extras en SIPEC.",
+      "resumen": "Descarga e ingreso manual de horas extras en SIPE.",
       "padre": "horas-extras-masivo",
       "pasos": [
         {
@@ -915,7 +915,7 @@
       "id": "cambios_en_el_contrato_salario_oficios_centro_de_c",
       "nombre": "Cambios en el contrato- Salario, Oficios, Centro de Costos",
       "area": "nomina",
-      "resumen": "Este proceso tiene como objetivo actualizar en SIPEC la información contractual de los colaboradores cuando se presentan cambios de salario, oficio o centro de costos, garantizando que la información quede registrada correctamente para los procesos de nómina posteriores.",
+      "resumen": "Este proceso tiene como objetivo actualizar en SIPE la información contractual de los colaboradores cuando se presentan cambios de salario, oficio o centro de costos, garantizando que la información quede registrada correctamente para los procesos de nómina posteriores.",
       "pasos": [
         {
           "titulo": "Acceder a SIPE-Vinculaciones",
@@ -974,7 +974,7 @@
       "id": "ingreso_de_novedades_beneficios_extralegales",
       "nombre": "Ingreso de novedades- beneficios extralegales",
       "area": "nomina",
-      "resumen": "Este proceso tiene como objetivo registrar en SIPEC los beneficios extralegales otorgados a los colaboradores, garantizando la correcta aplicación de la novedad en nómina según el concepto asignado para cada beneficio.",
+      "resumen": "Este proceso tiene como objetivo registrar en SIPE los beneficios extralegales otorgados a los colaboradores, garantizando la correcta aplicación de la novedad en nómina según el concepto asignado para cada beneficio.",
       "pasos": [
         {
           "titulo": "Recepción de la información",
