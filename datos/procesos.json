@@ -643,9 +643,16 @@
           "texto": "Recibir todas las solicitudes de vacaciones por correo electrónico"
         },
         {
-          "titulo": "Entrar a Sipe",
-          "texto": "Entrar a SIPE con la siguiente ruta Transacciones>Novedades>Reporte de Labores, dar clic en F3 para buscar por nombre o apellido. Se tiene que diligenciar la información necesaria:\n\n- Periodo correspondiente\n-Fecha inicial-Fecha final\n-Concepto: En el caso de vacaciones es el 200\n-Presionar TAB hasta el dato final\n-Finalmente dar clic en Guardar para dejar terminado el registro.",
-          "imagen": ""
+          "bloque": "registroManualSIPE",
+          "params": [
+            {
+              "nombre": "concepto",
+              "valor": "200"
+            }
+          ],
+          "titulo": "Registro manual de novedades en SIPE",
+          "texto": "Paso a paso:\n\n1. Ingresar a SIPE.\n2. Abrir la siguiente ruta: <b>Transacciones>Novedades>Reporte de labores</b>\n3. Dar F3 e insertar la cédula de la persona a la que se le actualizara esta novedad.\n4. Verificar que la información contractual cargue correctamente.\n5. Seleccionar el concepto: {concepto}.\n6. Registrar:<ul><li>Fechas.</li><li>Valores.</li><li>Cantidades.</li><li>Observaciones requeridas.</li></ul>7. Guardar el registro.\n8. Consultar nuevamente la novedad para confirmar su almacenamiento.",
+          "personalizado": true
         }
       ],
       "id": "vacaciones-sipe"
