@@ -13,7 +13,7 @@
     {
       "id": "planoPagosDeducciones",
       "titulo": "Construcción de archivo plano de Pagos y Deducciones",
-      "texto": "Preparar la información para su importación masiva en SIPE utilizando el formato Pagos y Deducciones.\n\nPaso a paso:\n\n1. Filtrar los registros con valor diferente de cero.\n2. Abrir el archivo plantilla correspondiente.\n3. Completar los campos requeridos:\n   - Empresa.\n   - Cédula.\n   - Concepto: {concepto}.\n   - Valor.\n   - Período.\n4. Verificar que los valores se encuentren correctamente diligenciados.\n5. Extender las fórmulas de las hojas PLANO y FINAL.\n6. Revisar los registros generados.\n7. Guardar el archivo en formato CSV delimitado por comas.\n8. Asignar una nomenclatura corta y estandarizada.",
+      "texto": "Preparar la información para su importación masiva en SIPE utilizando el formato <b>Pagos y Deducciones.</b>\n\nPaso a paso:\n\n1. Filtrar los registros con valor diferente de cero.\n2. Abrir el archivo plantilla correspondiente.\n3. Completar los campos requeridos:\n<ul><li><b>   Empresa.</b></li><li><b>   Cédula.</b></li><li><b>   Concepto: {concepto}.</b></li><li><b>   Valor.</b></li><li><b>   Período.</b></li></ul>4. Verificar que los valores se encuentren correctamente diligenciados.\n5. Extender las fórmulas de las hojas <b>PLANO</b> y <b>FINAL</b>.\n6. Revisar los registros generados.\n7. Guardar el archivo en formato CSV delimitado por comas.\n8. Asignar una nomenclatura corta y estandarizada.",
       "imagen": "guardar-csv.png"
     },
     {
