@@ -259,7 +259,7 @@
           ]
         },
         {
-          "bloque": "validacionPosteriorCarga",
+          "bloque": "determinacionPeriodoNomina",
           "params": []
         }
       ],
