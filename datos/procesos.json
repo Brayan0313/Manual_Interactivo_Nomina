@@ -280,23 +280,6 @@
           ]
         },
         {
-          "titulo": "Consolidación de información Antioquia",
-          "texto": "1. En la hoja <b>RESUMEN</b>, filtrar los colaboradores pertenecientes a las siguientes sedes:\n<i><b>CEDIGUARNE,FABRICATO_RIONEGRO,PLANTA_1,PLANTARIONEGRO,ROSENDA</b></i><b><i>L</i></b>\n<b><i>\n</i></b>\n<i>2</i><b><i>. </i></b>Utilizar el archivo <b>CONTROL QUINCENAL DE RESTAURANTE</b> para consolidar la información.\n\n3. Copiar las columnas <b>CÉDULA y NOMBRE</b> y trasladarlas al archivo <b>CONTROL QUINCENAL DE RESTAURANTE.</b>\n\n4. Posteriormente, copiar la cantidad de consumos y registrarla en la columna <b>CONSUMOS </b>y Repetir el mismo procedimiento para las hojas <b>TESTEO</b> y <b>PALMAS</b>. y pegarlos en la hoja de Antioquia del <b>archivo de Control Quincenal</b>\n\n<b>\n</b>",
-          "imagenes": [
-            "img/restaurante-1-im6g.webp"
-          ],
-          "notas": [
-            {
-              "tipo": "aclaracion",
-              "texto": "<b>Punto de control</b>: verificar que las cédulas se encuentren en formato numérico y que los consumos hayan sido trasladados correctamente al archivo de control."
-            },
-            {
-              "tipo": "importante",
-              "texto": "<b>Nota</b>: Es normal que se evidencien ciertos errores en el documento; porque, también se reportan personas que no son usuales en la nómina."
-            }
-          ]
-        },
-        {
           "bloque": "buscarv",
           "params": [
             {
@@ -316,6 +299,23 @@
           "titulo": "Validación de colaboradores mediante BUSCARV: {columna}",
           "texto": "Crear las columnas donde se mostrará la información a consultar.\n\n1. Insertar la función <b>BUSCARV</b>.\n2. Configurar los parámetros:\n<ul><li><b>    Valor buscado</b>: cédula del colaborador.</li><li><b>    Matriz de búsqueda</b>: base de datos general.</li><li><b>    Indicador de columna</b>: el que corresponda a {columna}.</li><li><b>    Coincidencia</b>: FALSO.</li></ul>3. Arrastrar la fórmula hasta el último registro.\n4. Verificar que todos los registros retornen información válida.\n5. Aplicar filtros para identificar posibles errores o registros sin coincidencias.\n6. Realizar la validación correspondiente según el dato consultado.",
           "personalizado": true
+        },
+        {
+          "titulo": "Consolidación de información Antioquia",
+          "texto": "1. En la hoja <b>RESUMEN</b>, filtrar los colaboradores pertenecientes a las siguientes sedes:\n<i><b>CEDIGUARNE,FABRICATO_RIONEGRO,PLANTA_1,PLANTARIONEGRO,ROSENDA</b></i><b><i>L</i></b>\n<b><i>\n</i></b>\n<i>2</i><b><i>. </i></b>Utilizar el archivo <b>CONTROL QUINCENAL DE RESTAURANTE</b> para consolidar la información.\n\n3. Copiar las columnas <b>CÉDULA y NOMBRE</b> y trasladarlas al archivo <b>CONTROL QUINCENAL DE RESTAURANTE.</b>\n\n4. Posteriormente, copiar la cantidad de consumos y registrarla en la columna <b>CONSUMOS </b>y Repetir el mismo procedimiento para las hojas <b>TESTEO</b> y <b>PALMAS</b>. y pegarlos en la hoja de Antioquia del <b>archivo de Control Quincenal</b>\n\n<b>\n</b>",
+          "imagenes": [
+            "img/restaurante-1-im6g.webp"
+          ],
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "<b>Punto de control</b>: verificar que las cédulas se encuentren en formato numérico y que los consumos hayan sido trasladados correctamente al archivo de control."
+            },
+            {
+              "tipo": "importante",
+              "texto": "<b>Nota</b>: Es normal que se evidencien ciertos errores en el documento; porque, también se reportan personas que no son usuales en la nómina."
+            }
+          ]
         },
         {
           "titulo": "Validar consolidación de información Cartagena",
@@ -348,7 +348,13 @@
           ],
           "titulo": "Construcción de archivo plano de Pagos y Deducciones",
           "texto": "Preparar la información para su importación masiva en SIPE utilizando el formato Pagos y Deducciones. Abrir la carpeta de <b>PLANOS</b> y ubicar el archivo plano denominado <b>FOOD</b>, correspondiente al registro de esta novedad.\n\n<b>Paso a paso</b>:\n\n1. Filtrar los registros con valor diferente de cero.\n2. Abrir el archivo plantilla correspondiente.\n3. Completar los campos requeridos:\n<b>   - Empresa.\n   - Cédula.\n   - Concepto: {concepto}.\n   - Valor.\n   - Período.\n</b>4. Verificar que los valores se encuentren correctamente diligenciados.\n5. Extender las fórmulas de las hojas <b>PLANO </b>y <b>FINAL</b>.\n6. Revisar los registros generados.\n7. Guardar el archivo en formato CSV delimitado por comas.\n8. Asignar una nomenclatura corta y estandarizada.",
-          "personalizado": true
+          "personalizado": true,
+          "notas": [
+            {
+              "tipo": "importante",
+              "texto": "<ul><li>Filtrar por empresa y luego pegar esos datos en el plano.</li></ul>"
+            }
+          ]
         },
         {
           "bloque": "cargaPlanoSIPE",
