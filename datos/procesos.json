@@ -520,7 +520,7 @@
     },
     {
       "nombre": "Pago días de vacaciones",
-      "resumen": "Gestionar el pago de vacaciones compensadas para colaboradores que, por motivos de calamidad y previa autorización de Talento Humano, solicitan recibir en dinero determinados días de vacaciones. Incluye la validación de requisitos, el cálculo del valor y el registro de la novedad en SIPEC.",
+      "resumen": "Gestionar el pago de vacaciones compensadas para colaboradores que, por motivos de calamidad y previa autorización de Talento Humano, solicitan recibir en dinero determinados días de vacaciones. Incluye la validación de requisitos, el cálculo del valor y el registro de la novedad en SIPE.",
       "pasos": [
         {
           "titulo": "Validar condiciones para la compensación de vacaciones",
