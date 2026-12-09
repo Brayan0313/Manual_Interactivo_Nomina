@@ -914,6 +914,14 @@ function vistaProcesos(el) {
   dibujar();
 }
 
+/* Cuadro de texto que crece solo según lo que se escribe, y que además se puede estirar hacia abajo con la esquina */
+function campoAmplio(valor, alCambiar, filas = 2) {
+  const ta = h("textarea", { rows: String(filas), style: "min-height:0;resize:vertical;overflow:hidden", oninput: () => { ajustar(); alCambiar(ta.value.replace(/\n+/g, " ")); },
+    onkeydown: e => { if (e.key === "Enter") e.preventDefault(); } });   // una sola «línea» lógica: el Enter no agrega saltos
+  const ajustar = () => { ta.style.height = "auto"; ta.style.height = (ta.scrollHeight + 4) + "px"; };
+  ta.value = valor; requestAnimationFrame(ajustar); window.addEventListener("resize", ajustar, { once: true });
+  return ta;
+}
 function editorProceso(el, p) {
   const hijos = D.procesos.filter(x => x.padre === p.id);
   el.append(h("button", { class: "b", onclick: () => { selProceso = null; pintarEditor(); } }, "‹ Volver a la lista"));
@@ -925,7 +933,7 @@ function editorProceso(el, p) {
       h("option", { value: "publicado" }, "Publicado (lo ven los lectores)"), h("option", { value: "borrador" }, "Borrador (guardado, pero oculto a los lectores)")),
     h("p", { class: "nota" }, "Un proceso en borrador se guarda cuando pulsas «Publicar», pero los lectores no lo ven. Puedes dejarlo incompleto y seguir mañana, incluso desde otro computador. Cuando esté listo, cámbialo a «Publicado» y vuelve a publicar."),
     h("label", {}, "Nombre del proceso"), h("input", { value: p.nombre, oninput: e => { p.nombre = e.target.value; autoIdProceso(p); const c = document.getElementById("idint"); if (c) c.textContent = p.id; marcarSucio(); } }),
-    h("label", {}, "Resumen (se ve en el menú)"), h("input", { value: p.resumen || "", oninput: e => { p.resumen = e.target.value; marcarSucio(); } }),
+    h("label", {}, "Resumen (se ve en el menú)"), campoAmplio(p.resumen || "", v => { p.resumen = v; marcarSucio(); }),
     h("label", {}, "Área"),
     h("select", { value: areaDe(p), onchange: e => {
       const nueva = e.target.value; if (nueva === areaDe(p)) return;
