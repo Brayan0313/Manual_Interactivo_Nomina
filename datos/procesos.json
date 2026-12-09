@@ -281,7 +281,20 @@
         },
         {
           "titulo": "Consolidación de información Antioquia",
-          "texto": "1. En la hoja <b>RESUMEN</b>, filtrar los colaboradores pertenecientes a las siguientes sedes:\n<i><b>CEDIGUARNE,FABRICATO_RIONEGRO,PLANTA_1,PLANTARIONEGRO,ROSENDA</b></i><b><i>L</i></b>\n<b><i>\n</i></b>\n<i>2</i><b><i>. </i></b>Utilizar el archivo <b>CONTROL QUINCENAL DE RESTAURANTE</b> para consolidar la información"
+          "texto": "1. En la hoja <b>RESUMEN</b>, filtrar los colaboradores pertenecientes a las siguientes sedes:\n<i><b>CEDIGUARNE,FABRICATO_RIONEGRO,PLANTA_1,PLANTARIONEGRO,ROSENDA</b></i><b><i>L</i></b>\n<b><i>\n</i></b>\n<i>2</i><b><i>. </i></b>Utilizar el archivo <b>CONTROL QUINCENAL DE RESTAURANTE</b> para consolidar la información.\n\n3. Copiar las columnas <b>CÉDULA y NOMBRE</b> y trasladarlas al archivo <b>CONTROL QUINCENAL DE RESTAURANTE.</b>\n\n4. Posteriormente, copiar la cantidad de consumos y registrarla en la columna <b>CONSUMOS </b>y Repetir el mismo procedimiento para las hojas <b>TESTEO</b> y <b>PALMAS</b>. y pegarlos en la hoja de Antioquia del <b>archivo de Control Quincenal</b>\n\n<b>\n</b>",
+          "imagenes": [
+            "img/restaurante-1-im6g.webp"
+          ],
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "<b>Punto de control</b>: verificar que las cédulas se encuentren en formato numérico y que los consumos hayan sido trasladados correctamente al archivo de control."
+            },
+            {
+              "tipo": "importante",
+              "texto": "<b>Nota</b>: Es normal que se evidencien ciertos errores en el documento; porque, también se reportan personas que no son usuales en la nómina."
+            }
+          ]
         },
         {
           "bloque": "buscarv",
@@ -299,17 +312,10 @@
               "nombre": "columna",
               "valor": "Estado del colaborador"
             }
-          ]
-        },
-        {
-          "titulo": "Consolidar información de Antioquia",
-          "texto": "1. Copiar las columnas: <b>Cédula y Nombre </b>y trasladarlas al archivo de control.\n2. Registrar la cantidad de consumos en la columna correspondiente\n3. Repetir el mismo procedimiento para las hojas <b>TESTEO</b> y PALMAS.",
-          "notas": [
-            {
-              "tipo": "aclaracion",
-              "texto": "<b>Punto de control</b>: Verificar que las cédulas se encuentren en formato numérico y que los consumos hayan sido trasladados correctamente el archivo de control."
-            }
-          ]
+          ],
+          "titulo": "Validación de colaboradores mediante BUSCARV: {columna}",
+          "texto": "Crear las columnas donde se mostrará la información a consultar.\n\n1. Insertar la función <b>BUSCARV</b>.\n2. Configurar los parámetros:\n<ul><li><b>    Valor buscado</b>: cédula del colaborador.</li><li><b>    Matriz de búsqueda</b>: base de datos general.</li><li><b>    Indicador de columna</b>: el que corresponda a {columna}.</li><li><b>    Coincidencia</b>: FALSO.</li></ul>3. Arrastrar la fórmula hasta el último registro.\n4. Verificar que todos los registros retornen información válida.\n5. Aplicar filtros para identificar posibles errores o registros sin coincidencias.\n6. Realizar la validación correspondiente según el dato consultado.",
+          "personalizado": true
         },
         {
           "titulo": "Validar consolidación de información Cartagena",
@@ -323,14 +329,17 @@
         },
         {
           "bloque": "gestionTemporales",
-          "params": []
+          "params": [],
+          "titulo": "Gestión de personal temporal",
+          "texto": "Después de tener toda la información suministrada en el Excel quincenal, se filtra en este mismo Excel todos los temporales de la compañía y se pegan en la hoja TEMPORAL del archivo quincenal, los temporales de la compañía son:\n<ul><li><b>AHORA CENCORP</b></li><li><b>AHORA S.A.S(AUT)</b></li><li><b>AHORA S.A.S(CG)</b></li><li><b>AHORA S.A.S(MOB)</b></li><li><b>COMPLEMENTOS HUMANOS(MOB)</b></li></ul>Se extraen y se pegan todos los datos filtrados temporales, sin excepción alguna. En esta hoja de <b>TEMPORAL</b> no solo se colocan los temporales de Antioquia también los de Cartagena.\n\nYa en la hoja de <b>TEMPORAL</b>, se procede a filtrar por empresa, y a copiar esta información en el archivo de temporales compartido que se tiene con la otra encargada de nómina. En este archivo compartido, cada empresa tiene su respectiva hoja, por lo cual es en esta hoja en donde se tiene que registrar dicha novedad.",
+          "personalizado": true
         },
         {
           "bloque": "planoPagosDeducciones",
           "params": [
             {
               "nombre": "concepto",
-              "valor": "600 - Restaurante"
+              "valor": "600 "
             },
             {
               "nombre": "archivo",
