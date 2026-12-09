@@ -10,7 +10,7 @@
         },
         {
           "titulo": "Bloqueo de períodos procesados",
-          "texto": "1.\tIngresar a la hoja <b>HORAS HOMBRE</b> de cada archivo.\n\n2.\tSeleccionar <b>REVISAR > DESPROTEGER HOJA.</b>\n\n3.\tIngresar la contraseña correspondiente.\n\n4.\tSeleccionar las fechas que hacen parte del cierre de nómina procesado.\n\n5.\tConfigurar las celdas como bloqueadas.\n\n6.\tProteger nuevamente la hoja.",
+          "texto": "<ol><li>Ingresar a la hoja <b>HORAS HOMBRE</b> de cada archivo.</li><li>Seleccionar <b>REVISAR > DESPROTEGER HOJA.</b></li><li>Ingresar la contraseña correspondiente.</li><li>Seleccionar las fechas que hacen parte del cierre de nómina procesado.</li><li>Configurar las celdas como bloqueadas.</li><li>Proteger nuevamente la hoja.</li></ol>",
           "notas": [
             {
               "tipo": "aclaracion",
@@ -37,7 +37,7 @@
           ],
           "imagen": "img/salario-del-colaborador-horas-extras-2t3v.webp",
           "titulo": "Validación de colaboradores mediante BUSCARV: {columna}",
-          "texto": "Crear las columnas donde se mostrará la información a consultar.\n\n1. Insertar la función BUSCARV.\n2. Configurar los parámetros:\n   - Valor buscado: cédula del colaborador.\n   - Matriz de búsqueda: base de datos general.\n   - Indicador de columna: el que corresponda a {columna}.\n   - Coincidencia: FALSO.\n3. Arrastrar la fórmula hasta el último registro.\n4. Verificar que todos los registros retornen información válida.\n5. Aplicar filtros para identificar posibles errores o registros sin coincidencias.\n6. Realizar la validación correspondiente según el dato consultado.",
+          "texto": "Crear las columnas donde se mostrará la información a consultar.\n\n1. Insertar la función <b>BUSCARV</b>.\n2. Configurar los parámetros:\n<ul><li><b>   Valor buscado</b>: cédula del colaborador.</li><li><b>   Matriz de búsqueda</b>: base de datos general.</li><li><b>   Indicador de columna</b>: el que corresponda a {columna}.</li><li>   Coincidencia: <b>FALSO.</b></li></ul>3. Arrastrar la fórmula hasta el último registro.\n4. Verificar que todos los registros retornen información válida.\n5. Aplicar filtros para identificar posibles errores o registros sin coincidencias.\n6. Realizar la validación correspondiente según el dato consultado.",
           "personalizado": true
         },
         {
@@ -46,7 +46,7 @@
         },
         {
           "titulo": "Consolidación hojas de trabajo",
-          "texto": "1.\tDuplicar la hoja consolidada.\n\n2.\tRenombrar las hojas de la siguiente manera:\n<ul><li><b>CONSOLIDADO.</b></li><li><b>CONSOLIDADO 2.</b></li></ul>3.\tTrabajar sobre la hoja <b>CONSOLIDADO 2.</b>\n\n4.\tEliminar:\no\tColaboradores temporales.\no\tColaboradores retirados.\no\tColumnas Oficio y Nombre CECO"
+          "texto": "1.\tDuplicar la hoja consolidada.\n\n2.\tRenombrar las hojas de la siguiente manera:<ul><li><b>CONSOLIDADO.</b></li><li><b>CONSOLIDADO 2.</b></li></ul>3.\tTrabajar sobre la hoja <b>CONSOLIDADO 2.</b>\n\n4.\tEliminar:\n<ul><li>Colaboradores temporales.</li><li>Colaboradores retirados.</li><li>Columnas Oficio y Nombre CECO</li></ul>"
         },
         {
           "titulo": "Calcular horas extras y recargos",
