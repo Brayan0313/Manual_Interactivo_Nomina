@@ -388,7 +388,10 @@
               "tipo": "importante",
               "texto": "Verificar que todos los colaboradores incluidos en el proceso cuenten con información de estado y empresa. Identificar y resaltar los colaboradores retirados."
             }
-          ]
+          ],
+          "titulo": "Validación de colaboradores mediante BUSCARV: {columna}",
+          "texto": "Crear las columnas donde se mostrará la información a consultar.\n\n1. Insertar la función <b>BUSCARV</b>.\n2. Configurar los parámetros:\n<ul><li><b>    Valor buscado</b>: cédula del colaborador.</li><li><b>    Matriz de búsqueda</b>: base de datos general.</li><li><b>    Indicador de columna</b>: el que corresponda a {columna}.</li><li><b>    Coincidencia</b>: FALSO.</li></ul>3. Arrastrar la fórmula hasta el último registro.\n4. Verificar que todos los registros retornen información válida.\n5. Aplicar filtros para identificar posibles errores o registros sin coincidencias.\n6. Realizar la validación correspondiente según el dato consultado.",
+          "personalizado": true
         },
         {
           "bloque": "buscarv",
