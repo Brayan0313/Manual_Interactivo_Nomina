@@ -6,7 +6,7 @@
       "pasos": [
         {
           "titulo": "Descargar archivos y organizar en otro archivo.",
-          "texto": "1.\tVerificar la disponibilidad del archivo que contiene las claves de acceso a los documentos de horas laboradas.\n\n2.\tAcceder a la ruta correspondiente del período a procesar.\n\n3.\tAbrir cada archivo utilizando la contraseña correspondiente.\n\n4.\tIngresar a la hoja <b>Horas Nómina.</b>\n\n5.\tCopiar la siguiente información:\no\tCédula.\no\tNombre.\no\tNómina.\no\tOficio.\no\tNombre CECO.\n\n6.\tPegar la información en un archivo nuevo de trabajo."
+          "texto": "1.\tVerificar la disponibilidad del archivo que contiene las claves de acceso a los documentos de horas laboradas.\n\n2.\tAcceder a la ruta correspondiente del período a procesar.\n\n3.\tAbrir cada archivo utilizando la contraseña correspondiente.\n\n4.\tIngresar a la hoja <b>Horas Nómina.</b>\n\n5.\tCopiar la siguiente información:\n<ul><li>Cédula.</li><li>Nombre.</li><li>Nómina.</li><li>Oficio.</li><li>Nombre CECO.</li></ul>6.\tPegar la información en un archivo nuevo de trabajo."
         },
         {
           "titulo": "Bloqueo de períodos procesados",
@@ -42,22 +42,22 @@
         },
         {
           "titulo": "Gestión de personal temporal",
-          "texto": "Identificar colaboradores temporales y trasladar sus novedades al archivo compartido de temporales.\n\nPaso a paso:\n\n1. Aplicar filtros sobre la columna Empresa/Nómina.\n2. Identificar los temporales:\n   - <b>AHORA S.A.S.\n   - AHORA CENCORP.\n   - COMPLEMENTOS HUMANOS.\n   - Otras temporales vigentes.</b>\n3. Copiar los registros filtrados.\n4. Abrir el archivo compartido de Novedades Temporales.\n5. Ubicar la hoja correspondiente a la empresa.\n6. Pegar la información.\n7. Guardar el archivo.\n8. Continuar el proceso únicamente con personal vinculado."
+          "texto": "Identificar colaboradores temporales y trasladar sus novedades al archivo compartido de temporales.\n\nPaso a paso:\n\n1. Aplicar filtros sobre la columna Empresa/Nómina.\n2. Identificar los temporales:\n<ul><li><b>AHORA S.A.S.\n</b></li><li><b> AHORA CENCORP.</b></li><li><b>COMPLEMENTOS HUMANOS.</b></li><li><b>Otras temporales vigentes.</b></li></ul>3. Copiar los registros filtrados.\n4. Abrir el archivo compartido de Novedades Temporales.\n5. Ubicar la hoja correspondiente a la empresa.\n6. Pegar la información.\n7. Guardar el archivo.\n8. Continuar el proceso únicamente con personal vinculado."
         },
         {
           "titulo": "Consolidación hojas de trabajo",
-          "texto": "1.\tDuplicar la hoja consolidada.\n\n2.\tRenombrar las hojas de la siguiente manera:\n<b>o\tCONSOLIDADO.\no\tCONSOLIDADO 2.\n</b>\n3.\tTrabajar sobre la hoja <b>CONSOLIDADO 2.</b>\n\n4.\tEliminar:\no\tColaboradores temporales.\no\tColaboradores retirados.\no\tColumnas Oficio y Nombre CECO"
+          "texto": "1.\tDuplicar la hoja consolidada.\n\n2.\tRenombrar las hojas de la siguiente manera:\n<ul><li><b>CONSOLIDADO.</b></li><li><b>CONSOLIDADO 2.</b></li></ul>3.\tTrabajar sobre la hoja <b>CONSOLIDADO 2.</b>\n\n4.\tEliminar:\no\tColaboradores temporales.\no\tColaboradores retirados.\no\tColumnas Oficio y Nombre CECO"
         },
         {
           "titulo": "Calcular horas extras y recargos",
-          "texto": "1.\tDuplicar las siguientes columnas:\no\tTOTAL RN\no\tTOTAL HED\no\tTOTAL HEN\no\tTOTAL FD\no\tTOTAL FN\no\tTOTAL HEDF\no\tTOTAL HEDN\no\tPERMISO NO REMUNERADO\no\tAUXILIO DE MOVILIDAD\n\n2.\tAplicar un color diferente a las columnas nuevas para diferenciarlas de la información original.\n\n3.\tPara todos los conceptos excepto para <b>PERMISO NO REMUNERADO</b> y <b>AUXILIO DE MOVILIDAD</b>. multiplicar el valor original por 100.",
+          "texto": "1.\tDuplicar las siguientes columnas:\n<ul><li><b>TOTAL RN</b></li><li><b>TOTAL HED</b></li><li><b>TOTAL HEN</b></li><li><b>TOTAL FD</b></li><li><b>TOTAL FN</b></li><li><b>TOTAL HEDF</b></li><li><b>TOTAL HEDN</b></li><li><b>PERMISO NO REMUNERADO</b></li><li><b>AUXILIO DE MOVILIDAD</b></li></ul>2.\tAplicar un color diferente a las columnas nuevas para diferenciarlas de la información original.\n\n3.\tPara todos los conceptos excepto para <b>PERMISO NO REMUNERADO</b> y <b>AUXILIO DE MOVILIDAD</b>. multiplicar el valor original por 100.",
           "imagenes": [
             "img/image-png-19-na59.webp"
           ]
         },
         {
           "titulo": "Calculo Permiso No Remunerado ( USAR PARA PROCESO DE PERMISO NO REMUNERADO )",
-          "texto": "Aplicar esta formula para el concepto de Permiso No Remunerado:\n\nPermiso No Remunerado (PNR)\n•\t<b>(Salario / 210) * Horas Permiso No Remunerado</b>"
+          "texto": "Aplicar esta formula para el concepto de Permiso No Remunerado:\n\nPermiso No Remunerado (PNR)\n<ul><li><b>(Salario / 210) * Horas Permiso No Remunerado</b></li></ul>"
         },
         {
           "params": [
@@ -67,7 +67,7 @@
             }
           ],
           "titulo": "Validación de colaboradores mediante BUSCARV: {columna}",
-          "texto": "Crear las columnas donde se mostrará la información a consultar.\n\n1. Insertar la función <b>BUSCARV.</b>\n2. Configurar los parámetros:\n   - <b>Valor buscado</b>: cédula del colaborador.\n   - <b>Matriz de búsqueda</b>: base de datos general.\n   - <b>Indicador de columna</b>: el que corresponda a {columna}.\n   - <b>Coincidencia</b>: FALSO.\n3. Arrastrar la fórmula hasta el último registro.\n4. Verificar que todos los registros retornen información válida.\n5. Aplicar filtros para identificar posibles errores o registros sin coincidencias.\n6. Realizar la validación correspondiente según el dato consultado.",
+          "texto": "Crear las columnas donde se mostrará la información a consultar.\n\n1. Insertar la función <b>BUSCARV.</b>\n2. Configurar los parámetros:\n<ul><li>   <b>Valor buscado</b>: cédula del colaborador.</li><li>   <b>Matriz de búsqueda</b>: base de datos general.</li><li>   <b>Indicador de columna</b>: el que corresponda a {columna}.</li><li>   <b>Coincidencia</b>: FALSO.</li></ul>3. Arrastrar la fórmula hasta el último registro.\n4. Verificar que todos los registros retornen información válida.\n5. Aplicar filtros para identificar posibles errores o registros sin coincidencias.\n6. Realizar la validación correspondiente según el dato consultado.",
           "imagen": "img/salario-del-colaborador-horas-extras-vaii.webp"
         },
         {
@@ -80,7 +80,7 @@
         },
         {
           "titulo": "Construcción plano HE",
-          "texto": "En la hoja<b> CONSOLIDADO 2</b>, aplicar inicialmente el filtro correspondiente a la empresa que se va a procesar.\nUna vez filtrada la empresa, procesar cada concepto de novedad de forma individual (RN, HED, HEN, FD, FN, HEDF, HEDN, PNR, AUXILIO DE MOVILIDAD, entre otros que apliquen).\nPara cada concepto:\n•\tAplicar filtro sobre la columna correspondiente.\n•\tExcluir los registros cuyo valor sea 0.\n•\tConservar únicamente los colaboradores que presenten valores para dicho concepto.\n•\tRegistrar la información resultante en la hoja PTERCERO del archivo PLANO HE.\n\nCompletar la hoja PTERCERO utilizando la siguiente estructura:",
+          "texto": "En la hoja<b> CONSOLIDADO 2</b>, aplicar inicialmente el filtro correspondiente a la empresa que se va a procesar.\nUna vez filtrada la empresa, procesar cada concepto de novedad de forma individual <b>(RN, HED, HEN, FD, FN, HEDF, HEDN, PNR, AUXILIO DE MOVILIDAD, entre otros que apliquen)</b>.\nPara cada concepto:\n•\tAplicar filtro sobre la columna correspondiente.\n•\tExcluir los registros cuyo valor sea 0.\n•\tConservar únicamente los colaboradores que presenten valores para dicho concepto.\n•\tRegistrar la información resultante en la hoja PTERCERO del archivo PLANO HE.\n\nCompletar la hoja <b>PTERCERO</b> utilizando la siguiente estructura:",
           "notas": [
             {
               "tipo": "importante",
@@ -99,14 +99,14 @@
         },
         {
           "titulo": "Carga de archivo plano en SIPE",
-          "texto": "Paso a paso:\n\n1. Ingresar a SIPE con las credenciales correspondientes.\n\n2. Abrir la opción Exports-SIPE.\n\n3. Acceder a la carpeta de planos de la empresa.\n\n4. Copiar el archivo plano en la carpeta correspondiente.\n\n5. Ingresar a:\n   -<b> Utilidades > Importación Archivo Plano.</b>\n6. Configurar:\n  <b> - Información a importar: </b>Reporte de horas\n   <b>- Tipo de archivo: </b>Posiciones\n <b>  - Archivo de datos>Nombre Archivo: </b>Colocar nombre Exacto del plano guardado a igual que su formato\n\n7. Seleccionar <b>Cargar Plano.</b>\n\n8. Ejecutar Validar.\n\n9. Revisar:\n  <i><b> - Procesados.</b></i>\n<i><b>   - Válidos.</b></i>\n<i><b>   - Errores.</b></i>\n\n10. Si existen errores:\n    - Generar reporte.\n    - Corregir archivo.\n    - Eliminar carga.\n    - Repetir proceso.\n\n11. Si no existen errores:\n    - Seleccionar Actualizar.",
+          "texto": "Paso a paso:\n\n1. Ingresar a SIPE con las credenciales correspondientes.\n\n2. Abrir la opción Exports-SIPE.\n\n3. Acceder a la carpeta de planos de la empresa.\n\n4. Copiar el archivo plano en la carpeta correspondiente.\n\n5. Ingresar a:\n<ul><li><b>Utilidades > Importación Archivo Plano.</b></li></ul>6. Configurar:\n<ul><li><b>Información a importar: </b>Reporte de horas</li><li><b>Tipo de archivo: </b>Posiciones</li><li><b>Archivo de datos>Nombre Archivo: </b>Colocar nombre Exacto del plano guardado a igual que su formato</li></ul>7. Seleccionar <b>Cargar Plano.</b>\n\n8. Ejecutar Validar.\n\n9. Revisar:\n<ul><li><i><b>Procesados.</b></i></li><li><i><b>Válidos.</b></i></li><li><i><b>Errores.</b></i></li></ul>10. Si existen errores:\n    - Generar reporte.\n    - Corregir archivo.\n    - Eliminar carga.\n    - Repetir proceso.\n\n11. Si no existen errores:\n    - Seleccionar <b>Actualizar</b>.",
           "imagenes": [
             "img/archivos-planos-he-82py.webp"
           ]
         },
         {
           "titulo": "Validación posterior a la carga",
-          "texto": "Confirmar que la novedad quedó registrada correctamente en SIPE.\n\n<b>Ruta de consulta: Transacciones > Novedades > Reporte de Horas</b>\n\nPaso a paso:\n\n1. Ingresar al módulo de consulta de la novedad correspondiente.\n2. Seleccionar <b>Criterio.</b>\n3. Consultar un colaborador aleatorio incluido en el cargue.\n4. Verificar:\n  <b><i> - Cédula.\n   - Concepto.\n   - Valor.\n   - Cantidad.\n   - Período.</i></b>\n5. Comparar contra el archivo plano.\n6. Confirmar que la información coincida totalmente.",
+          "texto": "Confirmar que la novedad quedó registrada correctamente en SIPE.\n\n<b>Ruta de consulta: Transacciones > Novedades > Reporte de Horas</b>\n\nPaso a paso:\n\n1. Ingresar al módulo de consulta de la novedad correspondiente.\n2. Seleccionar <b>Criterio.</b>\n3. Consultar un colaborador aleatorio incluido en el cargue.\n4. Verificar:\n<ul><li>  <b><i> Cédula.\n</i></b></li><li><b><i>   Concepto.</i></b></li><li><b><i>   Valor.</i></b></li><li><b><i>   Cantidad.</i></b></li><li><b><i>   Período.</i></b></li></ul>5. Comparar contra el archivo plano.\n6. Confirmar que la información coincida totalmente.",
           "imagenes": [
             "img/verficacion-he-bltu.webp"
           ]
