@@ -1159,6 +1159,23 @@
           "texto": "Crear una carpeta individual para el colaborador dentro de la subcarpeta de liquidaciones correspondiente a la empresa.\n\nAlmacenar en esta carpeta:\n<ul><li><b>Solicitud de Paz y Salvo.</b></li><li><b>Respuestas de las áreas involucradas.</b></li><li><b>Soportes recibidos.</b></li><li><b>Demás documentos relacionados con el proceso de retiro.</b></li></ul>"
         },
         {
+          "titulo": "Validar Paz y Salvo",
+          "texto": "Una vez recibida y validada toda la información del Paz y Salvo, confirmar que no existan novedades pendientes de revisión antes de generar la liquidación de las prestaciones sociales del colaborador."
+        },
+        {
+          "titulo": "Validar consumos de restaurante",
+          "texto": "Verificar con el responsable del restaurante si el colaborador presenta consumos pendientes de descuento antes de generar la liquidación.",
+          "imagenes": [
+            "img/tabla-restaurante-1rc0.webp"
+          ],
+          "notas": [
+            {
+              "tipo": "importante",
+              "texto": "Cuando el colaborador tenga consumos de almuerzos pendientes de descuento al momento de su retiro, verificar el valor correspondiente según su rango salarial y la sede a la que pertenece."
+            }
+          ]
+        },
+        {
           "titulo": "Registro del retiro en SIPE",
           "texto": "Ingresar a la ruta:\n<i><b>ARCHIVOS > NÓMINA > VINCULACIONES</b></i>\nRegistrar la cédula del colaborador y seleccionar la opción Traer vinculación.\nActualizar la siguiente información:\n<b>•\tFecha final de vinculación.\n•\tMotivo del retiro.</b>\nPara el motivo del retiro, seleccionar la opción Fin Vinculación y posteriormente guardar los cambios.",
           "notas": [
