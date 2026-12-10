@@ -1112,11 +1112,24 @@
       "pasos": [
         {
           "titulo": "Recepción de la notificación de retiro",
-          "texto": "Recibir el correo electrónico mediante el cual se informa el retiro del colaborador, incluyendo la fecha efectiva de retiro y el motivo de la desvinculación."
+          "texto": "Recibir el correo electrónico mediante el cual se informa el retiro del colaborador, independientemente del motivo de desvinculación (renuncia, pensión, terminación de contrato, entre otros).\n\nVerificar que el correo contenga la siguiente información:\n<ul><li><b>Nombre del colaborador.</b></li><li><b>Número de identificación.</b></li><li><b>Fecha de retiro.</b></li><li><b>Observaciones relevantes.</b></li></ul>"
+        },
+        {
+          "titulo": "Registrar información del colaborador",
+          "texto": "Registrar la información en el archivo de <b>Control de Paz y Salvo</b>, diligenciando los siguientes campos:\n\n<ul><li><b>Cédula.</b></li><li><b>Nombre completo.</b></li><li><b>Cargo.</b></li><li><b>Fecha de retiro.</b></li><li><b>Motivo de retiro.</b></li></ul>",
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "<b>Punto de control: </b>Verificar que la información registrada coincida con la reportada en el correo de retiro."
+            }
+          ],
+          "imagenes": [
+            "img/paz-y-salvo-1-tu02.webp"
+          ]
         },
         {
           "titulo": "Gestión del Paz y Salvo",
-          "texto": "Solicitar el Paz y Salvo a las áreas involucradas:\n<b>•\tTecnología:</b> Mayra Alejandra Bejarano Castro<b>\n•\tContabilidad: </b>Alexandra Maria Restrepo Ospina<b>\n•\tRestaurante: </b>Andrea Garzón Garcia<b>\n•\tFondo de Empleados: </b>Por medio de una pagina web proporcionada por el mismo fondo que se muestra en la siguiente imagen.",
+          "texto": "Solicitar el Paz y Salvo a las áreas involucradas:\n<ul><li><b>Tecnología:</b> Mayra Alejandra Bejarano Castro</li><li><b>Contabilidad: </b>Alexandra Maria Restrepo Ospina</li><li><b>Restaurante: </b>Andrea Garzón Garcia</li><li><b>Fondo de Empleados: </b>Por medio de una pagina web proporcionada por el mismo fondo que se muestra en la siguiente imagen.</li><li><b>Responsable de contratación: </b>Yesica o Isabel, para la gestión de la carta laboral.</li></ul>Para el área contable hay una persona encargada diferente dependiendo de la empresa:\n<ul><li><b>Cencorp: </b>Carolina Baquero Giraldo</li><li><b>Carguesa: </b>Deisy Yarce</li><li><b>Mobility: </b>Alexandra Maria Restrepo Ospina</li><li><b>Blue: </b>Maria Alejandra Deossa</li></ul>",
           "imagenes": [
             "img/verficacion-de-paz-y-salvo-940l.webp"
           ],
@@ -1126,6 +1139,24 @@
               "texto": "<b>Observación de paz y salvo: </b>Después de hacer esta solicitud de la pagina Web por paz y salvo, llegara un correo con 3 posibles respuestas:\n<ul><li>Esta registrad@ en el fondo, pero no presenta ningún asunto pendiente.</li><li>No este afiliada al fondo</li><li>Esta registrado y presenta asuntos o deudas pendientes con el fondo. En este caso, el fondo enviara la cantidad exacta que hay que descontarle a este colaborador.</li></ul>"
             }
           ]
+        },
+        {
+          "titulo": "Registrar respuestas de las áreas",
+          "texto": "Registrar en el archivo de Control de Paz y Salvo la información suministrada por cada una de las áreas consultadas. Cuando algún concepto no aplique al colaborador o no exista relación con el área correspondiente, registrar N/A (no aplica)."
+        },
+        {
+          "titulo": "Identificar novedades pendientes",
+          "texto": "Registrar las novedades reportadas por las diferentes áreas, entre las que pueden encontrarse:\n<ul><li><b>Bono de celular.</b></li><li><b>Equipos pendientes por entregar.</b></li><li><b>Saldos pendientes.</b></li><li><b>Comisiones pendientes de pago.</b></li><li><b>Bonificaciones pendientes.</b></li><li><b>Otras novedades que puedan impactar la liquidación.</b></li></ul>",
+          "notas": [
+            {
+              "tipo": "importante",
+              "texto": "Verificar que todas las áreas requeridas hayan respondido antes de continuar con el proceso."
+            }
+          ]
+        },
+        {
+          "titulo": "Organizar soportes del retiro",
+          "texto": "Crear una carpeta individual para el colaborador dentro de la subcarpeta de liquidaciones correspondiente a la empresa.\n\nAlmacenar en esta carpeta:\n<ul><li><b>Solicitud de Paz y Salvo.</b></li><li><b>Respuestas de las áreas involucradas.</b></li><li><b>Soportes recibidos.</b></li><li><b>Demás documentos relacionados con el proceso de retiro.</b></li></ul>"
         },
         {
           "titulo": "Registro del retiro en SIPE",
