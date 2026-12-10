@@ -99,6 +99,8 @@
   .ed .asa:active { cursor:grabbing; }
   .ed .tarjeta.paso.suelta-antes { box-shadow: 0 -4px 0 0 var(--acento); }
   .ed .tarjeta.paso.suelta-despues { box-shadow: 0 4px 0 0 var(--acento); }
+  .ed .tit-arr { display:none; }
+  body.arrastrando .ed .tit-arr { display:inline-block; flex:1 1 200px; min-width:0; font-weight:600; color:var(--titulo); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .ed .tarjeta.paso.arrastrada { opacity:.45; }
   body.arrastrando .ed .tarjeta.paso > :not(:first-child) { display:none; }
   .ed .tarjeta { background:var(--tarjeta); border:1.5px solid var(--linea); border-radius:10px; padding:14px 16px; margin-bottom:12px; }
@@ -961,15 +963,19 @@ function editorProceso(el, p) {
 let pasoArrastrado = null;
 function ponerArrastre(t, p, i) {
   const limpia = () => document.querySelectorAll(".suelta-antes,.suelta-despues,.arrastrada").forEach(x => x.classList.remove("suelta-antes", "suelta-despues", "arrastrada"));
+  const st = p.pasos[i], b = st.bloque && D.bloques.find(x => x.id === st.bloque);
+  const nombre = sinFormato((st.bloque && !st.personalizado ? b?.titulo : st.titulo || b?.titulo) || "").replace(/\s+/g, " ").trim() || "(sin título)";
   const asa = h("span", { class: "asa", draggable: "true", title: "Mantén pulsado y arrastra para mover este paso" }, "⠿ Arrastrar");
   asa.addEventListener("dragstart", e => {
     pasoArrastrado = i; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", String(i));
-    const g = h("div", { style: "position:fixed;top:-100px;left:0;padding:8px 14px;background:#14275a;color:#fff;border-radius:8px;font:600 14px sans-serif" }, "Paso " + (i + 1));
+    const g = h("div", { style: "position:fixed;top:-100px;left:0;padding:8px 14px;background:#14275a;color:#fff;border-radius:8px;font:600 14px sans-serif" }, "Paso " + (i + 1) + ": " + (nombre.length > 60 ? nombre.slice(0, 57) + "…" : nombre));
     document.body.append(g); e.dataTransfer.setDragImage(g, 10, 10); setTimeout(() => g.remove(), 0);
     setTimeout(() => { t.classList.add("arrastrada"); document.body.classList.add("arrastrando"); }, 0);
   });
   asa.addEventListener("dragend", () => { pasoArrastrado = null; document.body.classList.remove("arrastrando"); limpia(); });
   t.firstChild.prepend(asa);
+  const header = t.firstChild, etq = [...header.children].find(x => x.classList.contains("etq")) || header.children[1];
+  header.insertBefore(h("span", { class: "tit-arr", title: nombre }, nombre), etq ? etq.nextSibling : null);
   t.addEventListener("dragenter", e => { if (pasoArrastrado !== null) e.preventDefault(); });
   t.addEventListener("dragover", e => {
     if (pasoArrastrado === null) return; e.preventDefault(); e.dataTransfer.dropEffect = "move";
