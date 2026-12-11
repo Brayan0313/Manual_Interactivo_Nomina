@@ -1461,7 +1461,6 @@
       "id": "afiliacion_arl",
       "nombre": "Afiliación ARL ",
       "area": "contratacion",
-      "estado": "borrador",
       "resumen": "Mostrar detalladamente el proceso para la afiliación de un nuevo colaborador a la ARL",
       "pasos": [
         {
