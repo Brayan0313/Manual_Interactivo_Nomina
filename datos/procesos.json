@@ -1456,6 +1456,23 @@
           "texto": "Descargar el documento generado por el sistema, validar los datos de la sede asignada y comunicar al candidato la fecha, hora y dirección donde deberá presentarse para la realización de los exámenes."
         }
       ]
+    },
+    {
+      "id": "afiliacion_arl",
+      "nombre": "Afiliación ARL ",
+      "area": "contratacion",
+      "estado": "borrador",
+      "resumen": "Mostrar detalladamente el proceso para la afiliación de un nuevo colaborador a la ARL",
+      "pasos": [
+        {
+          "titulo": "Ingresar a la pagina de ARL SURA",
+          "texto": "<ol><li>Ingresar a la pagina de <b>ARL SURA</b>: https://www.sura.co/arl</li><li>Dar clic en iniciar sesión y en <b>Sucursal Virtual Empresas.</b></li><li>Entrar con las credenciales correspondientes</li></ol>"
+        },
+        {
+          "titulo": "",
+          "texto": ""
+        }
+      ]
     }
   ]
 }
