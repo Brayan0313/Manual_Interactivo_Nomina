@@ -99,8 +99,10 @@
   .ed .asa:active { cursor:grabbing; }
   .ed .tarjeta.paso.suelta-antes { box-shadow: 0 -4px 0 0 var(--acento); }
   .ed .tarjeta.paso.suelta-despues { box-shadow: 0 4px 0 0 var(--acento); }
-  .ed .tit-arr { display:none; }
-  body.arrastrando .ed .tit-arr { display:inline-block; flex:1 1 200px; min-width:0; font-weight:600; color:var(--titulo); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .ed .tit-arr { display:none; cursor:pointer; }
+  .ed .tarjeta.paso.cerrado > :not(:first-child) { display:none; }
+  .ed .tarjeta.paso.cerrado { padding-bottom: 10px; }
+  .ed .tarjeta.paso.cerrado .tit-arr, body.arrastrando .ed .tit-arr { display:inline-block; flex:1 1 200px; min-width:0; font-weight:600; color:var(--titulo); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .ed .tarjeta.paso.arrastrada { opacity:.45; }
   body.arrastrando .ed .tarjeta.paso > :not(:first-child) { display:none; }
   .ed .tarjeta { background:var(--tarjeta); border:1.5px solid var(--linea); border-radius:10px; padding:14px 16px; margin-bottom:12px; }
@@ -924,7 +926,16 @@ function campoAmplio(valor, alCambiar, filas = 2) {
   ta.value = valor; requestAnimationFrame(ajustar); window.addEventListener("resize", ajustar, { once: true });
   return ta;
 }
+let pasosAbiertos = new Set(), procesoAbierto = null;   // pasos abiertos para editar (los demás se ven solo con número y título)
+function alternarPaso(st, tarjeta) {
+  const abrir = !pasosAbiertos.has(st);
+  pasosAbiertos.clear(); if (abrir) pasosAbiertos.add(st);   // solo uno abierto a la vez
+  const idx = [...document.querySelectorAll(".tarjeta.paso")].indexOf(tarjeta);
+  pintarEditor();
+  if (abrir) document.querySelectorAll(".tarjeta.paso")[idx]?.scrollIntoView({ block: "start" });
+}
 function editorProceso(el, p) {
+  if (procesoAbierto !== p.id) { pasosAbiertos = new Set(); procesoAbierto = p.id; }
   const hijos = D.procesos.filter(x => x.padre === p.id);
   el.append(h("button", { class: "b", onclick: () => { selProceso = null; pintarEditor(); } }, "‹ Volver a la lista"));
   const opcionesPadre = D.procesos.filter(x => x !== p && !x.padre && !hijos.includes(x) && areaDe(x) === areaDe(p));
@@ -947,11 +958,13 @@ function editorProceso(el, p) {
       h("option", { value: "" }, "No, es un proceso principal"), opcionesPadre.map(x => h("option", { value: x.id }, "Sí, de: " + x.nombre))),
     hijos.length ? h("p", { class: "nota" }, "Tiene subprocesos, por eso no puede ser subproceso de otro.") : null,
     h("p", { class: "nota" }, "Identificador interno (automático, no necesitas tocarlo): ", h("code", { id: "idint" }, p.id))));
-  el.append(h("h3", {}, "Pasos"));
+  el.append(h("div", { class: "fila", style: "justify-content:space-between;align-items:center" }, h("h3", { style: "margin:0" }, "Pasos"),
+    h("span", {}, h("button", { class: "b mini", onclick: () => { p.pasos.forEach(x => pasosAbiertos.add(x)); pintarEditor(); } }, "Abrir todos"), " ",
+      h("button", { class: "b mini", onclick: () => { pasosAbiertos.clear(); pintarEditor(); } }, "Cerrar todos"))));
   p.pasos.forEach((s, i) => { const t = tarjetaPaso(p, s, i); ponerArrastre(t, p, i); el.append(t); });
   el.append(h("div", { class: "fila" },
-    h("button", { class: "b pri", onclick: () => { p.pasos.push({ titulo: "", texto: "" }); marcarSucio(); pintarEditor(); } }, "+ Paso propio"),
-    h("button", { class: "b", onclick: () => { const b0 = D.bloques.find(b => areaDe(b) === areaDe(p)); if (!b0) return alert("Esta área todavía no tiene pasos comunes. Créalos primero en la pestaña «Pasos comunes»."); p.pasos.push({ bloque: b0.id, params: [] }); marcarSucio(); pintarEditor(); } }, "+ Paso común (bloque)")),
+    h("button", { class: "b pri", onclick: () => { const n = { titulo: "", texto: "" }; p.pasos.push(n); pasosAbiertos.clear(); pasosAbiertos.add(n); marcarSucio(); pintarEditor(); [...document.querySelectorAll(".tarjeta.paso")].pop().scrollIntoView({ block: "start" }); } }, "+ Paso propio"),
+    h("button", { class: "b", onclick: () => { const b0 = D.bloques.find(b => areaDe(b) === areaDe(p)); if (!b0) return alert("Esta área todavía no tiene pasos comunes. Créalos primero en la pestaña «Pasos comunes»."); const n = { bloque: b0.id, params: [] }; p.pasos.push(n); pasosAbiertos.clear(); pasosAbiertos.add(n); marcarSucio(); pintarEditor(); [...document.querySelectorAll(".tarjeta.paso")].pop().scrollIntoView({ block: "start" }); } }, "+ Paso común (bloque)")),
     h("hr", { style: "margin:26px 0 14px;border:0;border-top:1px solid var(--linea)" }),
     h("button", { class: "b pel", onclick: () => {
       if (hijos.length) return alert("Primero elimina o mueve sus subprocesos: " + hijos.map(x => x.nombre).join(", "));
@@ -964,7 +977,8 @@ let pasoArrastrado = null;
 function ponerArrastre(t, p, i) {
   const limpia = () => document.querySelectorAll(".suelta-antes,.suelta-despues,.arrastrada").forEach(x => x.classList.remove("suelta-antes", "suelta-despues", "arrastrada"));
   const st = p.pasos[i], b = st.bloque && D.bloques.find(x => x.id === st.bloque);
-  const nombre = sinFormato((st.bloque && !st.personalizado ? b?.titulo : st.titulo || b?.titulo) || "").replace(/\s+/g, " ").trim() || "(sin título)";
+  const prmT = b ? { ...defectosDe(b), ...Object.fromEntries((st.params || []).filter(x => x.valor).map(x => [x.nombre, x.valor])) } : {};
+  const nombre = sinFormato((st.bloque && !st.personalizado ? b?.titulo : st.titulo || b?.titulo) || "").replace(/\{(\w+)\}/g, (m, k) => prmT[k] || m).replace(/\s+/g, " ").trim() || "(sin título)";
   const asa = h("span", { class: "asa", draggable: "true", title: "Mantén pulsado y arrastra para mover este paso" }, "⠿ Arrastrar");
   asa.addEventListener("dragstart", e => {
     pasoArrastrado = i; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", String(i));
@@ -975,7 +989,7 @@ function ponerArrastre(t, p, i) {
   asa.addEventListener("dragend", () => { pasoArrastrado = null; document.body.classList.remove("arrastrando"); limpia(); });
   t.firstChild.prepend(asa);
   const header = t.firstChild, etq = [...header.children].find(x => x.classList.contains("etq")) || header.children[1];
-  header.insertBefore(h("span", { class: "tit-arr", title: nombre }, nombre), etq ? etq.nextSibling : null);
+  header.insertBefore(h("span", { class: "tit-arr", title: nombre, onclick: () => alternarPaso(st, t) }, nombre), etq ? etq.nextSibling : null);
   t.addEventListener("dragenter", e => { if (pasoArrastrado !== null) e.preventDefault(); });
   t.addEventListener("dragover", e => {
     if (pasoArrastrado === null) return; e.preventDefault(); e.dataTransfer.dropEffect = "move";
@@ -996,8 +1010,10 @@ function ponerArrastre(t, p, i) {
 }
 function tarjetaPaso(p, s, i) {
   const esBloque = "bloque" in s;
-  const caja = h("div", { class: "tarjeta paso" + (esBloque ? " esbloque" : "") },
+  const abierto = pasosAbiertos.has(s);
+  const caja = h("div", { class: "tarjeta paso" + (esBloque ? " esbloque" : "") + (abierto ? "" : " cerrado") },
     h("div", { class: "fila" }, h("span", { class: "num" }, "Paso " + (i + 1)), esBloque ? h("span", { class: "etq r" }, propioDe(s) ? "paso común · texto propio" : "paso común") : h("span", { class: "etq" }, "paso propio"), h("span", { class: "crece" }),
+      h("button", { class: "b mini pri", onclick: () => alternarPaso(s, caja) }, abierto ? "Cerrar" : "Editar"),
       h("button", { class: "b mini", disabled: i === 0, onclick: () => { mover(p.pasos, i, -1); pintarEditor(); } }, "↑"),
       h("button", { class: "b mini", disabled: i === p.pasos.length - 1, onclick: () => { mover(p.pasos, i, 1); pintarEditor(); } }, "↓"),
       h("button", { class: "b mini pel", onclick: () => { if (!confirm("¿Eliminar este paso?")) return; p.pasos.splice(i, 1); marcarSucio(); pintarEditor(); } }, "Eliminar")));
