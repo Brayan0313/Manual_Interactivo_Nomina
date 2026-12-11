@@ -1469,8 +1469,42 @@
           "texto": "<ol><li>Ingresar a la pagina de <b>ARL SURA</b>: https://www.sura.co/arl</li><li>Dar clic en iniciar sesión y en <b>Sucursal Virtual Empresas.</b></li><li>Entrar con las credenciales correspondientes</li></ol>"
         },
         {
-          "titulo": "",
-          "texto": ""
+          "titulo": "Ingresar el NIT de acuerdo a la empresa correspondiente",
+          "texto": "<ol><li>Ingresar el NIT de la empresa correspondiente</li><li>Revisar la información de las personas a ingresar, la cual se encuentra en el archivo que ellos diligencian y en el archivo que tienen las auxiliares de nómina. </li></ol>",
+          "notas": [
+            {
+              "tipo": "importante",
+              "texto": "La afiliación a la ARL se tiene que hace mínimo <b>1 día antes del ingreso de las personas.</b>"
+            }
+          ]
+        },
+        {
+          "titulo": "Hacer la Afiliación del colaborador",
+          "texto": "<ol><li>Ir a <b>Gestión administrativa>Mis trabajadores>Ingresos y retiros>Ingreso trabajador</b></li><li>Siempre se tiene que tener la opción de <b>Dependiente</b> activada, la única excepción es cuando son los aprendices los que se están registrando. En este caso se llena así:</li></ol><ul><li><b>Tipo de cotizante</b>: APRENDICES DEL SENA ETAPA PRODUCTIVA </li><li><b>Tipo de afiliado</b>: Estudiante</li><li><b>Modalidad</b>: Depende del cargo</li><li><b>Fecha de inicio de cobertura</b>: Fecha de inicio del colaborador</li></ul>Posteriormente se proceden a llenar los campos requeridos por el sistema , los cuales, se tienen en los archivos manejados por las auxiliares de contratación.",
+          "imagenes": [
+            "img/afiliacion-arl-2-0o5k.webp"
+          ]
+        },
+        {
+          "titulo": "Seleccionar Centro de trabajo.",
+          "texto": "Esta es una parte fundamental del proceso; ya que en este campo se determina <b>el riesgo del cargo</b> de la persona. Ese riesgo no lo determina la persona encargada de nómina. Esa información es enviada por el equipo de <b>selección.</b>",
+          "notas": [
+            {
+              "tipo": "importante",
+              "texto": "Verificar que coincida el lugar o sede de trabajo y el sector al que pertenece dicho cargo."
+            }
+          ],
+          "imagenes": [
+            "img/afiliacion-arl-3-uvyc.webp",
+            "img/afiliacion-arl-4-donu.webp"
+          ]
+        },
+        {
+          "titulo": "Terminar de diligenciar la información ",
+          "texto": "Después de llegar a la siguiente pagina y diligenciar la información completa (Imagen Posterior), dar clic en <b>Siguiente</b>, eso generara un certificado que se tendrá que guardar de la siguiente manera en la carpeta del colaborador en la parte de Afiliaciones .\n<ul><li><b>Nombre del archivo</b>: Cedula_ARL </li></ul>",
+          "imagenes": [
+            "img/afiliacion-arl-5-fztn.webp"
+          ]
         }
       ]
     }
