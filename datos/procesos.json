@@ -1506,6 +1506,48 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ingreso_de_informacion_al_sistema_sipe",
+      "nombre": "Ingreso de información al sistema SIPE",
+      "area": "contratacion",
+      "estado": "borrador",
+      "resumen": "",
+      "pasos": [
+        {
+          "titulo": "Entrar a SIPE",
+          "texto": "<ol><li>Entrar a SIPE con el perfil correspondiente al de cada compañía.</li></ol>"
+        },
+        {
+          "titulo": "Entrar a la hoja de vida",
+          "texto": "<ol><li>Una vez en SIPE entrar a la siguiente ruta  <b>Archivos>Recurso humano>Hoja de vida, </b>lo cual abrirá la hoja de vida en blanco para comenzar a diligenciar todos los campos.</li><li>Del archivo de base de datos, donde se encuentra la nueva información de la persona que va a ingresar. Empezamos a copiar y a pegar la información en la hoja de vida. Un punto importante es que hay que dar clic en el botón <b>Documentos </b>para llenar otra información importante del documento.</li><li>Dar clic en el botón de información laboral, damos clic en <b>SI</b> y se empieza a llenar toda la información relacionada con la seguridad social. Posterior a completar esta información le damos en <b>Retención fuente, </b>en este paso, colocamos la fecha de entrada del colaborador en la fecha inicial, y en la fecha final se coloca <b>la fecha de finalización del semestre que se este cursando</b> que puede ser <b>30 de Junio (1er semestre)</b> y el <b>31 de diciembre (2do semestre) y en procedimiento se coloca 1.</b></li></ol>",
+          "notas": [
+            {
+              "tipo": "importante",
+              "texto": "Es fundamental que cuando estemos llenando los datos y se llegue a la información de que el número de la ciudad debe coincidir con el número del departamento.<b>Por ejemplo</b>:\nDepartamento:<b>05</b> y Medellín: <b>05</b>001"
+            }
+          ]
+        },
+        {
+          "titulo": "Completar información laboral",
+          "texto": "Dar clic en el botón de información laboral, damos clic en SI y se empieza a llenar toda la información relacionada con la seguridad social. Posterior a completar esta información le damos en<b> Retención fuente</b>, en este paso, colocamos<b> la fecha de entrada del colaborador en la fecha inicial</b>, y en <b>la fecha final se coloca la fecha de finalización del semestre</b> que se este cursando que puede ser <b>30 de Junio (1er semestre)</b> y el <b>31 de diciembre (2do semestre)</b> y en procedimiento se coloca 1.",
+          "imagenes": [
+            "img/inscripcion-sipe-2-dyil.webp"
+          ]
+        },
+        {
+          "titulo": "Llenar Vinculaciones",
+          "texto": "Posteriormente dar clic en <b>Vinculaciones</b> y llenar la información solicitada, la cual puede variar dependiendo del cargo."
+        }
+      ]
+    },
+    {
+      "id": "facturacion_buk_paso1_solped_servicios",
+      "nombre": "Facturación BUK - PASO1 SOLPED SERVICIOS",
+      "area": "contratacion",
+      "estado": "borrador",
+      "resumen": "",
+      "pasos": []
     }
   ]
 }
