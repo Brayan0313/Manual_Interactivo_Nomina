@@ -1544,7 +1544,6 @@
       "id": "facturacion_buk_paso1_solped_servicios",
       "nombre": "Reporte de novedades quincenales ",
       "area": "contratacion",
-      "estado": "borrador",
       "resumen": "Hacer un reporte de novedades que tiene que hacerse cada quincena antes de que las auxiliares de nomina comiencen a liquidar la nomina",
       "pasos": [
         {
