@@ -85,6 +85,9 @@
   .pasos .txt ul, .pasos .txt ol, .aviso ul, .aviso ol { margin: 6px 0; padding-left: 26px; white-space: normal; }
   .pasos .txt ul, .aviso ul { list-style: disc; } .pasos .txt ol, .aviso ol { list-style: decimal; }
   .pasos .txt ul ul, .aviso ul ul { list-style: circle; } .pasos .txt ol ol, .aviso ol ol { list-style: lower-alpha; }
+  .pasos .txt table, .aviso table { border-collapse: collapse; margin: 8px 0; white-space: normal; max-width: 100%; }
+  .pasos .txt td, .pasos .txt th, .aviso td, .aviso th { border: 1px solid var(--linea); padding: 7px 12px; min-width: 80px; text-align: left; vertical-align: top; }
+  .pasos .txt th, .aviso th { background: var(--acento); color: var(--acento-texto); font-weight: 700; }
   .pasos .txt li, .aviso li { display: list-item; margin: 3px 0; }
   .comun { display: inline-block; font-size: .8rem; color: var(--suave); margin-top: 8px; }
   .param { background: var(--param-fondo); color: var(--param-texto); border-radius: 5px; padding: 0 6px; font-weight: 600; }
@@ -119,6 +122,11 @@
   .ed .rt { margin:2px 0 8px; }
   .ed .rt-bar { display:flex; gap:6px; align-items:center; flex-wrap:wrap; position:sticky; top:0; z-index:5; background:var(--tarjeta); border:1.5px solid var(--linea); border-bottom:0; border-radius:8px 8px 0 0; padding:6px 8px; }
   .ed .rt-b { font:inherit; min-width:34px; padding:3px 9px; border:1.5px solid var(--linea); background:var(--tarjeta); color:var(--titulo); border-radius:6px; cursor:pointer; }
+  .ed .rt-ed table { border-collapse: collapse; margin: 6px 0; }
+  .ed .rt-ed td, .ed .rt-ed th { border: 1px solid var(--linea); padding: 6px 10px; min-width: 70px; text-align: left; }
+  .ed .rt-ed th { background: var(--acento); color: var(--acento-texto); }
+  .ed .rt-tt { display:none; flex-basis:100%; gap:6px; flex-wrap:wrap; align-items:center; padding-top:6px; border-top:1px dashed var(--linea); }
+  .ed .rt-tt input { width:64px; padding:4px 8px; }
   .ed .rt-b.on { background:var(--acento); color:#fff; border-color:var(--acento); }
   .ed .rt-ed { border:1.5px solid var(--linea); border-radius:0 0 8px 8px; padding:8px 10px; background:var(--tarjeta); white-space:pre-wrap; overflow-wrap:anywhere; outline:none; line-height:1.45; }
   .ed .rt-ed:focus { border-color:var(--acento); }
@@ -190,14 +198,14 @@ const limpiar = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"
    Solo esas marcas se dejan pasar; cualquier otra cosa se muestra como texto. */
 function formato(html) {
   const pila = [];
-  const sal = html.replace(/&lt;(\/?)(b|i|u|s|mark|ul|ol|li)&gt;/g, (m, c, t) => {
+  const sal = html.replace(/&lt;(\/?)(b|i|u|s|mark|ul|ol|li|table|tr|td|th)&gt;/g, (m, c, t) => {
     if (!c) { pila.push(t); return `<${t}>`; }
     if (pila[pila.length - 1] === t) { pila.pop(); return `</${t}>`; }
     return "";
   });
-  return (sal + pila.reverse().map(t => `</${t}>`).join("")).replace(/\n*(<\/?(?:ul|ol|li)>)\n*/g, "$1");   // las listas no llevan saltos de línea de más
+  return (sal + pila.reverse().map(t => `</${t}>`).join("")).replace(/\n*(<\/?(?:ul|ol|li|table|tr|td|th)>)\n*/g, "$1");   // las listas no llevan saltos de línea de más
 }
-const sinFormato = t => String(t ?? "").replace(/<\/?(ul|ol|li)>/g, " ").replace(/<\/?(b|i|u|s|mark)>/g, "");
+const sinFormato = t => String(t ?? "").replace(/<\/?(ul|ol|li|table|tr|td|th)>/g, " ").replace(/<\/?(b|i|u|s|mark)>/g, "");
 function rellenar(plantilla, params = {}) {
   return formato(limpiar(plantilla).replace(/\{(\w+)\}/g, (_, k) => k in params ? `<span class="param">${limpiar(params[k])}</span>` : `{${k}}`));
 }
@@ -758,18 +766,27 @@ function aTexto(raiz) {   // de lo que se ve en pantalla al texto guardado (con 
       if (e === "u" || deco.includes("underline")) t.push("u");
       if (e === "s" || e === "strike" || e === "del" || deco.includes("line-through")) t.push("s");
       if (e === "mark" || (st.backgroundColor && st.backgroundColor !== "transparent" && st.backgroundColor !== "rgba(0, 0, 0, 0)")) t.push("mark");
-      if (e === "ul" || e === "ol" || e === "li") t.unshift(e);
+      if (e === "ul" || e === "ol" || e === "li" || e === "table" || e === "tr" || e === "td" || e === "th") { t.unshift(e); if (e === "table") nl(); }
       else if (e === "div" || e === "p") nl();
       t.forEach(x => s += "<" + x + ">"); rec(c); t.slice().reverse().forEach(x => s += "</" + x + ">");
     });
   })(raiz);
   let ant; do { ant = s; s = s.replace(/<(b|i|u|s|mark|ul|ol|li)><\/\1>/g, "").replace(/<\/(b|i|u|s|mark)><\1>/g, "").replace(/\n+(<\/li>)/g, "$1").replace(/(<li>|<\/?(?:ul|ol)>)\n+/g, "$1"); } while (s !== ant);
+  s = s.replace(/<table>[\s\S]*?<\/table>/g, m => m.replace(/\s*\n+\s*/g, " ").replace(/> +</g, "><").replace(/<(td|th)> +/g, "<$1>").replace(/ +<\/(td|th)>/g, "</$1>"));
   return s.replace(/\n+$/, "");
 }
 document.addEventListener("selectionchange", () => {   // marca los botones que están activos en el texto seleccionado
   const a = document.activeElement, ed = a && a.closest && a.closest(".rt-ed"); if (!ed) return;
   ed.parentElement.querySelectorAll("[data-cmd]").forEach(b => b.classList.toggle("on", document.queryCommandState(b.dataset.cmd)));
+  const n = getSelection().anchorNode, el = n && (n.nodeType === 1 ? n : n.parentElement), tt = ed.parentElement.querySelector(".rt-tt-op");
+  if (tt) tt.style.display = el && el.closest("td,th") && ed.contains(el) ? "flex" : "none";
 });
+const celdaNueva = enc => { const c = document.createElement(enc ? "th" : "td"); c.innerHTML = "&nbsp;"; return c; };
+function filaNueva(tr) { const n = document.createElement("tr"); [...tr.children].forEach(() => n.append(celdaNueva(false))); tr.after(n); }
+function tablaHtml(f, c) {
+  const fila = enc => "<tr>" + Array.from({ length: c }, () => `<${enc ? "th" : "td"}>&nbsp;</${enc ? "th" : "td"}>`).join("") + "</tr>";
+  return "<table><tbody>" + fila(true) + Array.from({ length: f - 1 }, () => fila(false)).join("") + "</tbody></table><div><br></div>";
+}
 function editorRico(valor, alCambiar, alto = 110) {
   const sincro = () => alCambiar(aTexto(ed));
   const ed = h("div", { class: "rt-ed", contenteditable: "true", role: "textbox", "aria-multiline": "true", style: "min-height:" + alto + "px",
@@ -777,11 +794,36 @@ function editorRico(valor, alCambiar, alto = 110) {
     onpaste: e => { e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text/plain")); } });   // se pega sin formato raro
   ed.addEventListener("keydown", e => {   // Tab dentro de una lista = sangría
     if (e.key !== "Tab") return; const n = getSelection().anchorNode, el = n && (n.nodeType === 1 ? n : n.parentElement);
+    const cel = el && el.closest("td,th");
+    if (cel && ed.contains(cel)) {   // Tab dentro de una tabla = pasar a la celda siguiente (en la última crea una fila)
+      e.preventDefault(); const cs = [...cel.closest("table").querySelectorAll("td,th")]; let i = cs.indexOf(cel) + (e.shiftKey ? -1 : 1);
+      if (i >= cs.length) { filaNueva(cel.parentElement); sincro(); i = cs.length; cs.splice(0, cs.length, ...cel.closest("table").querySelectorAll("td,th")); }
+      if (cs[i]) { const r = document.createRange(); r.selectNodeContents(cs[i]); getSelection().removeAllRanges(); getSelection().addRange(r); }
+      return;
+    }
     if (el && el.closest("li")) { e.preventDefault(); document.execCommand(e.shiftKey ? "outdent" : "indent"); sincro(); }
   });
   ed.innerHTML = aHtml(valor || "");
   const orden = (c, arg) => { ed.focus(); document.execCommand("styleWithCSS", false, c === "hiliteColor"); document.execCommand(c, false, arg); document.execCommand("styleWithCSS", false, false); sincro(); };
   const bt = (cmd, txt, tip, st, fn) => h("button", { type: "button", class: "rt-b", "data-cmd": cmd, title: tip, style: st, onmousedown: e => e.preventDefault(), onclick: fn || (() => orden(cmd)) }, txt);
+  let guardado = null;
+  const inF = h("input", { type: "number", min: 2, max: 30, value: 3 }), inC = h("input", { type: "number", min: 1, max: 8, value: 3 });
+  const panel = h("div", { class: "rt-tt", style: "display:none" }, h("span", {}, "Filas:"), inF, h("span", {}, "Columnas:"), inC,
+    h("button", { type: "button", class: "b mini pri", onclick: () => {
+      const f = Math.min(30, Math.max(2, parseInt(inF.value) || 3)), c = Math.min(8, Math.max(1, parseInt(inC.value) || 3));
+      ed.focus(); const sel = getSelection(); sel.removeAllRanges();
+      if (guardado) sel.addRange(guardado); else { const r = document.createRange(); r.selectNodeContents(ed); r.collapse(false); sel.addRange(r); }
+      document.execCommand("insertHTML", false, tablaHtml(f, c)); panel.style.display = "none"; sincro();
+    } }, "Insertar tabla"),
+    h("span", { class: "rt-ayuda" }, "La primera fila son los títulos. Con Tab pasas de una celda a otra."));
+  const celda = () => { const n = getSelection().anchorNode, el = n && (n.nodeType === 1 ? n : n.parentElement), c = el && el.closest("td,th"); return c && ed.contains(c) ? c : null; };
+  const accion = (txt, fn) => h("button", { type: "button", class: "b mini", onmousedown: e => e.preventDefault(), onclick: () => { const c = celda(); if (c) { fn(c, c.closest("table"), c.parentElement, [...c.parentElement.children].indexOf(c)); sincro(); } } }, txt);
+  const herr = h("div", { class: "rt-tt rt-tt-op" },
+    accion("+ Fila", (c, t, tr) => filaNueva(tr)),
+    accion("+ Columna", (c, t, tr, i) => [...t.rows].forEach((r, k) => r.children[i].after(celdaNueva(k === 0)))),
+    accion("− Fila", (c, t, tr) => { if (t.rows.length <= 1) t.remove(); else tr.remove(); }),
+    accion("− Columna", (c, t, tr, i) => { if (tr.children.length <= 1) t.remove(); else [...t.rows].forEach(r => r.children[i].remove()); }),
+    h("button", { type: "button", class: "b mini pel", onmousedown: e => e.preventDefault(), onclick: () => { const c = celda(); if (c) { c.closest("table").remove(); sincro(); } } }, "Quitar tabla"));
   const barra = h("div", { class: "rt-bar" },
     bt("bold", "B", "Negrita (Ctrl+B)", "font-weight:700"), bt("italic", "I", "Cursiva (Ctrl+I)", "font-style:italic"),
     bt("underline", "U", "Subrayado (Ctrl+U)", "text-decoration:underline"), bt("strikeThrough", "S", "Tachado", "text-decoration:line-through"),
@@ -791,7 +833,12 @@ function editorRico(valor, alCambiar, alto = 110) {
     bt("insertUnorderedList", "• Viñetas", "Lista con viñetas", ""), bt("insertOrderedList", "1. Numerada", "Lista numerada", ""),
     bt("outdent", "⇤", "Quitar sangría (Shift+Tab)", ""), bt("indent", "⇥", "Sangría: crea una sub-lista (Tab)", ""),
     bt("removeFormat", "Quitar formato", "Quita el formato del texto seleccionado", ""),
-    h("span", { class: "rt-ayuda" }, "Selecciona el texto y elige una opción"));
+    bt("", "▦ Tabla", "Insertar una tabla", "", () => {
+      const sel = getSelection(); guardado = sel.rangeCount && ed.contains(sel.anchorNode) ? sel.getRangeAt(0).cloneRange() : null;
+      panel.style.display = panel.style.display === "flex" ? "none" : "flex";
+    }),
+    h("span", { class: "rt-ayuda" }, "Selecciona el texto y elige una opción"),
+    panel, herr);
   return h("div", { class: "rt" }, barra, ed);
 }
 /* ----- Rutas de archivos: «Archivo tal — su ruta es …» (opcional) ----- */
