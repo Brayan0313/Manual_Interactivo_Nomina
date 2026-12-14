@@ -1573,12 +1573,11 @@
       "id": "resumen_tabla_de_novedades",
       "nombre": "Resumen Tabla de Novedades ",
       "area": "nomina",
-      "estado": "borrador",
       "resumen": "Una tabla donde se podran encontrar todos las novedades y su respectivo codigo en SIPE",
       "pasos": [
         {
           "titulo": "Resumen de tabla de novedades.",
-          "texto": "<table><tr><th>Novedad</th><th>Código</th></tr><tr><td>Recargo nocturno (RN)</td><td>010</td></tr><tr><td>Hora extra diurna (HED)</td><td>045</td></tr><tr><td>Hora extra nocturna (HEN)</td><td>046</td></tr><tr><td>Festivo/Dominical Diurno (FD)</td><td>011</td></tr><tr><td>Festivo/Dominical Nocturno (FN)</td><td>012</td></tr><tr><td>Hora Extra Diurna Festiva (HEDF)</td><td>047</td></tr><tr><td>Hora Extra Nocturna Festiva (HEDN)</td><td>048</td></tr><tr><td>Auxilio de movilidad masivo</td><td>158</td></tr><tr><td>Auxilio de movilidad manual</td><td></td></tr><tr><td>Permiso no remunerado</td><td>003</td></tr><tr><td>Permiso no remunerado manual</td><td>035</td></tr><tr><td>Restaurante</td><td>600</td></tr><tr><td>Bonos de productividad</td><td>100</td></tr><tr><td>Vacaciones pagas</td><td>201</td></tr><tr><td>Vacaciones remuneradas</td><td>200</td></tr><tr><td>Horas Extras Pactadas</td><td>050</td></tr><tr><td>Bono de productividad CEDI</td><td>112</td></tr></table>"
+          "texto": "<table><tr><th>Nombre de la novedad</th><th>Código en SIPE</th></tr><tr><td>Recargo nocturno (RN)</td><td>010</td></tr><tr><td>Festivo/Dominical diurno (FD)</td><td>011</td></tr><tr><td>Festivo/Dominical nocturno (FN)</td><td>012</td></tr><tr><td>Hora extra diurna (HED)</td><td>045</td></tr><tr><td>Hora extra nocturna (HEN)</td><td>046</td></tr><tr><td>Hora extra diurna festiva (HEDF)</td><td>047</td></tr><tr><td>Hora extra dominical nocturna (HEDN)</td><td>048</td></tr><tr><td>Auxilio de movilidad</td><td>158</td></tr><tr><td>Permiso no remunerado masivo</td><td>003</td></tr><tr><td>Permiso no remunerado (Manual)</td><td>035</td></tr><tr><td>Restaurante</td><td>600</td></tr><tr><td>Bonos de productividad</td><td>100</td></tr><tr><td>Vacaciones disfrutadas (Salario Ordinario)</td><td>200</td></tr><tr><td>Vacaciones (dinero y liquidaciones)</td><td>201</td></tr><tr><td>Salario Integral</td><td>202</td></tr><tr><td>Auxilio de nacimiento</td><td>150</td></tr><tr><td>Auxilio de matrimonio</td><td>152</td></tr><tr><td>Horas extras pactadas Carguesa</td><td>050</td></tr><tr><td>Bono de productividad CEDI</td><td>112</td></tr></table>"
         }
       ]
     }
