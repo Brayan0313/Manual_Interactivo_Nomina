@@ -1580,6 +1580,56 @@
           "texto": "<table><tr><th>Nombre de la novedad</th><th>Código en SIPE</th></tr><tr><td>Recargo nocturno (RN)</td><td>010</td></tr><tr><td>Festivo/Dominical diurno (FD)</td><td>011</td></tr><tr><td>Festivo/Dominical nocturno (FN)</td><td>012</td></tr><tr><td>Hora extra diurna (HED)</td><td>045</td></tr><tr><td>Hora extra nocturna (HEN)</td><td>046</td></tr><tr><td>Hora extra diurna festiva (HEDF)</td><td>047</td></tr><tr><td>Hora extra dominical nocturna (HEDN)</td><td>048</td></tr><tr><td>Auxilio de movilidad</td><td>158</td></tr><tr><td>Permiso no remunerado masivo</td><td>003</td></tr><tr><td>Permiso no remunerado (Manual)</td><td>035</td></tr><tr><td>Restaurante</td><td>600</td></tr><tr><td>Bonos de productividad</td><td>100</td></tr><tr><td>Vacaciones disfrutadas (Salario Ordinario)</td><td>200</td></tr><tr><td>Vacaciones (dinero y liquidaciones)</td><td>201</td></tr><tr><td>Salario Integral</td><td>202</td></tr><tr><td>Auxilio de nacimiento</td><td>150</td></tr><tr><td>Auxilio de matrimonio</td><td>152</td></tr><tr><td>Horas extras pactadas Carguesa</td><td>050</td></tr><tr><td>Bono de productividad CEDI</td><td>112</td></tr></table>"
         }
       ]
+    },
+    {
+      "id": "registro_de_instructivo",
+      "nombre": "Registro de Instructivo",
+      "area": "nomina",
+      "estado": "borrador",
+      "resumen": "Aca se resume",
+      "pasos": [
+        {
+          "titulo": "",
+          "texto": ""
+        }
+      ]
+    },
+    {
+      "id": "proceso_de_contratacion",
+      "nombre": "Proceso de contratación.",
+      "area": "contratacion",
+      "estado": "borrador",
+      "resumen": "",
+      "pasos": [
+        {
+          "titulo": "Información básica antes de iniciar el proceso",
+          "texto": "En la siguiente tabla se mostrara las empresas de las cuales están encargadas cada auxiliar de contratación.\n<table><tr><th>Empresa</th><th>Auxiliar encargada</th></tr><tr><td>Auteco SAS</td><td>Isabel Cristina Mazo Alvarez</td></tr><tr><td>Mobility</td><td>Isabel Cristina Mazo Alvarez</td></tr><tr><td>Carguesa</td><td>Yessica Katerine Giraldo Sosa</td></tr><tr><td>Blue</td><td>Yessica Katerine Giraldo Sosa</td></tr><tr><td>Dismerca</td><td>Yessica Katerine Giraldo Sosa</td></tr></table>"
+        },
+        {
+          "titulo": "Recepción de correo electronico y descarga de información",
+          "texto": "<ol><li>El equipo de selección de cualquier sede de Auteco, envía a las auxiliares de contratación los <b>ingresos correspondientes</b> a ciertas fechas y le envía la información extraída de un formulario; ademas de eso le envía las carpetas de los colaboradores de <b>AFILIACIONES</b>, <b>CONTRATOS,NOVEDADES</b> y <b>SELECCIÓN Y CONTRATACIÓN</b>.</li><li>Descargar las carpetas y llevarlas a Documentos en el Explorador de Archivos del equipo. Posteriormente renombrarlas con el siguiente formato: <b><i>CEDULA_NOMBRES_APELLIDOS</i></b></li></ol>",
+          "notas": [
+            {
+              "tipo": "importante",
+              "texto": "Detallar que toda la información este completa (¿Que es completa?)"
+            }
+          ]
+        },
+        {
+          "titulo": "Consolidación de la información",
+          "texto": "<ol><li>Copiar toda la información del cuadro y pegarla en el archivo de contratación que es manejado por el área.</li></ol>",
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "Mirar que todos los campos del archivo estén <b>diligenciado</b>s, hay un campo que es manual , que es la caja de compensación , el cual, es un campo, que depende de la ciudad que fue registrada por la persona , y que dependiendo de dicha respuesta se le asignara su respectiva caja de compensación."
+            }
+          ]
+        },
+        {
+          "titulo": "Ir a WhatsApp para escribirle a los candidatos.",
+          "texto": "<ol><li>Ir al archivo de contratación manejado por el equipo y copiar el numero de teléfono de los colaboradores a ingresar para escribirles</li><li>Entrar a WhatsApp para informar que al correo se le envió unos requisitos de documentos que tiene que enviar al correo. Entre estos requisitos se encuentran:</li><ol><li><b>Indicaciones y normas de la foto del carnet.</b></li><li><b>Normas para nombrar todos los documentos que se tiene  que enviar </b></li><li><b>Información personal del candidato y de su grupo familiar para que sean posibles beneficiarios.</b></li></ol><li>Después de dar aviso, se averigua con la persona, que tipo de cuenta bancaria maneja y con que banco. Si la persona posee una cuenta de <b>Ahorros Bancolombia</b>, se continua el proceso; en caso que, este afiliado con otro banco se le envía una carta para que abra la cuenta de ahorros con Bancolombia bajo un convenio especifico. Cuando la cuenta este creada</li></ol>"
+        }
+      ]
     }
   ]
 }
