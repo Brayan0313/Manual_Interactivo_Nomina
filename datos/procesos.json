@@ -1582,19 +1582,6 @@
       ]
     },
     {
-      "id": "registro_de_instructivo",
-      "nombre": "Registro de Instructivo",
-      "area": "nomina",
-      "estado": "borrador",
-      "resumen": "Aca se resume",
-      "pasos": [
-        {
-          "titulo": "",
-          "texto": ""
-        }
-      ]
-    },
-    {
       "id": "proceso_de_contratacion",
       "nombre": "Proceso de contratación.",
       "area": "contratacion",
