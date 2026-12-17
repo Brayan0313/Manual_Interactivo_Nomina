@@ -1648,6 +1648,42 @@
           "texto": "Después de recibir la confirmación de la vinculación a la ARL, entonces se envía la confirmación al equipo de selección vía correo electrónico de que el candidato ya firmo y esta afiliado a la ARL, para que el respectivo equipo de selección le de las indicaciones al colaborador para el ingreso."
         }
       ]
+    },
+    {
+      "id": "nuevo_proceso_2",
+      "nombre": "Nuevo proceso",
+      "area": "contratacion",
+      "estado": "borrador",
+      "resumen": "",
+      "pasos": [
+        {
+          "titulo": "Validar ordenes de venta que llegan de BUK",
+          "texto": "<ol><li>Llegara un correo un correo en el cual se adjuntan las ordenes de venta en formato PDF, es un correo de este estilo.</li><li>Luego de verificar que las facturas estén correctas, procedemos a abrir el archivo en donde se lleva el control de cada procedimiento de las facturas que como se puede ver en la imagen son 5 pasos:</li></ol><ul><ul><li><b>SOLPED</b></li><li><b>OC</b></li><li><b>FACTURA</b></li><li><b>ACEPTACIÓN</b></li><li><b>MIR7: SE ESCRIBE EN LA CARPETA DE FACTURACIÓN</b></li></ul></ul>",
+          "imagenes": [
+            "img/ordenes-de-venta-correo-j53l.webp",
+            "img/control-de-ordenes-de-compra-zq1w.webp"
+          ],
+          "notas": [
+            {
+              "tipo": "importante",
+              "texto": "Verificar que una venga como <b>AUTECO MOBILITY SAS</b> y la otra venga por <b>AUTOTECNICA COLOMBIANA S.A.S Y verificar que ambas ordenes vengan por el MISMO VALOR.</b>"
+            }
+          ],
+          "pies": {
+            "img/ordenes-de-venta-correo-j53l.webp": {
+              "t": "Correo electronico de facturas",
+              "s": "Enviado por jefe del Area...."
+            },
+            "img/control-de-ordenes-de-compra-zq1w.webp": {
+              "t": "Tabla de control de proceso de facturación"
+            }
+          }
+        },
+        {
+          "titulo": "",
+          "texto": ""
+        }
+      ]
     }
   ]
 }
