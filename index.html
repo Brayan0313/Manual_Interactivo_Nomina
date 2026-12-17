@@ -92,6 +92,11 @@
   .comun { display: inline-block; font-size: .8rem; color: var(--suave); margin-top: 8px; }
   .param { background: var(--param-fondo); color: var(--param-texto); border-radius: 5px; padding: 0 6px; font-weight: 600; }
   .imagen { margin-top: 10px; max-width: 100%; border-radius: 8px; display: block; }
+  figure.fig { margin: 10px 0 0; }
+  figure.fig .imagen { margin-top: 0; }
+  figure.fig figcaption { margin-top: 5px; line-height: 1.3; }
+  figure.fig figcaption b { display: block; font-size: .9rem; font-weight: 600; color: var(--texto); }
+  figure.fig figcaption span { display: block; font-size: .82rem; color: var(--suave); }
   .rt-ed b, .pasos b, .aviso b { font-weight: 700; }
   .banner { background: var(--rojo); color: #fff; padding: 8px 16px; text-align: center; font-weight: 600; }
   .banner button { margin-left: 10px; font: inherit; border: 1px solid #fff; background: none; color: #fff; border-radius: 6px; padding: 2px 10px; cursor: pointer; }
@@ -237,6 +242,7 @@ const propioDe = s => s?.bloque && s.personalizado === true && ("texto" in s || 
    En realidad es un paso propio del proceso: se muestra con su propio contenido y se le quita el bloque. */
 const esLegado = s => !!(s?.bloque && s.personalizado !== true && typeof s.texto === "string" && s.texto.trim() !== "");
 const imgsDe = o => { const l = o?.imagenes || []; return o?.imagen && !l.includes(o.imagen) ? [o.imagen, ...l] : [...l]; };   // acepta el formato antiguo (una imagen) y el nuevo (varias)
+const pieDe = (o, r) => { const p = o?.pies?.[r] || {}; return { t: (p.t || "").trim(), s: (p.s || "").trim() }; };   // título y subtítulo de cada imagen (opcionales)
 const rutasUsadas = d => [...d.bloques.flatMap(imgsDe), ...d.procesos.flatMap(p => p.pasos.flatMap(imgsDe))].filter(Boolean);
 
 /* Áreas del manual. Los procesos y pasos comunes sin campo "area" se consideran de Nómina. */
@@ -259,16 +265,19 @@ document.addEventListener("click", e => {   // botón «Copiar ruta»
 });
 function pintarPaso(paso) {
   const prm = paramsEfectivos(paso);
-  let titulo, texto, imgs = [], etiqueta = "";
+  let titulo, texto, imgs = [], etiqueta = "", fuente = paso;
   if (paso.bloque) {
     const b = BLOQUES[paso.bloque];
     if (!b) return `<li><h3>Falta el bloque: ${limpiar(paso.bloque)}</h3><p>Revisa que este bloque exista, escrito igual.</p></li>`;
     const pr = propioDe(paso); titulo = rellenar(pr ? paso.titulo || b.titulo : b.titulo, prm); texto = rellenar(pr ? paso.texto || b.texto : b.texto, prm);   // texto propio del paso, si lo tiene
-    imgs = imgsDe(paso).length ? imgsDe(paso) : imgsDe(b); etiqueta = '<span class="comun">Paso común a varios procesos</span>';
+    imgs = imgsDe(paso).length ? imgsDe(paso) : imgsDe(b); fuente = imgsDe(paso).length ? paso : b; etiqueta = '<span class="comun">Paso común a varios procesos</span>';
   } else {
     titulo = rellenar(paso.titulo, paso.params); texto = rellenar(paso.texto, paso.params); imgs = imgsDe(paso);
   }
-  const media = imgs.map(r => `<img class="imagen" src="${limpiar(srcImg(r))}" alt="Captura del paso">`).join("");
+  const media = imgs.map(r => {
+    const pie = pieDe(fuente, r), img = `<img class="imagen" src="${limpiar(srcImg(r))}" alt="${limpiar(pie.t || "Captura del paso")}">`;
+    return pie.t || pie.s ? `<figure class="fig">${img}<figcaption>${pie.t ? `<b>${limpiar(pie.t)}</b>` : ""}${pie.s ? `<span>${limpiar(pie.s)}</span>` : ""}</figcaption></figure>` : img;
+  }).join("");
   const lr = [...(paso.bloque ? (BLOQUES[paso.bloque]?.rutas || []) : []), ...(paso.rutas || [])].filter(r => r && (r.ruta || r.archivo));
   const rutas = lr.length ? `<div class="rutas"><span class="et">${lr.length > 1 ? "Rutas de los archivos" : "Ruta del archivo"}</span>${lr.map(r => `<div class="ruta"><span class="arch">${limpiar(r.archivo)}</span><code>${limpiar(r.ruta)}</code><button type="button" class="copiar" data-r="${limpiar(r.ruta)}">Copiar ruta</button></div>`).join("")}</div>` : "";
   const notas = [...(paso.bloque ? (BLOQUES[paso.bloque]?.notas || []) : []), ...(paso.notas || [])]   // primero las del bloque, luego las propias de este proceso
@@ -724,7 +733,12 @@ function vistaSeguridad(el) {
     h("div", { class: "tarjeta" }, h("h3", { style: "margin-top:0" }, "Qué protege y qué no"),
       h("ul", {}, h("li", {}, "Los lectores no ven ningún enlace al editor, y para entrar se necesita la clave."),
         h("li", {}, "Pero esta clave solo cierra la puerta de la pantalla de edición. ", h("strong", {}, "Lo que realmente impide que alguien cambie el manual es no tener permiso de escritura en el repositorio"), ": sin eso, nadie puede publicar nada."),
-        h("li", {}, "Por eso: da permiso de escritura en el repositorio únicamente a los administradores."))));
+        h("li", {}, "Por eso: da permiso de escritura en el repositorio únicamente a los administradores."))),
+    h("div", { class: "tarjeta" }, h("h3", { style: "margin-top:0" }, "Si se olvida la clave"),
+      h("p", { class: "nota" }, "La clave no se puede ver ni recuperar desde el manual. Quien tenga permiso de escritura en el repositorio puede devolver el acceso:"),
+      h("ol", {},
+        h("li", {}, "En GitHub, abre la carpeta ", h("code", {}, "datos"), " y el archivo ", h("code", {}, "admin.json"), "; en su historial elige una versión anterior cuya clave se conozca y restáurala, o sube de nuevo el ", h("code", {}, "admin.json"), " original."),
+        h("li", {}, "Espera 1 o 2 minutos, entra con esa clave y cámbiala de inmediato en esta pestaña."))));
 }
 
 /* ----- imagen: ruta escrita (las imágenes se suben a la carpeta img del repositorio) ----- */
@@ -873,7 +887,10 @@ function controlNotas(obj) {
 }
 function controlImagen(obj, titulo) {
   const caja = h("div", {});
-  const poner = lista => { delete obj.imagen; if (lista.length) obj.imagenes = lista; else delete obj.imagenes; marcarSucio(); };
+  const poner = lista => { delete obj.imagen; if (lista.length) obj.imagenes = lista; else delete obj.imagenes;
+    if (obj.pies) { Object.keys(obj.pies).forEach(k => { if (!lista.includes(k)) delete obj.pies[k]; }); if (!Object.keys(obj.pies).length) delete obj.pies; }
+    marcarSucio(); };
+  const ponerPie = (r, campo, v) => { obj.pies = obj.pies || {}; const p = obj.pies[r] = obj.pies[r] || {}; if (v.trim()) p[campo] = v; else delete p[campo]; if (!p.t && !p.s) delete obj.pies[r]; if (!Object.keys(obj.pies).length) delete obj.pies; marcarSucio(); };
   const dibujar = () => {
     const lista = imgsDe(obj);
     const arch = h("input", { type: "file", accept: "image/*", multiple: true, onchange: async e => {
@@ -895,6 +912,8 @@ function controlImagen(obj, titulo) {
       lista.map((r, i) => h("div", { class: "fila", style: "margin:8px 0;align-items:flex-start" },
         h("img", { src: srcImg(r, true), alt: "Vista previa", style: "max-width:200px;max-height:130px;border-radius:6px;border:1px solid var(--linea)" }),
         h("div", { class: "crece" }, h("div", { class: "nota", style: "margin:0 0 6px" }, "Imagen " + (i + 1) + (IMGS[r] ? " · nueva: se descargará al publicar" : "")),
+          h("input", { value: pieDe(obj, r).t, placeholder: "Título de la imagen (opcional)", maxlength: 120, style: "margin-bottom:4px", oninput: e => ponerPie(r, "t", e.target.value) }),
+          h("input", { value: pieDe(obj, r).s, placeholder: "Subtítulo (opcional)", maxlength: 200, style: "margin-bottom:6px", oninput: e => ponerPie(r, "s", e.target.value) }),
           h("div", { class: "fila" },
             h("button", { class: "b mini", disabled: i === 0, onclick: () => { const l = [...lista]; [l[i - 1], l[i]] = [l[i], l[i - 1]]; poner(l); dibujar(); } }, "↑"),
             h("button", { class: "b mini", disabled: i === lista.length - 1, onclick: () => { const l = [...lista]; [l[i + 1], l[i]] = [l[i], l[i + 1]]; poner(l); dibujar(); } }, "↓"),
@@ -1075,7 +1094,7 @@ function tarjetaPaso(p, s, i) {
   } else {
     const b = D.bloques.find(x => x.id === s.bloque);
     caja.append(h("label", {}, "Bloque a usar"),
-      h("select", { value: s.bloque, onchange: e => { s.bloque = e.target.value; s.params = []; delete s.titulo; delete s.texto; delete s.personalizado; delete s.imagen; delete s.imagenes; marcarSucio(); pintarEditor(); } },
+      h("select", { value: s.bloque, onchange: e => { s.bloque = e.target.value; s.params = []; delete s.titulo; delete s.texto; delete s.personalizado; delete s.imagen; delete s.imagenes; delete s.pies; marcarSucio(); pintarEditor(); } },
         !b ? h("option", { value: s.bloque }, `(no existe: ${s.bloque})`) : null, D.bloques.filter(x => areaDe(x) === areaDe(p) || x.id === s.bloque).map(x => h("option", { value: x.id }, x.titulo))));
     if (b) {
       s.params = s.params || [];
