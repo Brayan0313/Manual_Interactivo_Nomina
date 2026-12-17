@@ -1585,7 +1585,6 @@
       "id": "proceso_de_contratacion",
       "nombre": "Proceso de contratación.",
       "area": "contratacion",
-      "estado": "borrador",
       "resumen": "",
       "pasos": [
         {
@@ -1618,6 +1617,35 @@
           "imagenes": [
             "img/whatsapp-2068.webp"
           ]
+        },
+        {
+          "titulo": "Revisar documentos y guardarlos.",
+          "texto": "<ol><li>Después de recibir todos los documentos enviados por el colaborador , revisar uno por uno que toda la información presentada este correcta, quiere decir que los documentos estén bien escaneados y que la información presentada en dichos documentos se pueda observar sin ningún problema.</li><li>Posteriormente, seleccionar todos estos documentos, descargarlos y guardarlos en la carpeta de <b>SELECCIÓN Y CONTRATACIÓN</b> del colaborador descargada previamente en el <b>PASO 2</b> de este proceso.</li></ol>"
+        },
+        {
+          "titulo": "Generación y envió de contrato laboral (PREGUNTAR PARA COMPLETAR)",
+          "texto": "<ol><li>El área de Selección de Cartagena y el área de Contratación manejan cada una un archivo de Excel con información diferente. Los datos de ambos archivos se utilizan para completar un tercer Excel, que permite generar los contratos de manera automática y masiva.</li><li>Enviar contrato generado al colaborador , junto con un mensaje a su WhatsApp personal con todas las indicaciones y puntos a tener en cuenta en el proceso de firma del contrato.Tal como se muestra en la siguiente imagen</li></ol>",
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "El contrato a <b>termino definido</b> y a <b>termino indefinido</b> tienen sus respectivas plantillas diferentes."
+            },
+            {
+              "tipo": "importante",
+              "texto": "Revisar cada contrato uno por uno y verificar que cada contrato tenga la información correcta de cada colaborador."
+            }
+          ],
+          "imagenes": [
+            "img/mensaje-de-indicaciones-3f75.webp"
+          ]
+        },
+        {
+          "titulo": "Revisar y guardar documentos firmados enviados por el colaborador.",
+          "texto": "<ol><li>Revisar que toda la información del contrato sea correcta, verificando los siguientes aspectos:</li></ol><ul><ul><li>Que el tipo de contrato sea el correspondiente al cargo.</li><li>Que los datos personales del colaborador sean correctos.</li><li>Que el colaborador haya firmado en el espacio correspondiente.</li><li>Las fechas del contrato sean las correctas</li></ul></ul>Después de verificar que cada documento este firmado correctamente, guardar dichos documentos firmados en la carpeta del colaborador llamada <b>CONTRATOS </b>y comenzar a hacer las afiliaciones (procesos que también se encuentran registrados en este manual)"
+        },
+        {
+          "titulo": "Enviar confirmación a personal de selección.",
+          "texto": "Después de recibir la confirmación de la vinculación a la ARL, entonces se envía la confirmación al equipo de selección vía correo electrónico de que el candidato ya firmo y esta afiliado a la ARL, para que el respectivo equipo de selección le de las indicaciones al colaborador para el ingreso."
         }
       ]
     }
