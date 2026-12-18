@@ -600,38 +600,6 @@ async function publicarEnGithub() {
   } catch (e) { mensajes = { err: { titulo: "No se pudo publicar: " + textoErrorGh(e), lista: [] } }; }
   pintarEditor();
 }
-function vistaHerramientas(el) {
-  /* 1) Reparar enlaces rotos: pasos que usan un bloque que no existe */
-  const rotos = [...new Set(D.procesos.flatMap(p => p.pasos.filter(st => "bloque" in st && !D.bloques.some(b => b.id === st.bloque)).map(st => st.bloque)))];
-  const cuantos = id => D.procesos.reduce((n, p) => n + p.pasos.filter(st => "bloque" in st && st.bloque === id).length, 0);
-  const caja1 = h("div", { class: "tarjeta" }, h("h3", { style: "margin-top:0" }, "1. Reparar pasos que usan un bloque que no existe"));
-  if (!rotos.length) caja1.append(h("p", { class: "nota" }, "✓ Todos los pasos comunes apuntan a un bloque que existe."));
-  rotos.forEach(r => {
-    const sel = h("select", {}, h("option", { value: "" }, "(elige el bloque correcto)"), D.bloques.map(b => h("option", { value: b.id }, nombreArea(areaDe(b)) + " – " + b.titulo)));
-    caja1.append(h("label", {}, r ? "Pasos que usan «" + r + "» (" + cuantos(r) + ")" : "Pasos comunes sin bloque elegido (" + cuantos(r) + ")"), sel,
-      h("p", {}, h("button", { class: "b mini pri", onclick: () => {
-        if (!sel.value) return alert("Primero elige el bloque correcto en la lista.");
-        D.procesos.forEach(p => p.pasos.forEach(st => { if ("bloque" in st && st.bloque === r) st.bloque = sel.value; }));
-        marcarSucio(); mensajes = { ok: "Listo: esos pasos ahora usan el bloque elegido." }; pintarEditor();
-      } }, "Aplicar a todos esos pasos")));
-  });
-  /* 2) Estandarizar todos los identificadores */
-  const caja2 = h("div", { class: "tarjeta" }, h("h3", { style: "margin-top:0" }, "2. Estandarizar los identificadores existentes"),
-    h("p", { class: "nota" }, "Convierte todos los identificadores al formato automático (por ejemplo «Horas extras masivo» → ", h("code", {}, "horas_extras_masivo"), "). Los pasos y subprocesos se actualizan solos. Hazlo después de reparar los enlaces rotos (paso 1). Mientras no publiques, puedes descartar el cambio. Los enlaces guardados a procesos con el nombre antiguo dejarán de funcionar."),
-    h("button", { class: "b", onclick: () => {
-      if (rotos.length && !confirm("Todavía hay pasos con bloques inexistentes (paso 1). Esos no se podrán actualizar solos. ¿Continuar de todos modos?")) return;
-      const mapB = {}, mapP = {}; let usados = new Set();
-      D.bloques.forEach(b => { const n = idUnico(slugId(b.titulo), usados); usados.add(n); mapB[b.id] = n; });
-      usados = new Set(); D.procesos.forEach(p => { const n = idUnico(slugId(p.nombre), usados); usados.add(n); mapP[p.id] = n; });
-      const cambios = Object.keys(mapB).filter(k => mapB[k] !== k).length + Object.keys(mapP).filter(k => mapP[k] !== k).length;
-      if (!cambios) { mensajes = { ok: "Los identificadores ya están estandarizados." }; return pintarEditor(); }
-      if (!confirm("Se cambiarán " + cambios + " identificadores. ¿Continuar?")) return;
-      D.procesos.forEach(p => { if (p.padre && mapP[p.padre]) p.padre = mapP[p.padre]; p.pasos.forEach(st => { if (st.bloque && mapB[st.bloque]) st.bloque = mapB[st.bloque]; }); });
-      D.procesos.forEach(p => { p.id = mapP[p.id]; }); D.bloques.forEach(b => { b.id = mapB[b.id]; });
-      selProceso = selBloque = null; marcarSucio(); mensajes = { ok: cambios + " identificadores estandarizados." }; pintarEditor();
-    } }, "Estandarizar identificadores"));
-  el.append(caja1, caja2);
-}
 
 function vistaPublicacion(el) {
   const c = cfgRepo();
@@ -666,7 +634,7 @@ let vistaPrevia = null;   // qué pantalla del editor se veía; si no cambia, se
 function pintarEditor() {
   const clave = pestana + "|" + selProceso + "|" + selBloque, y = clave === vistaPrevia ? window.scrollY : 0; vistaPrevia = clave;
   const cuerpo = h("div", {});
-  const tabs = h("div", { class: "tabs" }, [["procesos", "Procesos"], ["bloques", "Pasos comunes (bloques)"], ["ayuda", "Cómo publicar"], ["herramientas", "Herramientas"], ["publicacion", "Publicación"], ["seguridad", "Clave de administrador"]]
+  const tabs = h("div", { class: "tabs" }, [["procesos", "Procesos"], ["bloques", "Pasos comunes (bloques)"], ["ayuda", "Cómo publicar"], ["publicacion", "Publicación"], ["seguridad", "Clave de administrador"]]
     .map(([k, t]) => h("button", { class: pestana === k ? "activa" : "", onclick: () => { pestana = k; mensajes = {}; pintarEditor(); } }, t)));
   app.className = "ed"; app.style.minHeight = app.offsetHeight + "px";   // evita que la página se encoja un instante y el navegador suba la pantalla
   app.replaceChildren(
@@ -675,7 +643,7 @@ function pintarEditor() {
       h("h2", { class: "crece", style: "margin:0" }, "Modo editor")),
     tabs, cuerpo, h("div", { class: "barra", id: "barra" }));
   cuerpo.append(...cajas());
-  ({ procesos: vistaProcesos, bloques: vistaBloques, ayuda: vistaAyuda, seguridad: vistaSeguridad, publicacion: vistaPublicacion, herramientas: vistaHerramientas })[pestana](cuerpo);
+  ({ procesos: vistaProcesos, bloques: vistaBloques, ayuda: vistaAyuda, seguridad: vistaSeguridad, publicacion: vistaPublicacion })[pestana](cuerpo);
   actualizarBarra();
   window.scrollTo(0, y); app.style.minHeight = "";
 }
