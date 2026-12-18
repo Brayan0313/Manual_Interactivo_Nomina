@@ -976,7 +976,7 @@ function vistaProcesos(el) {
       filas.map(p => h("div", { class: "item" + (jerarquia && p.padre ? " hijo" : "") },
         h("div", { class: "txt", onclick: () => { areaEd = areaDe(p); selProceso = p.id; pintarEditor(); } },
           h("strong", {}, p.nombre, " ", insignia(est.get(p)), " ", p.padre ? h("span", { class: "etq" }, "subproceso") : null, " ", !jerarquia ? h("span", { class: "etq" }, nombreArea(areaDe(p))) : null),
-          h("span", {}, `${p.pasos.length} pasos · ${p.resumen || "sin resumen"}`)),
+          h("span", {}, `${p.pasos.length} pasos · ${p.resumen || "sin objetivo"}`)),
         jerarquia ? [
           h("button", { class: "b mini", disabled: !hermano(p, -1), onclick: () => { const s = hermano(p, -1); mover(D.procesos, D.procesos.indexOf(p), s[1] - D.procesos.indexOf(p)); pintarEditor(); } }, "↑"),
           h("button", { class: "b mini", disabled: !hermano(p, 1), onclick: () => { const s = hermano(p, 1); mover(D.procesos, D.procesos.indexOf(p), s[1] - D.procesos.indexOf(p)); pintarEditor(); } }, "↓")] : null)));
@@ -1012,7 +1012,7 @@ function editorProceso(el, p) {
       h("option", { value: "publicado" }, "Publicado (lo ven los lectores)"), h("option", { value: "borrador" }, "Borrador (guardado, pero oculto a los lectores)")),
     h("p", { class: "nota" }, "Un proceso en borrador se guarda cuando pulsas «Publicar», pero los lectores no lo ven. Puedes dejarlo incompleto y seguir mañana, incluso desde otro computador. Cuando esté listo, cámbialo a «Publicado» y vuelve a publicar."),
     h("label", {}, "Nombre del proceso"), h("input", { value: p.nombre, oninput: e => { p.nombre = e.target.value; autoIdProceso(p); const c = document.getElementById("idint"); if (c) c.textContent = p.id; marcarSucio(); } }),
-    h("label", {}, "Resumen (se ve en el menú)"), campoAmplio(p.resumen || "", v => { p.resumen = v; marcarSucio(); }),
+    h("label", {}, "Objetivo (se ve en el menú)"), campoAmplio(p.resumen || "", v => { p.resumen = v; marcarSucio(); }),
     h("label", {}, "Área"),
     h("select", { value: areaDe(p), onchange: e => {
       const nueva = e.target.value; if (nueva === areaDe(p)) return;
