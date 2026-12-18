@@ -1680,8 +1680,76 @@
           }
         },
         {
-          "titulo": "",
-          "texto": ""
+          "titulo": "Entrar a SAP para cumplir el requisito SOLPED",
+          "texto": "<ol><li>Abrir la app de <b>SAP</b></li><li>Posteriormente aparecerá un menú con diversas opciones, seleccionar la opción de <b>ERP Productivo</b></li><li>Entrar con el usuario y la clave de acceso correspondiente.</li></ol>"
+        },
+        {
+          "titulo": "Crear la SOLPED de servicios",
+          "texto": "<ol><li>Después de estar en la interfaz de SAP, se debe ingresar el número de transacción correspondiente que es <b>ME51N </b>en el buscador de SAP y dar Enter (<i>Imagen de referencia 1</i>)</li><li>Posteriormente se abrirá el menú de Crear Solicitud de pedido en donde se dará clic y se elegirá la opción de <b>SOLPED SERVICIOS, </b>para continuar a llenar el cuadro de abajo (<i>Imagen de referencia 2</i>) con la siguiente información , que cambiara dependiendo si se esta haciendo esta facturación para <b>AUTECO</b> o para <b>Mobility</b>.</li></ol><table><tr><th>Item</th><th>Auteco SAS</th><th>Mobility</th></tr><tr><td><b>I</b></td><td>K</td><td>K</td></tr><tr><td><b>P</b></td><td>F</td><td>F</td></tr><tr><td><b>Texto breve</b></td><td>50% ADMIN PLATAFORMA BUK DIC 2026</td><td>50% ADMIN PLATAFORMA BUK DIC 2026</td></tr><tr><td><b>Centro</b></td><td>1000</td><td>6000</td></tr><tr><td><b>Orgc</b></td><td>1000</td><td>2000</td></tr><tr><td><b>Gcp</b></td><td>811</td><td>811</td></tr><tr><td><b>Almacen</b></td><td>A116</td><td>A611</td></tr><tr><td><b>UM</b></td><td>UN</td><td>UN</td></tr><tr><td><b>Gpo.Artic</b></td><td>ZSERV005</td><td>ZSERV005</td></tr></table>",
+          "imagenes": [
+            "img/crear-orden-de-facturacion-erp-a2nb.webp",
+            "img/formato-para-llenar-cpb1.webp"
+          ],
+          "pies": {
+            "img/crear-orden-de-facturacion-erp-a2nb.webp": {
+              "t": "Imagen de referencia 1",
+              "s": "Donde tiene que ingresar el número de referencia correspondiente."
+            },
+            "img/formato-para-llenar-cpb1.webp": {
+              "t": "Imagen de referencia 2",
+              "s": "Como se debe llenar el cuadro"
+            }
+          },
+          "notas": [
+            {
+              "tipo": "importante",
+              "texto": "No se debe dejar vacío ningún parámetro de la tabla por <b>NINGUN MOTIVO</b> "
+            }
+          ]
+        },
+        {
+          "titulo": "Continuar con el diligenciamiento de la información",
+          "texto": "Después de registrar el ultimo parámetro que es <b>Grupo Articulo </b>le damos clic en <b>ENTER</b> y diligenciamos los campos de la imagen (<i>Imagen de referencia 3</i>) . En esta nueva ventana emergente diligenciaremos la información de la siguiente manera\n<table><tr><th>Item</th><th>Valor</th></tr><tr><td>Texto breve</td><td>50% ADMIN PLATAFORMA BUK DIC 2026</td></tr><tr><td>Cantidad</td><td>1</td></tr><tr><td>UM</td><td>UN</td></tr><tr><td>Precio bruto</td><td>Valor de la factura.</td></tr></table>\n\nAl dar clic en <b>ENTER</b> se abrirá una ventana emergente, donde se solicitaran datos como la <b>cuenta mayor</b> y el <b>centro de costo </b>(<i>Imagen de referencia 4</i>)\n<table><tr><th>Item</th><th>Valor</th></tr><tr><td>Cuenta mayor</td><td>5110350101</td></tr><tr><td>Centro de costos</td><td>4470001</td></tr></table>\nDespués de diligenciar la información anterior damos clic en el Chulo verde ✅y continuamos con el siguiente paso.",
+          "imagenes": [
+            "img/imagen-de-referencia-3-sap-riur.webp",
+            "img/imagen-de-referencia-4-65pa.webp"
+          ],
+          "pies": {
+            "img/imagen-de-referencia-3-sap-riur.webp": {
+              "t": "Imagen de referencia 3"
+            },
+            "img/imagen-de-referencia-4-65pa.webp": {
+              "t": "Imagen de referencia 4"
+            }
+          }
+        },
+        {
+          "titulo": "Continuación de diligenciamiento de información ",
+          "texto": "<ol><li>En la parte inferior de la pantalla, ubicar el panel de detalles de la posición, donde se encuentran las pestañas Servicios, Límites ampliados, Límites y demás opciones. (<i>Imagen de referencia 5</i>) desplazarse hasta la opción de <b>Estrategia de liberación </b>y se verifica que la responsable del proceso si sea <b>ADALGIZA DEL CARMEN</b></li><li>En ese mismo menú del paso anterior nos desplazamos hacia la opción de <b>TEXTOS </b>y colocamos el siguiente texto:</li></ol><mark>PAGO A PROVEEDOR: BUKNIT: 901380344-6MOTIVO: 50% ADMIN PLATAFORMA BUKSOLICITANTE: ALEJANDRO PIEDRAHITA </mark>Después de escribir le damos al símbolo de la balanza que es la opción de verificar y le damos clic en la opción de <b>GRABAR </b>y ya la SOLPED queda creada.\n\nPosteriormente al darle en grabar se generara un número de orden que tendremos que pegar en el archivo donde lleva el control de lo relacionado a la facturación. Este numero de orden lo vamos a encontrar en la esquina inferior izquierda de la pagina después de dar clic en <b>GRABAR</b>. (<i>Imagen de referencia 6</i>)",
+          "imagenes": [
+            "img/imagen-de-referencia-5-sap-sm8w.webp",
+            "img/imagen-de-referencia-6-3guy.webp"
+          ],
+          "pies": {
+            "img/imagen-de-referencia-5-sap-sm8w.webp": {
+              "t": "Imagen de referencia 5",
+              "s": "En la parte inferior de la pantalla, ubicar el menú de pestañas señalado en color verde, donde se encuentran las diferentes opciones para continuar con el diligenciamiento de la información."
+            },
+            "img/imagen-de-referencia-6-3guy.webp": {
+              "t": "Imagen de referencia 6",
+              "s": "Lugar donde encontraras el numero de orden después de que esta sea generada"
+            }
+          },
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "Se recomienda realizar la facturación de una empresa a la vez. Al finalizar cada proceso, cerrar SAP y volver a iniciar sesión para continuar con la siguiente empresa."
+            },
+            {
+              "tipo": "importante",
+              "texto": "Para continuar con el proceso toca esperar que <b>ADALGIZA DEL CARMEN </b>la libere y que genere la orden de compra."
+            }
+          ]
         }
       ]
     }
