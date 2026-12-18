@@ -1585,7 +1585,7 @@
       "id": "proceso_de_contratacion",
       "nombre": "Proceso de contratación.",
       "area": "contratacion",
-      "resumen": "",
+      "resumen": "Este procedimiento describe paso a paso el proceso de contratación de nuevos colaboradores, desde la recepción y validación de la información y los documentos requeridos hasta la elaboración, revisión y firma del contrato, garantizando que cada etapa se realice de manera correcta y organizada.",
       "pasos": [
         {
           "titulo": "Información básica antes de iniciar el proceso",
