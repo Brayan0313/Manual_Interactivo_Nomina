@@ -864,7 +864,13 @@
       "pasos": [
         {
           "titulo": "Acceder a SIPE-Vinculaciones",
-          "texto": "Acceso a la vinculación del colaborador\nIngresar a la ruta:\nARCHIVOS > NÓMINA > VINCULACIONES\n\nEn el campo Vinculación empleado, ingresar la cédula del colaborador al que se le realizará la modificación y presionar Enter.\n\nPosteriormente, seleccionar la opción Traer vinculación para cargar la información contractual vigente del colaborador.\n\nPunto de control: verificar que la información cargada corresponda al colaborador que será objeto de la actualización. \n\n"
+          "texto": "<ol><li>Acceso a la vinculación del colaborador</li></ol>Ingresar a la ruta:<b>ARCHIVOS > NÓMINA > VINCULACIONES</b>\n<b>En el campo Vinculación empleado</b>, ingresar la cédula del colaborador al que se le realizará la modificación y presionar <b>Enter</b>.\n\nPosteriormente, seleccionar la opción Traer vinculación para cargar la información contractual vigente del colaborador.",
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "Verificar que la información cargada corresponda al colaborador que será objeto de la actualización. "
+            }
+          ]
         },
         {
           "titulo": "Creación del nuevo detalle contractual",
@@ -873,7 +879,7 @@
         },
         {
           "titulo": "Validación y almacenamiento de la información",
-          "texto": "Verificar que el nuevo valor registrado se refleje correctamente en los campos:\n•\tSalario Regular Original\n•\tSalario Básico\nPunto de control: confirmar que los valores registrados coincidan con la información aprobada para el colaborador antes de guardar los cambios.\nUna vez validada la información, seleccionar Guardar para registrar definitivamente la modificación en el sistema.\n\n \nLa opción Nuevo detalle también permite realizar modificaciones relacionadas con:\n•\tOficio.\n•\tCentro de Costos.\nEn estos casos, el procedimiento es el mismo; únicamente cambia la información registrada en el campo correspondiente\n",
+          "texto": "Verificar que el nuevo valor registrado se refleje correctamente en los campos:\n<b>•\tSalario Regular Original\n•\tSalario Básico</b>\nPunto de control: confirmar que los valores registrados coincidan con la información aprobada para el colaborador antes de guardar los cambios.\nUna vez validada la información, seleccionar Guardar para registrar definitivamente la modificación en el sistema.\n\n \nLa opción Nuevo detalle también permite realizar modificaciones relacionadas con:\n•\tOficio.\n•\tCentro de Costos.\nEn estos casos, el procedimiento es el mismo; únicamente cambia la información registrada en el campo correspondiente",
           "imagen": "img/image-png-11-yutw.webp"
         }
       ]
@@ -1658,7 +1664,7 @@
       "pasos": [
         {
           "titulo": "Validar ordenes de venta que llegan de BUK",
-          "texto": "<ol><li>Llegara un correo un correo en el cual se adjuntan las ordenes de venta en formato PDF, es un correo de este estilo.</li><li>Luego de verificar que las facturas estén correctas, procedemos a abrir el archivo en donde se lleva el control de cada procedimiento de las facturas que como se puede ver en la imagen son 5 pasos:</li></ol><ul><ul><li><b>SOLPED</b></li><li><b>OC</b></li><li><b>FACTURA</b></li><li><b>ACEPTACIÓN</b></li><li><b>MIR7: SE ESCRIBE EN LA CARPETA DE FACTURACIÓN</b></li></ul></ul>",
+          "texto": "<ol><li>Llegara un correo un correo en el cual se adjuntan las ordenes de venta en formato PDF, es un correo de este estilo. (</li><li>Luego de verificar que las facturas estén correctas, procedemos a abrir el archivo en donde se lleva el control de cada procedimiento de las facturas que como se puede ver en la imagen son 5 pasos:</li></ol><ul><ul><li><b>SOLPED</b></li><li><b>OC</b></li><li><b>FACTURA</b></li><li><b>ACEPTACIÓN</b></li><li><b>MIR7: SE ESCRIBE EN LA CARPETA DE FACTURACIÓN</b></li></ul></ul>",
           "imagenes": [
             "img/ordenes-de-venta-correo-j53l.webp",
             "img/control-de-ordenes-de-compra-zq1w.webp"
@@ -1672,7 +1678,7 @@
           "pies": {
             "img/ordenes-de-venta-correo-j53l.webp": {
               "t": "Correo electronico de facturas",
-              "s": "Enviado por jefe del Area...."
+              "s": "Enviado por jefe del Area de Nomina y contratación"
             },
             "img/control-de-ordenes-de-compra-zq1w.webp": {
               "t": "Tabla de control de proceso de facturación"
@@ -1748,6 +1754,29 @@
             {
               "tipo": "importante",
               "texto": "Para continuar con el proceso toca esperar que <b>ADALGIZA DEL CARMEN </b>la libere y que genere la orden de compra."
+            }
+          ]
+        },
+        {
+          "titulo": "Aprobación de compras",
+          "texto": "Una vez creada la SOLPED que fue el paso 1, y aprobadas por COMPRAS, este misma área envía las ordenes de compra al correo electrónico. Se verifica que tengan el mismo valor que se registro en los pasos anteriores y que una venga por Auteco y la otra por Mobility"
+        },
+        {
+          "titulo": "Ir a referencias",
+          "texto": "<ol><li>Ingresar al correo enviado por Alejandro Piedrahita y seleccionar la opción <b>«Cargar referencias»</b>, que redirige a la plataforma BUK.</li><li>Una vez allí, cargar las órdenes de venta y completar los campos solicitados utilizando la información de la orden de compra correspondiente.</li></ol><table><tr><th>Campo</th><th>Información requerida</th></tr><tr><td>Folio</td><td>Número de pedido de compra.</td></tr><tr><td>Fecha del documento</td><td>Fecha registrada en la orden de compra.</td></tr><tr><td>Documento</td><td>Archivo de la orden de compra.</td></tr></table>\n\nDespués de que todos los datos y archivos estén diligenciados correctamente le dar clic en <b>GUARDAR. </b>Posteriormente dichas ordenes quedan cargadas y toca esperar que BUK nos emita la facturación ",
+          "imagenes": [
+            "img/imagen-de-referencia-7-lye0.webp"
+          ],
+          "pies": {
+            "img/imagen-de-referencia-7-lye0.webp": {
+              "t": "Imagen de referencia 7",
+              "s": "Pagina de BUK donde se adjunta información"
+            }
+          },
+          "notas": [
+            {
+              "tipo": "importante",
+              "texto": "<b>Verificar el NIT de la empresa y, con base en este, seleccionar la factura correspondiente.</b>"
             }
           ]
         }
