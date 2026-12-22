@@ -1660,7 +1660,7 @@
       "nombre": "Facturación BUK",
       "area": "contratacion",
       "estado": "borrador",
-      "resumen": "",
+      "resumen": "Garantizar la correcta elaboración y gestión de la facturación de BUK, asegurando la precisión de la información y el cumplimiento de los procedimientos establecidos para cada empresa.",
       "pasos": [
         {
           "titulo": "Validar ordenes de venta que llegan de BUK",
@@ -1779,6 +1779,33 @@
               "texto": "<b>Verificar el NIT de la empresa y, con base en este, seleccionar la factura correspondiente.</b>"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "envio_de_planilla_para_creacion_de_acreedores",
+      "nombre": "Envió de planilla para creación de acreedores",
+      "area": "contratacion",
+      "estado": "borrador",
+      "resumen": "",
+      "pasos": [
+        {
+          "titulo": "Abrir el formato enviado por TI",
+          "texto": "La plantilla enviada por TI contiene algunos campos previamente diligenciados. Sin embargo, la información restante debe registrarse siguiendo un formato específico, ya que algunos datos deben estar separados por espacios y otros por comas. Para evitar realizar este proceso manualmente, se recomienda utilizar un archivo de Excel que organiza automáticamente la información según el formato requerido. Una vez preparada, se debe copiar y pegar en la plantilla proporcionada por TI. Este formato se diligencia de la siguiente manera:\n\n<table><tr><th>Columna</th><th>Valor</th></tr><tr><td>F</td><td>Apellidos separados por espacios</td></tr><tr><td>G</td><td>Nombres separados por espacios</td></tr><tr><td>H</td><td>Nombres separados por comas</td></tr><tr><td>I</td><td>Apellidos separados por comas</td></tr></table>",
+          "imagenes": [
+            "img/imagen-de-referencia-1-de-archivo-excel-0w57.webp",
+            "img/imagen-de-referencia-2-archivo-excel-8n4z.webp"
+          ],
+          "pies": {
+            "img/imagen-de-referencia-1-de-archivo-excel-0w57.webp": {
+              "t": "Imagen de referencia 2 ",
+              "s": "Archivo de Excel donde se transforman automáticamente los nombres. "
+            },
+            "img/imagen-de-referencia-2-archivo-excel-8n4z.webp": {
+              "t": "Imagen de referencia 1",
+              "s": "Archivo enviado por TI"
+            }
+          }
         }
       ]
     }
