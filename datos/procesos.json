@@ -1659,7 +1659,6 @@
       "id": "nuevo_proceso_2",
       "nombre": "Facturación BUK",
       "area": "contratacion",
-      "estado": "borrador",
       "resumen": "Garantizar la correcta elaboración y gestión de la facturación de BUK, asegurando la precisión de la información y el cumplimiento de los procedimientos establecidos para cada empresa.",
       "pasos": [
         {
