@@ -1812,7 +1812,6 @@
       "id": "prorrogas_y_vencimientos_de_contratos",
       "nombre": "Prorrogas y vencimientos de contratos ",
       "area": "contratacion",
-      "estado": "borrador",
       "resumen": "Garantizar la oportuna renovación e información de terminación de contratos para personal vinculado y temporales.",
       "pasos": [
         {
@@ -1913,7 +1912,6 @@
       "id": "gestion_y_aprobacion_de_vacaciones",
       "nombre": "Gestión y aprobación de vacaciones",
       "area": "nomina",
-      "estado": "borrador",
       "resumen": "Este procedimiento establece las actividades necesarias para gestionar las solicitudes de vacaciones de los colaboradores a través de Potencia y BUK, incluyendo la aprobación del jefe directo, la revisión por parte de Nómina, el registro de novedades en SIPE y la aprobación definitiva de las vacaciones.",
       "pasos": [
         {
