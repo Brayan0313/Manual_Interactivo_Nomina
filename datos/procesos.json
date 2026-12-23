@@ -1807,6 +1807,185 @@
           }
         }
       ]
+    },
+    {
+      "id": "prorrogas_y_vencimientos_de_contratos",
+      "nombre": "Prorrogas y vencimientos de contratos ",
+      "area": "nomina",
+      "estado": "borrador",
+      "resumen": "Garantizar la oportuna renovación e información de terminación de contratos para personal vinculado y temporales.",
+      "pasos": [
+        {
+          "titulo": "Ingresar a SIPE y generar reporte.",
+          "texto": "<ol><li>Se ingresa al aplicativo SIPE con usuario, contraseña y numero de la compañía.</li><li>Generar el reporte de la personas a las que se les debe realizar la prórroga. Ingresamos a la siguiente ruta en SIPE: <b>Reportes>Archivo>Nomina>Vinculaciones</b></li></ol>"
+        },
+        {
+          "titulo": "Configurar la ventana de vinculaciones ",
+          "texto": "Se selecciona la opción finalizada y se coloca la fecha desde 01 hasta el 30 del mes en que se vaya a realizar y se da la opción aceptar (<i>Imagen de referencia 1</i>)",
+          "imagenes": [
+            "img/vinculaciones-configuracion-enbs.webp"
+          ],
+          "pies": {
+            "img/vinculaciones-configuracion-enbs.webp": {
+              "t": "Imagen de referencia 1",
+              "s": "Configuración del menú de Vinculaciones"
+            }
+          }
+        },
+        {
+          "titulo": "Carga de información",
+          "texto": "Una vez se da clic en <b>Aceptar</b> se carga un pantallazo (<i>Imagen de referencia 2</i>) donde nos relaciona las personas que tiene vencimiento de contrato en ese mes que estamos validando, si no se tiene ninguna observación y no es temporal ni aprendiz se realiza la respectiva prorroga según su contrato anterior. Se puede descargar un archivo de Excel o tomar la cedula y realizar la prorroga ",
+          "imagenes": [
+            "img/pantallazo-aprendices-39gg.webp"
+          ],
+          "pies": {
+            "img/pantallazo-aprendices-39gg.webp": {
+              "t": "Imagen de referencia 2",
+              "s": "Pantallazo generado por SIPE"
+            }
+          }
+        },
+        {
+          "titulo": "Ingresar a nueva ruta en SIPE",
+          "texto": "<ol><li>Se ingresa a SIPE por la siguiente ruta <b>ARCHIVO>RECURSO HUMANO>HOJA DE VIDA</b> y se digita la cedula de la persona a la cual se le va a realizar la prorroga <i>(Imagen de referencia 3)</i></li><li>Seleccionamos la opción <b>VINCULACIÓN </b>(<i>Imagen de referencia 4</i>), allí podemos observar la fecha de ingreso y terminación de contrato y la opción <b>PRORROGAS </b>(<i>Imagen de referencia 5</i>), en esta también podemos observar si ha tenido alguna anteriormente, se realiza la prorroga de la siguiente forma:</li></ol><ul><li>Si el contrato es inferior a un año se realizan 3 prorrogas por este mismo tiempo.</li><li>A partir de la cuarta prorroga se deben realizar siempre por 1 año sucesivamente.</li></ul>",
+          "imagenes": [
+            "img/hoja-de-vida-a3kl.webp",
+            "img/opcion-de-vinculaciones-p3bg.webp",
+            "img/opcion-de-prorrogas-f9jt.webp"
+          ],
+          "pies": {
+            "img/hoja-de-vida-a3kl.webp": {
+              "t": "Imagen de referencia 3",
+              "s": "Ventana de hoja de vida"
+            },
+            "img/opcion-de-vinculaciones-p3bg.webp": {
+              "t": "Imagen de referencia 4",
+              "s": "Opción de Vinculación"
+            },
+            "img/opcion-de-prorrogas-f9jt.webp": {
+              "t": "Imagen de referencia 5",
+              "s": "Opción de prorrogas"
+            }
+          }
+        },
+        {
+          "titulo": "Crear Prorroga",
+          "texto": "Una vez ingresamos a la opción prorrogas nos despliega una pantalla donde tenemos la opción de buscar. Allí elegimos el tiempo de renovación y se le da en la opción <b>CREAR PRORROGA </b>(<i>Imagen de referencia 6</i>), nos arroja un mensaje de confirmación y queda creada",
+          "imagenes": [
+            "img/crear-prorroga-88ou.webp"
+          ],
+          "pies": {
+            "img/crear-prorroga-88ou.webp": {
+              "t": "Imagen de referencia 6",
+              "s": "Opción de crear prórroga"
+            }
+          }
+        },
+        {
+          "titulo": "Reporte vencimiento de contratos ",
+          "texto": "Generar el reporte de la personas a las que se les debe realizar la prórroga. Ingresamos a la siguiente ruta en SIPE: <b>Reportes>Archivo>Nomina>Vinculaciones </b>y en las fechas posteriores informar así (Imagen de referencia 7)",
+          "imagenes": [
+            "img/reporte-de-finalizacion-b6k9.webp"
+          ],
+          "pies": {
+            "img/reporte-de-finalizacion-b6k9.webp": {
+              "t": "Imagen de referencia 7",
+              "s": "Colocar fechas en el campo correspondiente"
+            }
+          }
+        },
+        {
+          "titulo": "Enviar información a Bussiness Partner ",
+          "texto": "Se envía a las BP de cada empresa un archivo en Excel con la información de los vencimientos de temporales vinculados y aprendices (<i>Imagen de referencia 8</i>), en donde pueden ingresar si tiene observación y reportarlos para el respectivo proceso sea terminación o renovación de contrato (prorroga).",
+          "imagenes": [
+            "img/archivo-de-excel-de-prorrogas-smln.webp"
+          ],
+          "pies": {
+            "img/archivo-de-excel-de-prorrogas-smln.webp": {
+              "t": "Imagen de referencia 8",
+              "s": "Archivo excel de Prorrogas y extensiones enviadas al Bussiness Partner "
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gestion_y_aprobacion_de_vacaciones",
+      "nombre": "Gestión y aprobación de vacaciones",
+      "area": "nomina",
+      "estado": "borrador",
+      "resumen": "Este procedimiento establece las actividades necesarias para gestionar las solicitudes de vacaciones de los colaboradores a través de Potencia y BUK, incluyendo la aprobación del jefe directo, la revisión por parte de Nómina, el registro de novedades en SIPE y la aprobación definitiva de las vacaciones.",
+      "pasos": [
+        {
+          "titulo": "Registrar la solicitud de vacaciones en Potencia",
+          "texto": "<ol><li>El colaborador debe ingresar a Potencia y registrar su solicitud de vacaciones.</li><li>Diligenciar la información correspondiente a los días de vacaciones que desea disfrutar.</li><li>Enviar la solicitud para iniciar el proceso de aprobación.</li></ol>",
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "Todas las solicitudes de vacaciones deben realizarse a través de Potencia, no por correo electrónico.\nEl sistema permite registrar solicitudes hasta tres días antes de la fecha de inicio de las vacaciones."
+            }
+          ]
+        },
+        {
+          "titulo": "Revisar y aprobar la solicitud por parte del jefe directo.",
+          "texto": "<ol><li>Una vez registrada la solicitud, el jefe directo recibe un correo electrónico notificándole que tiene una solicitud de vacaciones pendiente de aprobación.</li><li>El colaborador también recibe una notificación relacionada con su solicitud.</li><li>La solicitud queda inicialmente en estado Solicitadas.</li><li>Si está de acuerdo, procede con su aprobación.</li><li>Una vez aprobada por el jefe directo, la solicitud cambia al estado <b>Preaprobada.</b></li></ol>"
+        },
+        {
+          "titulo": "Revisar y validar las vacaciones por parte de Nómina",
+          "texto": "<ol><li>Ingresar a Buk con el usuario y la contraseña correspondientes.</li><li>Identificar las solicitudes de vacaciones que se encuentran en estado <b>Preaprobada.</b></li><li>Revisar la información registrada en la solicitud.</li><li>Verificar que la solicitud cumpla con las condiciones establecidas para el disfrute de vacaciones.</li><li>Una vez validada la información, proceder con el registro de la novedad en SIPE.</li></ol>"
+        },
+        {
+          "bloque": "registroManualSIPE",
+          "params": [
+            {
+              "nombre": "concepto",
+              "valor": "200"
+            }
+          ]
+        },
+        {
+          "titulo": "Aprobar definitivamente las vacaciones en BUK",
+          "texto": "<ol><li>Una vez registrada y validada la novedad en SIPE, regresar a BUK</li><li>Identificar la solicitud correspondiente al colaborador.</li><li>Realizar la aprobación definitiva de las vacaciones</li><li>Confirmar que la solicitud haya quedado aprobada.</li></ol>",
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "<b>Resultado</b>: El colaborador recibe una notificación informándole que sus vacaciones fueron aprobadas."
+            }
+          ]
+        },
+        {
+          "titulo": "Gestionar modificaciones posteriores a la aprobación del jefe",
+          "texto": "Una vez que el jefe directo aprueba la solicitud, ni el colaborador ni el jefe pueden modificarla, eliminarla o rechazarla directamente desde la plataforma.\n\nCuando sea necesario realizar algún cambio se deberá enviar un correo electrónico al buzón de vacaciones para solicitar la gestión correspondiente."
+        }
+      ]
+    },
+    {
+      "id": "solicitud_de_vacaciones_con_pago_de_dinero",
+      "nombre": "Solicitud de vacaciones con pago de dinero",
+      "area": "nomina",
+      "estado": "borrador",
+      "resumen": "Cuando un colaborador solicite disfrutar vacaciones y recibir el pago de días adicionales en dinero.",
+      "pasos": [
+        {
+          "titulo": "Validar condiciones para el pago del dinero",
+          "texto": "De acuerdo con la política indicada:\n<ol><li>El colaborador debe tener un saldo de vacaciones superior a 30 días, equivalentes a dos períodos.</li><li>Debe solicitar el disfrute de días de vacaciones.</li><li>La cantidad máxima de días que puede solicitar en dinero corresponde a los días que disfrutará, menos uno.</li></ol>",
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "<b>Ejemplo</b>: Si el colaborador solicita disfrutar 15 dias de vacaciones, podrá solicitar el pago de máximo 14 días en dinero, siempre que cumpla con las demás condiciones"
+            }
+          ]
+        },
+        {
+          "titulo": "Registrar la solicitud den Potencia",
+          "texto": "<ol><li>El colaborador debe ingresar a Potencia.</li><li>Registrar los días de vacaciones que disfrutará, siguiendo las instrucciones establecidas en la plataforma.</li><li>En el campo Observaciones, especificar la cantidad de días de vacaciones que solicita recibir en dinero.</li><li>Enviar la solicitud para continuar con el proceso de aprobación.</li></ol>"
+        },
+        {
+          "titulo": "Registrar el pago en dinero ",
+          "texto": "El área de Nómina deberá identificar las solicitudes que incluyan pago de vacaciones en dinero y realizar el registro correspondiente en BUK y SIPE, teniendo en cuenta que este tipo de novedad requiere un tratamiento diferente al registro de vacaciones disfrutadas."
+        }
+      ],
+      "padre": "gestion_y_aprobacion_de_vacaciones"
     }
   ]
 }
