@@ -1811,7 +1811,7 @@
     {
       "id": "prorrogas_y_vencimientos_de_contratos",
       "nombre": "Prorrogas y vencimientos de contratos ",
-      "area": "nomina",
+      "area": "contratacion",
       "estado": "borrador",
       "resumen": "Garantizar la oportuna renovación e información de terminación de contratos para personal vinculado y temporales.",
       "pasos": [
@@ -1956,6 +1956,16 @@
         {
           "titulo": "Gestionar modificaciones posteriores a la aprobación del jefe",
           "texto": "Una vez que el jefe directo aprueba la solicitud, ni el colaborador ni el jefe pueden modificarla, eliminarla o rechazarla directamente desde la plataforma.\n\nCuando sea necesario realizar algún cambio se deberá enviar un correo electrónico al buzón de vacaciones para solicitar la gestión correspondiente."
+        },
+        {
+          "titulo": "Gestionar solicitudes de vacaciones registradas fuera del tiempo establecido.",
+          "texto": "Cuando un colaborador disfrute sus vacaciones sin haber registrado previamente la solicitud, la novedad deberá ingresarse en la quincena siguiente.",
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "Esta situación debe evitarse, ya que las solicitudes deben gestionarse oportunamente a través de Potencia, antes del inicio del período de vacaciones."
+            }
+          ]
         }
       ]
     },
