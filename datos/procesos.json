@@ -1781,7 +1781,21 @@
         },
         {
           "titulo": "Entrar a facturación electronica",
-          "texto": "<ol><li>Entrar a la respectiva empresa que se necesite </li><li>Seguir abriendo las carpetas hasta encontrar una donde aparezcan múltiples archivos.</li><li>Abrir el archivo que diga BUK que debería ser una factura</li><li>Copiar el número de la factura y verificarlo con el del Excel que anotamos en pasos anteriores y verificar el valor de la factura</li></ol>"
+          "texto": "<ol><li>Entrar a la respectiva empresa que se necesite </li><li>Seguir abriendo las carpetas hasta encontrar una donde aparezcan múltiples archivos.</li><li>Abrir el archivo que diga BUK que debería ser una factura</li><li>Copiar el número de la factura y verificarlo con el del Excel que anotamos en pasos anteriores y verificar el valor de la factura</li></ol>",
+          "imagenes": [
+            "img/facturacion-electronica-58g3.webp"
+          ],
+          "pies": {
+            "img/facturacion-electronica-58g3.webp": {
+              "t": "Imagen de referencia 8"
+            }
+          },
+          "rutas": [
+            {
+              "archivo": "Facturación electrónica",
+              "ruta": "https://autecomobilityazure.sharepoint.com/sites/FacturacionElectronica/SitePages/CollabHome.aspx?SafelinksUrl=https%3A%2F%2Fautecomobilityazure.sharepoint.com%2Fsites%2FFacturacionElectronica%2FSitePages%2FCollabHome.aspx&OR=Teams-HL&CT=1773844635047&TeamsCID=9d515e64-2b0e-47fe-a527-7b8198cb25ba&isSPOFile=1&xsdata=MDV8MDJ8fGQxNGM2MzljYjkwOTQ5MDk3MTFhMDhkZjY2OWRkMzUyfDFhOGU4NjNhNmE2NjQ5MDU5OTBiZjcwNjJiMjY3Nzg3fDB8MHw2MzkzNDI1MDAxNTExOTk1NjJ8VW5rbm93bnxWR1ZoYlhOVFpXTjFjbWwwZVZObGNuWnBZMlY4ZXlKRFFTSTZJbFJsWVcxelgwRlVVRk5sY25acFkyVmZVMUJQVEU5R0lpd2lWaUk2SWpBdU1DNHdNREF3SWl3aVVDSTZJbGRwYmpNeUlpd2lRVTRpT2lKUGRHaGxjaUlzSWxkVUlqb3hNWDA9fDF8TDJOb1lYUnpMekU1T2pZek1qY3pOak5rTFdGaU16Y3RORFl5TUMwNU5XSXlMV1JsTTJabFlXVmpNMkUxWmw5alptSTBNelUyWVMweVl6UmpMVFJpWVdJdE9UQTFOQzFpTkROallUazJOR00xTlROQWRXNXhMbWRpYkM1emNHRmpaWE12YldWemMyRm5aWE12TVRjNU9EWTFNekl4TXpZMU1BPT18YTY5YjFmMjVlYTY1NDdmOTAyZGUwOGRmNjY5ZGQzNTJ8YjBkNTAwMDNjYmFlNDY1MmIwOWU3ODIzZjUxOWJiMDE%3D&sdata=N0ZBenFub3FobmJkWFYxVmsvNHI3WEZTMHduZmtZdmlQMmVGSFd2czNEUT0%3D&ovuser=1a8e863a-6a66-4905-990b-f7062b267787%2Cpnomina%40auteco.com&clickparams=eyJBcHBOYW1lIjoiVGVhbXMtRGVza3RvcCIsIkFwcFZlcnNpb24iOiI0OS8yNjExMzAwODcyMSIsIkhhc0ZlZGVyYXRlZFVzZXIiOmZhbHNlfQ%3D%3D"
+            }
+          ]
         },
         {
           "titulo": "Ingresar a SAP",
