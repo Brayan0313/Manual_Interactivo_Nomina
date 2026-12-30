@@ -1988,7 +1988,6 @@
       "id": "solicitud_de_vacaciones_con_pago_de_dinero",
       "nombre": "Solicitud de vacaciones con pago de dinero",
       "area": "nomina",
-      "estado": "borrador",
       "resumen": "Cuando un colaborador solicite disfrutar vacaciones y recibir el pago de días adicionales en dinero.",
       "pasos": [
         {
