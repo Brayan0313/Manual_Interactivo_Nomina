@@ -2015,26 +2015,66 @@
       "id": "vinculacion_a_la_poliza",
       "nombre": "Vinculación a la poliza",
       "area": "contratacion",
-      "estado": "borrador",
-      "resumen": "",
+      "resumen": "Garantizar la vinculación oportuna de los colaboradores a la póliza correspondiente, mediante el reporte de novedades de ingreso y retiro, asegurando la actualización de la información y la correcta gestión de la cobertura.",
       "pasos": [
         {
-          "titulo": "Recepción del documento de la aseguradora",
-          "texto": "Este documento contiene la siguiente información: <b>Poliza, Filial, tipo de documento, número de identificación, nombres y apellidos, fecha de nacimiento, valor asegurado, fecha novedad, observación, declaración asegurabilidad y cargo.</b>\n<b>\n</b>\n<table><tr><th>Poliza</th><th>Tipo de poliza</th><th>Filial</th></tr><tr><td>2006381</td><td>Grupo Vida Patronal</td><td>Auteco Mobility</td></tr><tr><td>2006381</td><td>Grupo Vida Patronal</td><td>Carga y Paquetes Carguesa</td></tr><tr><td>2006381</td><td>Grupo Vida Patronal</td><td>Dismerca S.A</td></tr><tr><td>2006379</td><td>Grupo Vida Transportistas</td><td>Carga y Paquetes Carguesa</td></tr></table>",
+          "titulo": "Organizar documentación para ingreso",
+          "texto": "Este documento contiene la siguiente información: <b>Poliza, Filial, tipo de documento, número de identificación, nombres y apellidos, fecha de nacimiento, valor asegurado, fecha novedad, observación, declaración asegurabilidad y cargo. </b>(<i>Imagen de referencia 1</i>)\n<b>\n</b>\n<table><tr><th>Poliza</th><th>Tipo de poliza</th><th>Filial</th></tr><tr><td>2006381</td><td>Grupo Vida Patronal</td><td>Auteco Mobility</td></tr><tr><td>2006381</td><td>Grupo Vida Patronal</td><td>Carga y Paquetes Carguesa</td></tr><tr><td>2006381</td><td>Grupo Vida Patronal</td><td>Dismerca S.A</td></tr><tr><td>2006379</td><td>Grupo Vida Transportistas</td><td>Carga y Paquetes Carguesa</td></tr></table>",
           "notas": [
             {
               "tipo": "importante",
               "texto": "Los ingresos de Blue y de Cencorp, sus pólizas se envían como <b>Auteco Mobility.</b>"
-            },
-            {
-              "tipo": "aclaracion",
-              "texto": "Aquellas personas que tengan un valor asegurado menor o igual a treinta millones (<b>30.000.000</b>) no deben firmar formulario de vinculación."
             }
-          ]
+          ],
+          "imagenes": [
+            "img/poliza-1-pw8v.webp"
+          ],
+          "pies": {
+            "img/poliza-1-pw8v.webp": {
+              "t": "Imagen de referencia 1",
+              "s": "Formato a llenar"
+            }
+          }
         },
         {
           "titulo": "Revisar los valores asegurados para los ingresos.",
           "texto": "Dependiendo del tipo de cargo se tiene un valor asegurado.\n<table><tr><th>Oficio</th><th>Valor asegurado</th></tr><tr><td>Personal operativo/auxiliares</td><td>15.000.000</td></tr><tr><td>Analistas/ especialistas y cargos inferiores a jefes</td><td>30.000.000</td></tr><tr><td>Vinculados como jefes</td><td>45.000.000</td></tr><tr><td>Gerentes</td><td>60.000.000</td></tr><tr><td>Directores</td><td>100.000.000</td></tr><tr><td>Conductores</td><td>80.000.000</td></tr></table>"
+        },
+        {
+          "titulo": "Diligenciar información de retiro ",
+          "texto": "<ol><li>Descargar base de datos</li><li>Filtrar por <b>Estado</b> de <b>Retirado </b>del mes pasado y del mes anterior.</li><li>Retirar los colaboradores que son temporales</li><li>Ver los oficios de la base ya filtrada y verificar que no hayan <b>Aprendices</b> en el campo de oficio.</li><li>Después de ver las personas que quedaron, copiamos el nombre y lo pegamos en el formato de Control donde llevamos toda la información y la pegamos</li></ol>",
+          "notas": [
+            {
+              "tipo": "aclaracion",
+              "texto": "Cuando se pegue el nombre en el sector de <b>retiros</b>, el archivo tiene un formato condicional en el cual muestra en color rojo, los colaboradores, que ya fueron retirados anteriormente, por esta razón, toca eliminar esas personas del registro final."
+            }
+          ],
+          "imagenes": [
+            "img/poliza-2-j4j4.webp"
+          ],
+          "pies": {
+            "img/poliza-2-j4j4.webp": {
+              "t": "Imagen de referencia 2",
+              "s": "Formato condicional de archivo"
+            }
+          }
+        },
+        {
+          "titulo": "Llenar formulario",
+          "texto": "Aquellas personas que tengan un valor asegurado mayor o igual a treinta millones (30.000.000) deben firmar formulario de vinculación (<i>Imagen de referencia 3</i>)",
+          "imagenes": [
+            "img/formulario-oip2.webp"
+          ],
+          "pies": {
+            "img/formulario-oip2.webp": {
+              "t": "Imagen de referencia 3",
+              "s": "Formulario "
+            }
+          }
+        },
+        {
+          "titulo": "Enviar correo electrónico de reporte de novedades",
+          "texto": "Redactar un correo electrónico con la siguiente información:\n<ol><li><b>Para</b>: solicitudesmmbmedellin@mercermarshbeneficios.com</li><li><b>CC</b>: mariluz.rodriguez@mercermarshbeneficios.com</li><li><b>Asunto</b>: Reporte de novedades (AUTECO MOBILITY - CARGA Y PAQUETES S.A. CARGUESA - DISMERCA S.A.)</li><li><b>Archivos adjuntos</b>: Incluir la plantilla de reporte de novedades en Excel e incluir los formularios diligenciados en PDF en el paso anterior.</li><li><b>Cuerpo del correo</b>: Informar que se reportan las siguientes novedades para su conocimiento y gestión</li></ol>"
         }
       ]
     }
