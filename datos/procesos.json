@@ -1799,7 +1799,7 @@
         },
         {
           "titulo": "Ingresar a SAP",
-          "texto": "<ol><li>Ingresar por ERP Productivo.</li><li>Entrar con usuario y contraseña</li><li>Digitar el siguiente código en la factura , lo cual abrirá una ventana emergente en la cual donde diga pedido se va a colocar el número de la orden de compra, que en este caso en nuestro Excel esa debajo de la <b>columna OC y se da clic en el chulo verde</b></li><li>En esta hoja vamos a darle en la opción que dice Crear hoja de entrada de servicio.(<i>Imagen de referencia 8</i>)</li><li>En la opción de texto breve colocamos el mismo que hemos colocado en los pasos pasados: <b>50% ADMIN PLATAFORMA BUK DIC 2026</b></li><li>En las siguientes opciones colocamos los siguientes valores:</li></ol><ul><ul><li>Tipo imputación: <b>Centro de coste</b></li><li>Número externo: <b>Número de factura</b></li><li>Encarga.int: <b>YESSICA G</b></li><li>Encargada.ext: <b>BUK</b></li></ul></ul>7. Seleccionamos el botón de Seleccionar servicio , al abrir la ventana emergente seleccionamos la opción de Toma ctd completa y la seleccionamos.",
+          "texto": "<ol><li>Ingresar por ERP Productivo.</li><li>Entrar con usuario y contraseña</li><li>Digitar el siguiente código en la factura , lo cual abrirá una ventana emergente en la cual donde diga pedido se va a colocar el número de la orden de compra, que en este caso en nuestro Excel esa debajo de la <b>columna OC y se da clic en el chulo verde</b></li><li>En esta hoja vamos a darle en la opción que dice Crear hoja de entrada de servicio.(<i>Imagen de referencia 8</i>)</li><li>En la opción de texto breve colocamos el mismo que hemos colocado en los pasos pasados: <b>50% ADMIN PLATAFORMA BUK DIC 2026</b></li><li>En las siguientes opciones colocamos los siguientes valores:</li></ol><ul><ul><li>Tipo imputación: <b>Centro de coste</b></li><li>Número externo: <b>Número de factura</b></li><li>Encarga.int: <b>YESSICA G</b></li><li>Encargada.ext: <b>BUK</b></li></ul></ul>7. Seleccionamos el botón de <b>Seleccionar servicio</b> , al abrir la ventana emergente seleccionamos la opción de <i><b>Toma ctd completa</b></i> y la seleccionamos.\n8. Seleccionamos la única opción disponible y le damos en el icono de la bandera y damos clic en la opción <b>Grabar. </b>Esto nos dará el número de la aceptación, el cual, tenemos que escribir en el archivo Excel que estamos manejando.",
           "imagenes": [
             "img/captura-de-pantalla-2026-12-28-145807-44a2.webp"
           ],
@@ -1807,6 +1807,19 @@
             "img/captura-de-pantalla-2026-12-28-145807-44a2.webp": {
               "t": "Imagen de referencia 8",
               "s": "Crear hoja de entrada de servicio."
+            }
+          }
+        },
+        {
+          "titulo": "Completar la MIR7",
+          "texto": "<ol><li>Buscar en el buscador la palabra <b>zmir7</b></li><li>Saldrá una ventana emergente que dice introducir sociedad y abrirá una ventana emergente (Imagen de referencia 9) \n<table><tr><th>Empresa</th><th>Sociedad</th></tr><tr><td>Auteco</td><td>1000</td></tr><tr><td>Mobility</td><td>2000</td></tr></table></li><li>Se llena la siguiente información de la siguiente manera:</li><ul><li><b>Fecha de factura</b>: Fecha en la que se hizo esta factura</li><li><b>Referencia</b>: Numero de la factura que comienza con FE</li><li><b>Texto</b>: Se coloca el mismo texto breve que se ha estado escribiendo en los pasos anteriores: <b>50% ADMIN PLATAFORMA BUK DIC 2026</b></li><li><b>Importe de impuesto</b>: Seleccionamos la segunda casilla y seleccionamos la opción <b>D3</b> </li><li><b>Pedido/Plan de entrega</b>: Número de orden de compra. Después de este dato le damos Enter</li></ul><li>En importe colocamos el valor de la factura y le damos <b>Enter</b> y el saldo de la factura debe quedar en 0. <i>(Imagen de referencia 10)</i></li><li>Después que quede en 0 le damos en donde dice <b>Grabar documento </b>y ya nos saca el número de factura de este.</li></ol>",
+          "imagenes": [
+            "img/factura-2-46cs.webp"
+          ],
+          "pies": {
+            "img/factura-2-46cs.webp": {
+              "t": "Imagen de referencia 10",
+              "s": "Como queda la factura en 0, y los campos diligenciados"
             }
           }
         }
