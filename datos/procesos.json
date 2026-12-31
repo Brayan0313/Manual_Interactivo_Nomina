@@ -2102,6 +2102,19 @@
         {
           "titulo": "Enviar correo electrónico de reporte de novedades",
           "texto": "Redactar un correo electrónico con la siguiente información:\n<ol><li><b>Para</b>: solicitudesmmbmedellin@mercermarshbeneficios.com</li><li><b>CC</b>: mariluz.rodriguez@mercermarshbeneficios.com</li><li><b>Asunto</b>: Reporte de novedades (AUTECO MOBILITY - CARGA Y PAQUETES S.A. CARGUESA - DISMERCA S.A.)</li><li><b>Archivos adjuntos</b>: Incluir la plantilla de reporte de novedades en Excel e incluir los formularios diligenciados en PDF en el paso anterior.</li><li><b>Cuerpo del correo</b>: Informar que se reportan las siguientes novedades para su conocimiento y gestión</li></ol>"
+        },
+        {
+          "titulo": "Actualizar carpeta",
+          "texto": "<ol><li>Ingresar nuevamente a la carpeta de Talento Humano y buscar el archivo BUK COL-S.A.S.</li><li>Seleccionar la factura correspondiente y hacer clic en Detalles y luego en Editar todo.</li><li>Diligenciar los siguientes campos:</li></ol><ul><li>Estado: Procesada.</li><li>Área: Contabilidad.</li><li>Carpeta: Gastos nacionales.</li><li>Comentarios: Escribir ZMR7-, seguido del último número registrado en el archivo de Excel.</li><li>Guardar los cambios realizados.</li></ul><i>(Imagen de referencia 11)</i>",
+          "imagenes": [
+            "img/factura-3-42e4.webp"
+          ],
+          "pies": {
+            "img/factura-3-42e4.webp": {
+              "t": "Imagen de referencia 11",
+              "s": "Configuración"
+            }
+          }
         }
       ]
     }
